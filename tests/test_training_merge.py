@@ -98,4 +98,3 @@ class CombinedDiagnosticsTests(unittest.TestCase):
             for name, averaged in final_state['ema_model'].items():
                 expected = beta * first_state['ema_model'][name] + (1 - beta) * final_state['model'][name]
                 torch.testing.assert_close(averaged, expected)
-
