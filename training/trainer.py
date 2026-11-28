@@ -5,6 +5,7 @@ tracking settings. Launch a particular experiment from its launch.py.
 """
 from __future__ import annotations
 from dataclasses import asdict
+from copy import deepcopy
 import json
 import math
 from pathlib import Path
@@ -52,6 +53,14 @@ def _evaluate(model, corpus, config: TrainConfig, pad_id: int, device) -> dict[s
     return results
 
 
+def update_ema(shadow, model, tokens, half_life):
+    """Blend FP32 weights after a step. One half-life of tokens halves prior weight."""
+    import torch
+    with torch.no_grad():
+        torch._foreach_lerp_(list(shadow.parameters()), list(model.parameters()),
+                             1 - 2 ** (-tokens / half_life))
+
+
 def _checkpoint_path(run_name: str) -> Path:
     """Keep each run's checkpoint in a safe, distinct directory."""
     allowed = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.'
@@ -65,13 +74,15 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
          expected_dataset: dict | None = None, milestone_updates: tuple[int, ...] = (),
          stop_after_update: int | None = None, x_axis: str = 'optimizer_update',
          probe_every: int = 0, probe_seed: int = 23456,
-         branch_from: Path | None = None, record_sample_hashes: bool = False) -> dict:
+         branch_from: Path | None = None, record_sample_hashes: bool = False,
+         probe_factory=None) -> dict:
     """Train/resume one case; each microbatch contributes its valid-target share.
 
     output_dir isolates suite checkpoints; None preserves historical packing paths.
     expected_dataset pins the published build across workers. milestone_updates
     retains selected snapshots in addition to latest.pt. stop_after_update pauses
     a bounded correctness run without changing max_steps or its LR trajectory.
+    probe_factory optionally constructs a fixed validation probe from (corpus, run directory).
     x_axis selects update- or token-based plots without changing optimization.
     probe_every enables a fixed training-batch loss diagnostic; 0 disables it.
     probe_seed uses an independent sampler. The recipe is checkpointed and must
@@ -153,9 +164,14 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
         torch.save({'batch': probe, 'recipe': probe_recipe, 'dataset_identity': identity},
                    path.parent / 'fixed_probe.pt')
     model = Transformer(TransformerConfig(vocab_size=len(tokenizer), max_seq_len=config.seq_len,
-                                        initializer_range=config.initializer_range)).to(device)
+                                        initializer_range=config.initializer_range,
+                                        use_qk_norm=config.use_qk_norm)).to(device)
     parameter_count = sum(parameter.numel() for parameter in model.parameters())
     optimizer = build_optimizer(model, config)
+    shadow = deepcopy(model).requires_grad_(False) if config.ema_half_life_tokens else None
+    # Keep the fixed training-batch probe separate from per-head attention diagnostics.
+    # Enabling both must not replace the batches used for checkpoint branching.
+    attention_probe = probe_factory(validation, path.parent) if probe_factory else None
     start_update, cumulative_tokens, wandb_id, history = 0, 0, uuid.uuid4().hex, []
     sample_hashes = []
     if forking:
@@ -170,6 +186,8 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
         sample_hashes = state.get('sample_hashes', [])
         if record_sample_hashes and len(sample_hashes) != start_update:
             raise ValueError('Branch replay lacks its sampled-input hash prefix')
+    if state and shadow is not None:
+        shadow.load_state_dict(state['ema_model'])
     del state  # CPU checkpoint tensors need not remain live during training.
     settings = {**asdict(config), 'parameter_count': parameter_count, 'dataset_identity': identity,
                 'gpu': torch.cuda.get_device_name(), 'compute_dtype': 'bfloat16',
@@ -194,6 +212,10 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
         settings=wandb.Settings(init_timeout=120),
     ) as run:
         define_metrics(run, step_metric=x_axis)
+        if attention_probe is not None:
+            run.define_metric('probe/*', step_metric=x_axis)
+            if start_update == 0:
+                run.log({'tokens_seen': 0, **attention_probe.measure(model, 0)})
         for row in history:
             output.write(json.dumps(row) + '\n')
         torch.cuda.reset_peak_memory_stats()
@@ -237,6 +259,9 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
                 from training.probes import update_direction
                 direction = update_direction(model, before)
                 del before
+            if shadow is not None:
+                tokens = sum(batch.non_pad_tokens for batch in batches)
+                update_ema(shadow, model, tokens, config.ema_half_life_tokens)
             # One combined scalar read waits for completed GPU work; none occurs
             # between microbatches. Timing excludes validation, checkpoint IO, W&B.
             logged_loss, logged_grad_norm = torch.stack((weighted_loss, grad_norm)).tolist()
@@ -266,10 +291,19 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
                     if not math.isfinite(metrics['probe/fixed_loss']):
                         raise NumericalDivergence(update, 'nonfinite fixed-probe loss')
             evaluate = update % config.eval_every == 0 or update == final_update
+            if attention_probe is not None and (update % 25 == 0 or update == final_update):
+                metrics.update(attention_probe.measure(model, update))
+                window_start = (update - 1) // 25 * 25
+                norms = [r['train/grad_norm'] for r in history[window_start:]]
+                norms.append(logged_grad_norm)
+                metrics['probe/clipped_fraction'] = sum(n > config.grad_clip for n in norms) / len(norms)
             if evaluate:
                 metrics.update(_evaluate(model, validation, config, tokenizer.pad_token_id, device))
                 if any(not math.isfinite(metrics[key]) for key in ('val/sql_loss', 'val/english_loss')):
                     raise NumericalDivergence(update, 'nonfinite validation loss')
+                if shadow is not None:
+                    paired = _evaluate(shadow, validation, config, tokenizer.pad_token_id, device)
+                    metrics.update({k.replace("val/", "val/ema_"): v for k, v in paired.items()})
             log_update(run, update, metrics, history, output)
             if record_sample_hashes:
                 sample_hashes.append(sample_hash)
@@ -283,7 +317,8 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
                 save_checkpoint(path, model, optimizer, config, update, rng, cumulative_tokens,
                                 wandb_id, grouped_sql_dir, history=history, dataset=identity,
                                 update_direction=direction, probe_recipe=probe_recipe,
-                                branch_origin=branch_origin, sample_hashes=sample_hashes)
+                                branch_origin=branch_origin, sample_hashes=sample_hashes,
+                                ema_model=shadow)
                 if update in milestone_updates:
                     shutil.copyfile(path, path.with_name(f'step-{update:06d}.pt'))
                 volume.commit()
