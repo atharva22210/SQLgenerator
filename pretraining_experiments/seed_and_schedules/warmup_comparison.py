@@ -5,7 +5,7 @@ import math
 import statistics
 from pathlib import Path
 
-from training.config import TrainConfig
+from training.config import TrainConfig, result_config_matches
 from training.tracking import curve_payload
 
 BASELINE_SUITE = 'day07-full-2a6757d322c4'
@@ -33,7 +33,7 @@ def load_baselines(directory: Path, cases: list[dict], dataset: dict) -> list[di
     for case in cases:
         result = json.loads((directory / case['baseline_label'] / 'result.json').read_text())
         expected = {**case['train'], 'warmup_steps': 100, 'wsd_stable_frac': .7}
-        if result['config'] != expected or result['dataset_identity'] != dataset or not result['completed']:
+        if not result_config_matches(result['config'], expected) or result['dataset_identity'] != dataset or not result['completed']:
             raise ValueError('Warmup comparison requires the original completed settings and dataset')
         results.append(result)
     return results
@@ -74,7 +74,7 @@ def publish_comparison(wandb, run, cases: list[dict], baselines: list[dict], res
         for actual, config, label in ((baseline, expected_base, case['baseline_label']),
                                       (result, case['train'], case['label'])):
             history = actual['history']
-            if (actual['run'] != label or actual['config'] != config or not actual['completed']
+            if (actual['run'] != label or not result_config_matches(actual['config'], config) or not actual['completed']
                     or actual['dataset_identity'] != baselines[0]['dataset_identity']
                     or [r['optimizer_update'] for r in history] != list(range(1,1001))
                     or history[-1]['perf/cumulative_non_pad_tokens'] != 131072000):

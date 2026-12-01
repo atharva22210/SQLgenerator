@@ -1,5 +1,12 @@
 # Choosing depth and width for SQL pretraining
 
+The first milestone completed: [three 6x512 LR calibration runs at 40% SQL
+document probability](calibration.md), with fixed weight decay 0.1. Peak Muon LR
+0.02 was the best tested setting under the new initialization, while the old
+SQL40 recipe still had lower observed loss. See
+[plan.py](plan.py), [launch.py](launch.py), and [takeaways.md](takeaways.md).
+The remaining shape and target-size comparisons below are future work.
+
 At a fixed budget of roughly 35M trainable parameters and 32.768M input tokens, which transformer shape gives the lowest held-out SQL loss? Compare a shallow/wide model, the current 6-layer × 512-wide model, and a deep/narrow model. Use width divided by depth throughout: the reference ratio is 512/6 ≈ 85.3. This is a proposed experiment. Shape rankings and LR transfer remain unmeasured.
 
 ## Starting point and predictions

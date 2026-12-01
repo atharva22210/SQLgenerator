@@ -87,6 +87,8 @@ class BatchPlanTests(unittest.TestCase):
 class BatchAnalysisTests(unittest.TestCase):
     def test_completed_grid_and_table_sizes_use_tokens(self):
         cases = experiment_plan(); results = results_for(cases)
+        results[0]['config'] = dict(results[0]['config'])
+        results[0]['config'].pop('initialization')  # Legacy result, strict other fields.
         summary = analyze(cases, results)
         self.assertEqual(len(summary['records']), 6)
         self.assertEqual(len(summary['best_tested_sql']), 2)

@@ -117,7 +117,10 @@ class SGDStabilityTests(unittest.TestCase):
                 run_training(config,'x','x','x',probe_every=-1)
 
     def test_measured_analysis_requires_full_budget_and_probe_and_handles_failure(self):
-        rows=fixture_results(); result=analyze(rows)
+        rows=fixture_results()
+        rows[0]['config'] = dict(rows[0]['config'])
+        rows[0]['config'].pop('initialization')
+        result=analyze(rows)
         self.assertEqual(len(result['records']),6)
         rows[0]['history'][-1].pop('probe/fixed_loss')
         with self.assertRaisesRegex(ValueError,'diagnostics'): analyze(rows)

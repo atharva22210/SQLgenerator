@@ -93,6 +93,7 @@ class DataMixtureTests(unittest.TestCase):
     def test_comparison_deltas_and_incomplete_rejection(self):
         results = [measured_fixture(case, loss) for case, loss in
                    zip(experiment_plan(), (.9, .8, .75))]
+        results[0]['config'].pop('initialization')  # Archived normal initialization.
         rows = compare_runs(results)
         self.assertEqual(rows[0]['run'], 'sql-doc-50')
         self.assertAlmostEqual(rows[-1]['sql_loss_delta_vs_50'], .15)

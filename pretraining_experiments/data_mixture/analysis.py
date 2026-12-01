@@ -4,6 +4,7 @@ import json
 import math
 from pathlib import Path
 
+from training.config import result_config_matches
 from .plan import TOKEN_BUDGET, experiment_plan
 
 
@@ -54,7 +55,7 @@ def compare_runs(results: list[dict]) -> list[dict]:
     if len(results) != 3 or {r['run'] for r in results} != set(planned):
         raise ValueError('Comparison requires exactly the three planned cases')
     for result in results:
-        if result['config'] != planned[result['run']]:
+        if not result_config_matches(result['config'], planned[result['run']]):
             raise ValueError('Run settings differ from the experiment plan')
         if result['dataset_identity'] != results[0]['dataset_identity']:
             raise ValueError('Cannot compare different dataset identities')

@@ -74,6 +74,9 @@ class TransformerConfig:
         use_qk_norm: Normalize queries and keys per head before RoPE if True.
         initializer_range: Standard deviation for normal initialization of linear
             and embedding weights; default 0.02 follows the HF Llama implementation.
+        initialization: normal preserves the historical rule; depth_scaled uses
+            fan-in scaling with a further 1/sqrt(2*n_layers) on residual outputs.
+            Embeddings retain initializer_range under either rule.
     """
 
     vocab_size: int
@@ -87,9 +90,12 @@ class TransformerConfig:
     norm_eps: float = 1e-5
     use_qk_norm: bool = False
     initializer_range: float = 0.02
+    initialization: str = "normal"
 
     def __post_init__(self) -> None:
         """Reject dimensions that cannot be reshaped into attention heads."""
+        if self.initialization not in {"normal", "depth_scaled"}:
+            raise ValueError("initialization must be normal or depth_scaled")
         if (isinstance(self.initializer_range, bool)
                 or not math.isfinite(self.initializer_range) or self.initializer_range <= 0):
             raise ValueError("initializer_range must be finite and positive")
@@ -288,7 +294,29 @@ class Transformer(nn.Module):
         # Use the embedding matrix again for output scores (weight tying).
         # With our 32,768-token BPE and width 512, a separate output matrix
         # would add 16.78 million parameters without changing the output shape.
-        self.apply(self._init_weights)
+        if config.initialization == "normal":
+            self.apply(self._init_weights)
+        else:
+            self._init_depth_scaled_weights()
+
+    def _init_depth_scaled_weights(self) -> None:
+        """Initialize each matrix once, using its actual input width.
+
+        There are two residual additions per block. Reducing each output
+        projection's variance by 2*depth is intended to limit accumulated
+        residual variance. FFN down has fan-in ffn_dim, not d_model.
+        This is the aspect-ratio recipe, not full muP support.
+        """
+        for name, module in self.named_modules():
+            if isinstance(module, nn.Embedding):
+                std = self.config.initializer_range
+            elif isinstance(module, nn.Linear):
+                residual = name.endswith(("attention.out_proj", "ffn.down"))
+                scale = 2 * self.config.n_layers if residual else 1
+                std = 1 / math.sqrt(scale * module.in_features)
+            else:
+                continue  # Norms keep their constructor's unit scales.
+            nn.init.normal_(module.weight, mean=0.0, std=std)
 
     def _init_weights(self, module: nn.Module) -> None:
         """Use the normal rule from HF Llama's SwiGLU transformer implementation.

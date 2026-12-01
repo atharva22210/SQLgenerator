@@ -1,6 +1,7 @@
 """Validate recorded results; finite fluctuations are not automatically called EoS."""
 import math
 from statistics import mean
+from training.config import result_config_matches
 from .plan import EVAL_TOKENS, TOKEN_BUDGET, experiment_plan
 
 
@@ -18,7 +19,7 @@ def analyze(results: list[dict]) -> dict:
     records = []
     for r in results:
         case = cases[r['run']]
-        if r['config'] != case['train'] or r['dataset_identity'] != identity:
+        if not result_config_matches(r['config'], case['train']) or r['dataset_identity'] != identity:
             raise ValueError('Run settings or data differ from the pinned plan')
         h = r['history']
         if any(not math.isfinite(v) for row in h for v in row.values()):

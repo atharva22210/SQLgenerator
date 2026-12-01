@@ -165,6 +165,7 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
                    path.parent / 'fixed_probe.pt')
     model = Transformer(TransformerConfig(vocab_size=len(tokenizer), max_seq_len=config.seq_len,
                                         initializer_range=config.initializer_range,
+                                        initialization=config.initialization,
                                         use_qk_norm=config.use_qk_norm)).to(device)
     parameter_count = sum(parameter.numel() for parameter in model.parameters())
     optimizer = build_optimizer(model, config)
@@ -253,6 +254,12 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
                 if 'non-finite' not in str(error):
                     raise  # Do not label OOMs or unrelated runtime bugs as LR divergence.
                 raise NumericalDivergence(update, str(error)) from error
+            # Optional diagnostics measure actual single-step changes, including
+            # clipping, decay, and optimizer transforms. Keep fixed-batch probes
+            # used by the SGD branching experiments independent of this hook.
+            if (attention_probe is not None and hasattr(attention_probe, 'before_update')
+                    and (update % 25 == 0 or update == final_update)):
+                attention_probe.before_update(model, update)
             optimizer.step()
             direction = None
             if before is not None:

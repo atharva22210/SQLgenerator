@@ -50,6 +50,8 @@ class WarmupComparisonTests(unittest.TestCase):
                              'perf/cumulative_non_pad_tokens':i*131072}
                         if i%50==0: row.update({'val/sql_loss':1.,'val/english_loss':3.})
                         history.append(row)
+                    if baseline:
+                        config.pop('initialization')  # Old baselines used normal.
                     result={'run':name,'config':config,'completed':True,'dataset_identity':{'id':'fixture'},
                             'history':history,'wandb_url':'https://example.test'}
                     (baselines if baseline else results).append(result)

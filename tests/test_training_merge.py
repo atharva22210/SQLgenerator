@@ -93,6 +93,7 @@ class CombinedDiagnosticsTests(unittest.TestCase):
                 self.assertIn('probe/max_score', row)
                 self.assertIn('val/ema_sql_loss', row)
             self.assertEqual([call.args[1] for call in probe.measure.call_args_list], [0, 1, 2])
+            self.assertEqual([call.args[1] for call in probe.before_update.call_args_list], [1, 2])
             final_state = torch.load(resumed['checkpoint'], weights_only=False)
             beta = 2 ** (-8 / cfg.ema_half_life_tokens)
             for name, averaged in final_state['ema_model'].items():
