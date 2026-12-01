@@ -1,0 +1,121 @@
+validation_document,sql_document_probability,stop_reason,sqlite_prepare,verdict,reason
+188688,0.25,closing_tag,duplicate WITH table name: RankedPerformance,incorrect,duplicate WITH table name: RankedPerformance
+58714,0.25,token_limit,no such column: s.salesperson_name,incorrect,no such column: s.salesperson_name
+241567,0.25,token_limit,incomplete input,incorrect,incomplete input
+252555,0.25,token_limit,incomplete input,incorrect,incomplete input
+137431,0.25,token_limit,incomplete input,incorrect,incomplete input
+131125,0.25,token_limit,incomplete input,incorrect,incomplete input
+162153,0.25,token_limit,incomplete input,incorrect,incomplete input
+17222,0.25,token_limit,incomplete input,incorrect,incomplete input
+121144,0.25,token_limit,incomplete input,incorrect,incomplete input
+113474,0.25,token_limit,incomplete input,incorrect,incomplete input
+60100,0.25,token_limit,incomplete input,incorrect,incomplete input
+158645,0.25,token_limit,incomplete input,incorrect,incomplete input
+137565,0.25,token_limit,incomplete input,incorrect,incomplete input
+172474,0.25,token_limit,incomplete input,incorrect,incomplete input
+11872,0.25,token_limit,incomplete input,incorrect,incomplete input
+106103,0.25,token_limit,incomplete input,incorrect,incomplete input
+204343,0.25,token_limit,incomplete input,incorrect,incomplete input
+193558,0.25,closing_tag,duplicate WITH table name: RankedRatings,incorrect,duplicate WITH table name: RankedRatings
+85251,0.25,token_limit,incomplete input,incorrect,incomplete input
+54012,0.25,token_limit,incomplete input,incorrect,incomplete input
+246566,0.25,token_limit,incomplete input,incorrect,incomplete input
+168101,0.25,token_limit,incomplete input,incorrect,incomplete input
+67372,0.25,token_limit,incomplete input,incorrect,incomplete input
+10349,0.25,token_limit,incomplete input,incorrect,incomplete input
+144520,0.25,token_limit,incomplete input,incorrect,incomplete input
+182959,0.25,token_limit,incomplete input,incorrect,incomplete input
+226574,0.25,token_limit,incomplete input,incorrect,incomplete input
+246054,0.25,token_limit,incomplete input,incorrect,incomplete input
+31134,0.25,token_limit,incomplete input,incorrect,incomplete input
+45048,0.25,token_limit,incomplete input,incorrect,incomplete input
+60339,0.25,token_limit,no such column: p.experiment_name,incorrect,no such column: p.experiment_name
+127532,0.25,token_limit,incomplete input,incorrect,incomplete input
+41106,0.25,token_limit,incomplete input,incorrect,incomplete input
+241173,0.25,token_limit,incomplete input,incorrect,incomplete input
+77695,0.25,token_limit,incomplete input,incorrect,incomplete input
+156797,0.25,token_limit,incomplete input,incorrect,incomplete input
+54253,0.25,closing_tag,ok,incorrect,Returns usernames and distinct user counts; requested the location with the most accesses.
+146899,0.25,token_limit,incomplete input,incorrect,incomplete input
+172169,0.25,token_limit,incomplete input,incorrect,incomplete input
+177736,0.25,token_limit,incomplete input,incorrect,incomplete input
+151240,0.25,token_limit,incomplete input,incorrect,incomplete input
+229851,0.25,token_limit,incomplete input,incorrect,incomplete input
+252698,0.25,token_limit,incomplete input,incorrect,incomplete input
+214089,0.25,token_limit,incomplete input,incorrect,incomplete input
+43325,0.25,token_limit,incomplete input,incorrect,incomplete input
+133822,0.25,token_limit,no such table: categories,incorrect,no such table: categories
+230755,0.25,token_limit,incomplete input,incorrect,incomplete input
+237783,0.25,token_limit,incomplete input,incorrect,incomplete input
+131721,0.25,token_limit,no such column: c.variant_name,incorrect,no such column: c.variant_name
+153255,0.25,token_limit,incomplete input,incorrect,incomplete input
+214488,0.25,token_limit,incomplete input,incorrect,incomplete input
+213418,0.25,closing_tag,duplicate WITH table name: TopRatings,incorrect,duplicate WITH table name: TopRatings
+209021,0.25,token_limit,incomplete input,incorrect,incomplete input
+114451,0.25,token_limit,no such column: p.name,incorrect,no such column: p.name
+13882,0.25,token_limit,duplicate WITH table name: RankedAccess,incorrect,duplicate WITH table name: RankedAccess
+130520,0.25,token_limit,incomplete input,incorrect,incomplete input
+123295,0.25,token_limit,incomplete input,incorrect,incomplete input
+59831,0.25,token_limit,incomplete input,incorrect,incomplete input
+231179,0.25,token_limit,incomplete input,incorrect,incomplete input
+153677,0.25,token_limit,incomplete input,incorrect,incomplete input
+188688,0.4,token_limit,incomplete input,incorrect,incomplete input
+58714,0.4,closing_tag,no such column: p.customer_name,incorrect,no such column: p.customer_name
+241567,0.4,token_limit,incomplete input,incorrect,incomplete input
+252555,0.4,token_limit,incomplete input,incorrect,incomplete input
+137431,0.4,token_limit,incomplete input,incorrect,incomplete input
+131125,0.4,token_limit,no such column: v.vehicle_id,incorrect,no such column: v.vehicle_id
+162153,0.4,closing_tag,no such table: sentiment_analysis_results,incorrect,no such table: sentiment_analysis_results
+17222,0.4,closing_tag,no such table: cook_sold,incorrect,no such table: cook_sold
+121144,0.4,token_limit,incomplete input,incorrect,incomplete input
+113474,0.4,token_limit,incomplete input,incorrect,incomplete input
+60100,0.4,token_limit,no such column: s.stock_name,incorrect,no such column: s.stock_name
+158645,0.4,closing_tag,no such table: g,incorrect,no such table: g
+137565,0.4,token_limit,incomplete input,incorrect,incomplete input
+172474,0.4,closing_tag,no such table: clients,incorrect,no such table: clients
+11872,0.4,closing_tag,no such table: access_logs,incorrect,no such table: access_logs
+106103,0.4,token_limit,"near ""."": syntax error",incorrect,"near ""."": syntax error"
+204343,0.4,closing_tag,ambiguous column name: default_value,incorrect,ambiguous column name: default_value
+193558,0.4,closing_tag,no such table: segment_reviews,incorrect,no such table: segment_reviews
+85251,0.4,token_limit,no such column: s.trader_id,incorrect,no such column: s.trader_id
+54012,0.4,closing_tag,duplicate WITH table name: RankedUsers,incorrect,duplicate WITH table name: RankedUsers
+246566,0.4,token_limit,no such column: v.hscode,incorrect,no such column: v.hscode
+168101,0.4,token_limit,incomplete input,incorrect,incomplete input
+67372,0.4,token_limit,incomplete input,incorrect,incomplete input
+10349,0.4,token_limit,no such column: p.title,incorrect,no such column: p.title
+144520,0.4,closing_tag,ambiguous column name: p.image_id,incorrect,ambiguous column name: p.image_id
+182959,0.4,token_limit,incomplete input,incorrect,incomplete input
+226574,0.4,token_limit,incomplete input,incorrect,incomplete input
+246054,0.4,token_limit,incomplete input,incorrect,incomplete input
+31134,0.4,token_limit,incomplete input,incorrect,incomplete input
+45048,0.4,closing_tag,no such column: u.user_name,incorrect,no such column: u.user_name
+60339,0.4,closing_tag,no such table: experiment_participants,incorrect,no such table: experiment_participants
+127532,0.4,token_limit,incomplete input,incorrect,incomplete input
+41106,0.4,token_limit,incomplete input,incorrect,incomplete input
+241173,0.4,token_limit,incomplete input,incorrect,incomplete input
+77695,0.4,token_limit,incomplete input,incorrect,incomplete input
+156797,0.4,token_limit,incomplete input,incorrect,incomplete input
+54253,0.4,closing_tag,no such column: c.location_name,incorrect,no such column: c.location_name
+146899,0.4,closing_tag,no such table: projects,incorrect,no such table: projects
+172169,0.4,token_limit,incomplete input,incorrect,incomplete input
+177736,0.4,closing_tag,no such table: vehicle_models,incorrect,no such table: vehicle_models
+151240,0.4,closing_tag,ambiguous column name: p.name,incorrect,ambiguous column name: p.name
+229851,0.4,token_limit,incomplete input,incorrect,incomplete input
+252698,0.4,closing_tag,no such column: p.company_name,incorrect,no such column: p.company_name
+214089,0.4,token_limit,incomplete input,incorrect,incomplete input
+43325,0.4,token_limit,incomplete input,incorrect,incomplete input
+133822,0.4,token_limit,incomplete input,incorrect,incomplete input
+230755,0.4,closing_tag,ambiguous column name: p.model_name,incorrect,ambiguous column name: p.model_name
+237783,0.4,token_limit,incomplete input,incorrect,incomplete input
+131721,0.4,closing_tag,no such table: genes,incorrect,no such table: genes
+153255,0.4,token_limit,incomplete input,incorrect,incomplete input
+214488,0.4,token_limit,incomplete input,incorrect,incomplete input
+213418,0.4,closing_tag,ambiguous column name: s.name,incorrect,ambiguous column name: s.name
+209021,0.4,token_limit,incomplete input,incorrect,incomplete input
+114451,0.4,closing_tag,no such table: training_performance,incorrect,no such table: training_performance
+13882,0.4,closing_tag,no such column: p.interaction_id,incorrect,no such column: p.interaction_id
+130520,0.4,token_limit,no such column: p.patient_id,incorrect,no such column: p.patient_id
+123295,0.4,token_limit,parser stack overflow,incorrect,parser stack overflow
+59831,0.4,closing_tag,no such column: a.value,incorrect,no such column: a.value
+231179,0.4,closing_tag,no such column: r.average_length,incorrect,no such column: r.average_length
+153677,0.4,token_limit,incomplete input,incorrect,incomplete input
