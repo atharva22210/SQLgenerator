@@ -36,7 +36,10 @@ def restore_checkpoint(state: dict, model, optimizer, config: TrainConfig, rng: 
     import torch
     if not checkpoint_config_matches(state['config'], config):
         raise ValueError("Checkpoint config differs from this run")
-    if state.get('model_config', asdict(model.config)) != asdict(model.config):
+    # Snapshots predating the aspect-ratio experiment used normal initialization.
+    # Only that newly added field gets a legacy default; shapes remain strict.
+    saved_model_config = state.get('model_config', asdict(model.config))
+    if {'initialization': 'normal', **saved_model_config} != asdict(model.config):
         raise ValueError("Checkpoint model architecture differs from this run")
     model.load_state_dict(state['model'])
     optimizer.load_state_dict(state['optimizer'])
