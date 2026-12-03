@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from training.config import TrainConfig
+from training.config import TrainConfig, result_config_matches
 from .plan import TOKEN_BUDGET, calibration_config, decay_only_retention, experiment_plan
 
 
@@ -60,7 +60,7 @@ def compare_runs(results: list[dict]) -> dict:
     if len(results) != 3 or {r['run'] for r in results} != set(planned):
         raise ValueError('Expected the three distinct calibration cases')
     for result in results:
-        if result['config'] != planned[result['run']]:
+        if not result_config_matches(result['config'], planned[result['run']]):
             raise ValueError('Run config differs from its labeled case')
         if result['dataset_identity'] != results[0]['dataset_identity']:
             raise ValueError('Dataset identity differs across cases')

@@ -118,6 +118,9 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
     rng = random.Random(config.seed)
     device = torch.device('cuda')
     model = Transformer(TransformerConfig(vocab_size=len(tokenizer), max_seq_len=config.seq_len,
+                                        d_model=config.d_model, n_layers=config.n_layers,
+                                        n_heads=config.n_heads, n_kv_heads=config.n_kv_heads,
+                                        ffn_dim=config.ffn_dim, readout_base_width=config.readout_base_width,
                                         initializer_range=config.initializer_range,
                                         initialization=config.initialization,
                                         use_qk_norm=config.use_qk_norm)).to(device)
