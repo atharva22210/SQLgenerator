@@ -30,14 +30,7 @@ The shared recipe used BF16, a 4,096-token context, masked document packing, a 4
 
 Warmup–stable–decay (WSD) lets a short run and a longer run share their early updates. Each shape warmed up for 20 updates, then stayed at peak LR. For an endpoint of U updates, the trainer saved a stable checkpoint at U − round(0.15U), then decayed a copy linearly to one tenth of peak. The optimizer moments, RNG state, and cumulative token count travel with the weights. Continuing the stable copy preserves the high LR appropriate to the longer horizon.
 
-```mermaid
-flowchart LR
-    W["Warm up once"] --> S["Stable LR"]
-    S --> F1["Save first fork"]
-    F1 --> D1["Decay for final 15%"] --> C1["Evaluate short endpoint"]
-    F1 --> F2["Continue at stable LR to next fork"]
-    F2 --> D2["Decay for final 15%"] --> C2["Evaluate longer endpoint"]
-```
+![A shared warmup and stable learning rate lead to two checkpoints. Each checkpoint branches into its own cooldown and evaluation endpoint.](figures/wsd_branches.png)
 
 The 4×128 C3 follow-up illustrates the saving. C2 ended at update 4,271; its reusable stable fork was update 3,630. C3 ended at 12,812. The extension required **9,182 additional updates**, because the C2 cooldown followed its own path. [Branching and verification](compute_allocation/launch.py)
 
