@@ -3,6 +3,7 @@ import json
 import math
 from pathlib import Path
 
+from training.config import result_config_matches
 from .plan import TOKEN_BUDGET, experiment_plan
 
 
@@ -25,7 +26,7 @@ def analyze(cases: list[dict], results: list[dict]) -> dict:
     rows = []
     for case in cases:
         result = by_name[case['label']]
-        if result['dataset_identity'] != dataset or result['config'] != case['train']:
+        if result['dataset_identity'] != dataset or not result_config_matches(result['config'], case['train']):
             raise ValueError('Data or settings differ from the pinned plan')
         row = {'case': case['label'], 'batch_tokens': case['batch_tokens'],
                'peak_lr': case['train']['peak_lr'], 'status': result['status'],

@@ -54,6 +54,9 @@ class TrainConfig:
         loss_chunk_size: Output positions projected at once to limit VRAM.
         initializer_range: Normal weight standard deviation; default 0.02, as in HF Llama.
             Recorded with the run; applies only when constructing a fresh model.
+        initialization: normal or depth_scaled. The latter scales linear weights
+            by fan-in and residual outputs by depth; embeddings retain the
+            initializer_range standard deviation. Applies only to fresh weights.
         validation_seed: Fixed validation draws across training seeds; None retains
             the historical behavior of using seed. The seed and schedule experiment
             sets this explicitly.
@@ -81,6 +84,7 @@ class TrainConfig:
     weight_decay: float = 0.1
     grad_clip: float = 1.0
     initializer_range: float = 0.02
+    initialization: str = "normal"
     validation_seed: int | None = None
     wsd_stable_frac: float = 0.7
     wsd_decay_frac: float = 0.2
@@ -92,6 +96,8 @@ class TrainConfig:
     companion_peak_lr: float = 6e-4
 
     def __post_init__(self) -> None:
+        if self.initialization not in {"normal", "depth_scaled"}:
+            raise ValueError("initialization must be normal or depth_scaled")
         if (isinstance(self.initializer_range, bool)
                 or not math.isfinite(self.initializer_range) or self.initializer_range <= 0):
             raise ValueError("initializer_range must be finite and positive")
@@ -125,6 +131,15 @@ class TrainConfig:
             wsd_boundaries(self)
 
 
+def result_config_matches(saved: dict, expected: dict) -> bool:
+    """Compare archived analysis configs; an absent initialization means normal.
+
+    Only this new field receives a default. All older shape, data, optimizer,
+    and schedule fields must still match exactly; unknown fields stay visible.
+    """
+    return {"initialization": "normal", **saved} == {"initialization": "normal", **expected}
+
+
 def checkpoint_config_matches(saved: dict, current: TrainConfig) -> bool:
     """Require identical resume settings; legacy configs imply std=0.02.
 
@@ -133,7 +148,7 @@ def checkpoint_config_matches(saved: dict, current: TrainConfig) -> bool:
     Only fields introduced after the original runs receive defaults; existing
     batch, optimizer, seed and corpus choices must still match exactly.
     """
-    legacy_defaults = {"use_qk_norm": False, "ema_half_life_tokens": 0, "optimizer": "adamw", "companion_peak_lr": 6e-4, "initializer_range": 0.02, "validation_seed": None,
+    legacy_defaults = {"initialization": "normal", "use_qk_norm": False, "ema_half_life_tokens": 0, "optimizer": "adamw", "companion_peak_lr": 6e-4, "initializer_range": 0.02, "validation_seed": None,
                        "wsd_stable_frac": 0.7, "wsd_decay_frac": 0.2, "wsd_decay_type": "linear"}
     return {**legacy_defaults, **saved} == asdict(current)
 
