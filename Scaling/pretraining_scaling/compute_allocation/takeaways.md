@@ -60,7 +60,26 @@ The earlier sections record the original 11-endpoint fit. The new 6×192 candida
 | C2 | 8.78 / 78.64 | 8.95 | 10.15 / 68.35 | 6.74 |
 | C3 | 15.03 / 139.56 | 9.29 | 18.67 / 114.44 | 6.13 |
 
-For c = C/(2×10¹⁵ FLOPs), log–log fits through the three measured winners give **N ≈ 4.966M c^0.507**, **D ≈ 46.262M c^0.499** and **L ≈ 0.8885 c^−0.174**. The midpoint now follows the trend between C1 and C3. With equally spaced log budgets, the slope is determined by the two end budgets.
+### From compute to model size, tokens and loss
+
+Let $c=C/(2\times10^{15}\text{ FLOPs})$. The measured budgets correspond to $c=1,3,9$. Let $N_M$ count total trainable parameters in millions and $D_M$ count input tokens in millions. A star denotes the best measured allocation at a budget. Log–log fits to those three allocations give
+
+$$
+N_{M,*}(c)\approx 4.966\,c^{0.5070},
+\qquad
+D_{M,*}(c)\approx 46.262\,c^{0.4986}.
+$$
+
+Dividing the fits gives $D_*/N_*\approx 9.316\,c^{-0.0084}$ tokens per parameter, or $N_*/D_*\approx 0.1073\,c^{0.0084}$. For planning within this range, $D\approx 9N$ is a useful approximation. Once a concrete architecture is chosen, its audited cost $F$ in FLOPs per input token and batch $B$ in tokens per update set the launch budget: $D=B\,\mathrm{round}(C/(FB))$.
+
+The following fits give final validation cross-entropy in nats per target at the SQL-winning allocations. The tuned column uses the peak selected by SQL loss at 32K batch. Its English values describe those same checkpoints.
+
+| Validation corpus | Original depth-transfer recipe | After Muon LR tuning |
+|---|---|---|
+| SQL | $L(c)\approx 0.8885\,c^{-0.1744}$ | $L(c)\approx 0.8859\,c^{-0.1899}$ |
+| English | $L(c)\approx 4.886\,c^{-0.0724}$ | $L(c)\approx 4.904\,c^{-0.0795}$ |
+
+To plan from a target SQL loss $\ell$ using a curve $L(c)=k\,c^{-p}$, solve $C\approx 2\times10^{15}(k/\ell)^{1/p}$ FLOPs. For example, the original curve gives roughly $5.4\times10^{16}$ FLOPs for $\ell=0.50$, about three times the highest measured budget. With three equally spaced log budgets the end budgets determine the slope; the C2 midpoint tests how closely the intermediate observation follows it. [Measured endpoints](../measurements.csv)
 
 Using the winner and its immediate neighbors in log parameter count, the three quadratic vertices instead give **N ≈ 6.492M c^0.466** and **D ≈ 35.466M c^0.546**. D at a vertex comes from linear interpolation of audited FLOPs per token between surrounding sizes. The C2 vertex predicts 0.725524, only 0.001576 below the measured 6×192 loss. The C1 vertex predicts 0.807380 against a best measurement of 0.892536, with a large untested gap on the right. Prefer the measured ratio for a starting recipe and treat the continuous optimum as uncertain.
 

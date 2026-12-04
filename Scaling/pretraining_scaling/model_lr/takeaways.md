@@ -42,6 +42,24 @@ Within each shape the plot subtracts that shape’s best 32K SQL loss. Points ar
 
 **English and SQL can favor different changes.** At C1 the tuned SQL winner raised English loss from 4.89707 to 4.90892. At C2 and C3 both losses improved. Reporting both metrics preserves that tradeoff when choosing a future SFT initialization.
 
+## Learning rate at a chosen size and batch
+
+Let $N$ be total trainable parameters and $B$ be input tokens per optimizer update. For training near nine tokens per parameter, the descriptive fit to the three best tested Muon peaks at $B=32{,}768$ is
+
+$$
+\eta_{32K}(N)\approx 0.00802\left(\frac{N}{9\times10^6}\right)^{0.265}.
+$$
+
+At 50M parameters this gives a peak of about 0.0126. This estimate already incorporates the observed rates at different depths. Applying depth transfer again would count that adjustment twice. The small model’s open lower edge and the nonmonotonic winners make this exponent especially uncertain.
+
+For the outer-batch trials we used each shape’s **measured** winning 32K peak and chose the new peak with
+
+$$
+\eta(B)=\eta_{32K}\sqrt{\frac{B}{32{,}768}}.
+$$
+
+For 9×256, $\eta_{32K}=0.008165$ gives 0.005774 at 16K and 0.011547 at 64K. The square-root factor was the trial design. The measured batch recommendation is $B=32{,}768$ for the two tested shapes; these observations leave the exponent of a batch-versus-size power law unresolved. Both equations concern Muon. The companion AdamW peak stayed at 0.0006.
+
 ## Limitations and next experiment
 
 The batch trials compare one LR per outer batch. More tuning might change the ranking, and a single seed leaves seed variation unmeasured. The study stopped after two architectures favored 32K; no 4×128 batch sweep was needed for that decision. For a prospective 50M run, carry 32K forward and test whether the transferred peak remains stable. Record the chosen recipe before seeing its loss. [50M prediction and downstream evaluation](../README.md#a-prospective-50m-run)

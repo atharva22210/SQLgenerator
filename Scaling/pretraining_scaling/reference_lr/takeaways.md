@@ -20,6 +20,18 @@ Each full trial started at seed 1 and consumed 32,768,000 input tokens in 1,000 
 
 The lower-edge trial finished 0.01570 nats behind 0.01359. The experiment retained 0.02 × √(6/13) ≈ 0.0135873 as the reference and stopped. The original gap between that peak and 0.020 was only 0.00122. This supports a usable reference and a stopping decision, with little resolution between the top two settings.
 
+## Depth transfer used for the allocation study
+
+Let $h$ be the number of transformer layers and $\eta$ the peak Muon learning rate. The selected 13-layer control supplied the anchor for the other shapes at 32,768 input tokens per update.
+
+$$
+\eta_{13}=0.020\sqrt{6/13}\approx 0.0135873,
+\qquad
+\eta(h)=\eta_{13}\sqrt{13/h}.
+$$
+
+For example, $h=6$ gives a peak of 0.020. Depth transfer was a choice of training recipe. The later [LR sweep](../model_lr/takeaways.md) measured how well that choice transferred to longer runs.
+
 ## Limitations and next experiment
 
 The control used roughly one input token per parameter. At roughly nine tokens per parameter the models take many more updates at the same batch. Whether the depth rule transfers to those longer horizons requires a fresh comparison at matched token exposure. [Longer-horizon LR results](../model_lr/takeaways.md)
