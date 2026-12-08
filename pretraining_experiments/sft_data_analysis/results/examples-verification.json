@@ -1,0 +1,32 @@
+{
+  "app_url": "https://modal.com/apps/ansh251/main/ap-bmuFh3uJkO8PsIByQPqZG0",
+  "function_call": "fc-01M9BNN7A4NS7K0EYCR9QW6H8K",
+  "previews_readback_verified": true,
+  "shared_user_assistant_format": true,
+  "supplied_sql_and_reasoning_preserved": true,
+  "normal_source_checksums_unchanged": true,
+  "abstention_dataset_unchanged": true,
+  "system_messages_added": false,
+  "files": {
+    "zero": {
+      "sha256": "0c6731bf9347ca567c6bd9bdfbcae77c9d4bf80926c62b7126528adda7bd6970",
+      "train": 3,
+      "val": 3
+    },
+    "low": {
+      "sha256": "3ec7197c2497513a1783548c9594b06937bb9860953f363b65f3ae962052459f",
+      "train": 3,
+      "val": 3
+    },
+    "medium": {
+      "sha256": "1d7c83bdd061aa9f7b5c5e2d948bd9b3d34347123076dc179078e76cd382b293",
+      "train": 3,
+      "val": 3
+    },
+    "high": {
+      "sha256": "bd6b5e2cb62624516de58877dbc05fd4024ac142aff2bd9622af0e4b5a961241",
+      "train": 3,
+      "val": 3
+    }
+  }
+}

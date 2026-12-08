@@ -1,0 +1,29 @@
+{
+  "status": "proposal, not finalized or assigned",
+  "low_max": 400,
+  "medium_max": 450,
+  "high_max": 1024,
+  "groups": {
+    "low": {
+      "count": 16377,
+      "mean": 361.8861818403859,
+      "median": 367.0,
+      "min": 231,
+      "max": 400
+    },
+    "medium": {
+      "count": 12553,
+      "mean": 424.5186011312037,
+      "median": 424.0,
+      "min": 401,
+      "max": 450
+    },
+    "high": {
+      "count": 16055,
+      "mean": 511.955590158829,
+      "median": 497.0,
+      "min": 451,
+      "max": 932
+    }
+  }
+}

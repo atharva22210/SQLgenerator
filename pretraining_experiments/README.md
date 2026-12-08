@@ -7,6 +7,9 @@ in this package. Python 3.13.15 and the committed `uv.lock` define the environme
 
 | Experiment | Code / execution guide | Analytical takeaways |
 | --- | --- | --- |
+| Loss landscape and checkpoint branches | [Design and commands](loss_landscape/README.md) | [Takeaways](loss_landscape/takeaways.md) |
+| Plain SGD: smaller batches and stability | [Design and commands](sgd_stability/README.md) | [Takeaways](sgd_stability/takeaways.md) |
+| Batch size and LR: six-run quarter-budget screen | [Design and commands](batch_lr_scaling/README.md) | [Takeaways](batch_lr_scaling/takeaways.md) |
 | Optimizer, batch size, and peak LR | [Design and commands](optimizer_batch_lr/README.md) | [Takeaways](optimizer_batch_lr/takeaways.md) |
 | Depth/width calibration at 6×512 | [Design and commands](aspect_ratio/calibration.md) | [Takeaways](aspect_ratio/takeaways.md) |
 | Sequence packing | [sequence_packing/launch.py](sequence_packing/launch.py), [commands](sequence_packing/README.md) | [Packing](sequence_packing/takeaways.md) |
@@ -221,3 +224,10 @@ Tests cover WSD phase boundaries, fixed validation across training seeds,
 unchanged experiment settings, exact CPU checkpoint replay, real offline W&B
 chart serialization, missing uploaded-history rejection, controlled analysis,
 and compatibility with earlier launch commands. No test submits training GPUs.
+
+## Warmup duration follow-up
+
+The seed/schedule experiment also has a prepared [300-update warmup comparison](seed_and_schedules/warmup_takeaways.md).
+It reuses the completed 100-update baselines and adds only two seed-1 runs:
+cosine and WSD linear. It has not been launched. WSD uses 300 warmup, 500 stable,
+and 200 decay updates, preserving the 1000-update / 131.072M-token budget.

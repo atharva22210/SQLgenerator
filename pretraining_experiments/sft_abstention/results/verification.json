@@ -1,0 +1,26 @@
+{
+  "app_url": "https://modal.com/apps/ansh251/main/ap-Uz1EDzR76TLclyIllnumA2",
+  "function_call": "fc-01M9BMV1C1J92ES88H5DPDRF1F",
+  "manifest_readback_matches": true,
+  "files_sha256_verified": true,
+  "split_audit_recomputed": true,
+  "no_system_messages": true,
+  "no_answerable_controls": true,
+  "all_original_anchors_preserved": true,
+  "three_budgets_per_question": true,
+  "per_budget_files_match_combined": true,
+  "previews_match_stored_records": true,
+  "normal_sql_previews_match_source_and_split": true,
+  "normal_sql_source_checksums_match_original_manifest": true,
+  "overlaps": {
+    "source_or_donor_id": 0,
+    "family": 0,
+    "domain": 0,
+    "provided_schema": 0,
+    "question": 0
+  },
+  "rows": {
+    "train": 9000,
+    "val": 900
+  }
+}

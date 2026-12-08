@@ -1,0 +1,489 @@
+{
+  "workspace": "ansh251",
+  "environment": "main",
+  "volume": "sqlgen-sft-data",
+  "bundle": "sft-prep-20261206-v1",
+  "output": "abstention-v1",
+  "source_manifest_sha256": "3e0385eb591e740b65cb4d6b8400a5f06029c50f8e2505c05c16042e5ebddf29",
+  "historical_backup": "history/3e0385eb591e740b",
+  "parent_split": "splits-domain-v2",
+  "seed": 42,
+  "tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1",
+  "system_prompt": false,
+  "message_roles": [
+    "user",
+    "assistant"
+  ],
+  "abstention_only": true,
+  "format_revision": 4,
+  "reasoning_source": "visible-schema-explanations-v1",
+  "reasoning_caps": {
+    "zero": 0,
+    "low": 400,
+    "medium": 450
+  },
+  "budget_policy": "Requested ceilings, not SQL trace-length bins; no minimum length or padding",
+  "reasoning_policy": "Deterministic synthetic explanations of visible table/column facts; no source SQL explanation or external model",
+  "sampling_policy": "Choose an anchor, then its budget; use combined OR per-budget files, never both",
+  "training_submitted": false,
+  "splits": {
+    "train": {
+      "rows": 9000,
+      "source_questions": 3000,
+      "answerable": 0,
+      "abstain": 9000,
+      "budgets": {
+        "zero": 3000,
+        "low": 3000,
+        "medium": 3000
+      },
+      "negative_types": {
+        "different_domain_schema": 5673,
+        "same_domain_wrong_schema": 3000,
+        "missing_required_table": 327
+      },
+      "lengths": {
+        "zero": {
+          "reasoning_tokens": {
+            "count": 3000,
+            "min": 0,
+            "max": 0,
+            "mean": 0.0,
+            "total": 0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p33.333": 0.0,
+            "p50": 0.0,
+            "p66.667": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "assistant_tokens": {
+            "count": 3000,
+            "min": 28,
+            "max": 62,
+            "mean": 32.95366666666666,
+            "total": 98861,
+            "p1": 28.0,
+            "p5": 29.0,
+            "p10": 30.0,
+            "p25": 31.0,
+            "p33.333": 32.0,
+            "p50": 33.0,
+            "p66.667": 34.0,
+            "p75": 34.0,
+            "p90": 36.0,
+            "p95": 38.0,
+            "p99": 42.0
+          },
+          "conversation_tokens": {
+            "count": 3000,
+            "min": 81,
+            "max": 202,
+            "mean": 109.35533333333333,
+            "total": 328066,
+            "p1": 88.0,
+            "p5": 93.0,
+            "p10": 96.0,
+            "p25": 100.0,
+            "p33.333": 103.0,
+            "p50": 107.0,
+            "p66.667": 112.0,
+            "p75": 115.0,
+            "p90": 126.0,
+            "p95": 135.0,
+            "p99": 156.00999999999976
+          }
+        },
+        "low": {
+          "reasoning_tokens": {
+            "count": 3000,
+            "min": 27,
+            "max": 65,
+            "mean": 37.406333333333336,
+            "total": 112219,
+            "p1": 29.0,
+            "p5": 31.0,
+            "p10": 32.0,
+            "p25": 34.0,
+            "p33.333": 35.0,
+            "p50": 37.0,
+            "p66.667": 39.0,
+            "p75": 40.0,
+            "p90": 43.0,
+            "p95": 46.0,
+            "p99": 52.0
+          },
+          "assistant_tokens": {
+            "count": 3000,
+            "min": 60,
+            "max": 127,
+            "mean": 75.37,
+            "total": 226110,
+            "p1": 63.0,
+            "p5": 66.0,
+            "p10": 68.0,
+            "p25": 71.0,
+            "p33.333": 72.0,
+            "p50": 75.0,
+            "p66.667": 77.0,
+            "p75": 79.0,
+            "p90": 83.0,
+            "p95": 87.0,
+            "p99": 98.0
+          },
+          "conversation_tokens": {
+            "count": 3000,
+            "min": 121,
+            "max": 273,
+            "mean": 153.77166666666668,
+            "total": 461315,
+            "p1": 128.0,
+            "p5": 134.0,
+            "p10": 137.0,
+            "p25": 143.0,
+            "p33.333": 146.0,
+            "p50": 151.0,
+            "p66.667": 156.0,
+            "p75": 160.0,
+            "p90": 173.0,
+            "p95": 184.0,
+            "p99": 214.00999999999976
+          }
+        },
+        "medium": {
+          "reasoning_tokens": {
+            "count": 3000,
+            "min": 98,
+            "max": 209,
+            "mean": 119.899,
+            "total": 359697,
+            "p1": 102.0,
+            "p5": 106.0,
+            "p10": 109.0,
+            "p25": 113.0,
+            "p33.333": 114.0,
+            "p50": 117.0,
+            "p66.667": 121.0,
+            "p75": 123.0,
+            "p90": 133.0,
+            "p95": 146.04999999999973,
+            "p99": 169.0
+          },
+          "assistant_tokens": {
+            "count": 3000,
+            "min": 132,
+            "max": 260,
+            "mean": 157.883,
+            "total": 473649,
+            "p1": 137.0,
+            "p5": 142.0,
+            "p10": 145.0,
+            "p25": 150.0,
+            "p33.333": 151.0,
+            "p50": 155.0,
+            "p66.667": 159.0,
+            "p75": 162.0,
+            "p90": 173.0,
+            "p95": 188.0,
+            "p99": 212.0
+          },
+          "conversation_tokens": {
+            "count": 3000,
+            "min": 190,
+            "max": 405,
+            "mean": 236.28466666666668,
+            "total": 708854,
+            "p1": 202.0,
+            "p5": 210.0,
+            "p10": 214.0,
+            "p25": 222.0,
+            "p33.333": 225.0,
+            "p50": 231.0,
+            "p66.667": 238.0,
+            "p75": 243.0,
+            "p90": 262.0,
+            "p95": 287.0,
+            "p99": 331.0
+          }
+        }
+      },
+      "negative_types_by_question": {
+        "different_domain_schema": 1891,
+        "same_domain_wrong_schema": 1000,
+        "missing_required_table": 109
+      }
+    },
+    "val": {
+      "rows": 900,
+      "source_questions": 300,
+      "answerable": 0,
+      "abstain": 900,
+      "budgets": {
+        "zero": 300,
+        "low": 300,
+        "medium": 300
+      },
+      "negative_types": {
+        "different_domain_schema": 558,
+        "same_domain_wrong_schema": 300,
+        "missing_required_table": 42
+      },
+      "lengths": {
+        "zero": {
+          "reasoning_tokens": {
+            "count": 300,
+            "min": 0,
+            "max": 0,
+            "mean": 0.0,
+            "total": 0,
+            "p1": 0.0,
+            "p5": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p33.333": 0.0,
+            "p50": 0.0,
+            "p66.667": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "p95": 0.0,
+            "p99": 0.0
+          },
+          "assistant_tokens": {
+            "count": 300,
+            "min": 28,
+            "max": 43,
+            "mean": 33.14333333333333,
+            "total": 9943,
+            "p1": 28.990000000000002,
+            "p5": 30.0,
+            "p10": 30.0,
+            "p25": 31.0,
+            "p33.333": 32.0,
+            "p50": 33.0,
+            "p66.667": 34.0,
+            "p75": 35.0,
+            "p90": 36.0,
+            "p95": 38.0,
+            "p99": 42.0
+          },
+          "conversation_tokens": {
+            "count": 300,
+            "min": 84,
+            "max": 172,
+            "mean": 108.39666666666666,
+            "total": 32519,
+            "p1": 88.0,
+            "p5": 93.0,
+            "p10": 95.0,
+            "p25": 100.0,
+            "p33.333": 103.0,
+            "p50": 107.0,
+            "p66.667": 111.0,
+            "p75": 113.0,
+            "p90": 124.0,
+            "p95": 131.0,
+            "p99": 145.01
+          }
+        },
+        "low": {
+          "reasoning_tokens": {
+            "count": 300,
+            "min": 29,
+            "max": 66,
+            "mean": 37.72,
+            "total": 11316,
+            "p1": 29.0,
+            "p5": 31.0,
+            "p10": 32.0,
+            "p25": 34.0,
+            "p33.333": 35.0,
+            "p50": 37.0,
+            "p66.667": 39.0,
+            "p75": 40.0,
+            "p90": 43.0,
+            "p95": 46.0,
+            "p99": 56.0
+          },
+          "assistant_tokens": {
+            "count": 300,
+            "min": 63,
+            "max": 112,
+            "mean": 75.85666666666667,
+            "total": 22757,
+            "p1": 64.0,
+            "p5": 66.0,
+            "p10": 68.0,
+            "p25": 71.0,
+            "p33.333": 72.0,
+            "p50": 75.0,
+            "p66.667": 78.0,
+            "p75": 79.25,
+            "p90": 83.10000000000002,
+            "p95": 87.0,
+            "p99": 102.0
+          },
+          "conversation_tokens": {
+            "count": 300,
+            "min": 121,
+            "max": 215,
+            "mean": 153.11,
+            "total": 45933,
+            "p1": 126.97,
+            "p5": 133.0,
+            "p10": 136.0,
+            "p25": 142.75,
+            "p33.333": 146.0,
+            "p50": 151.0,
+            "p66.667": 157.0,
+            "p75": 159.0,
+            "p90": 172.0,
+            "p95": 184.0,
+            "p99": 207.03999999999996
+          }
+        },
+        "medium": {
+          "reasoning_tokens": {
+            "count": 300,
+            "min": 98,
+            "max": 174,
+            "mean": 119.32333333333334,
+            "total": 35797,
+            "p1": 102.98,
+            "p5": 106.0,
+            "p10": 109.0,
+            "p25": 112.0,
+            "p33.333": 114.0,
+            "p50": 117.0,
+            "p66.667": 121.0,
+            "p75": 123.0,
+            "p90": 130.0,
+            "p95": 146.05,
+            "p99": 163.01999999999998
+          },
+          "assistant_tokens": {
+            "count": 300,
+            "min": 131,
+            "max": 226,
+            "mean": 157.53,
+            "total": 47259,
+            "p1": 137.99,
+            "p5": 143.0,
+            "p10": 145.0,
+            "p25": 149.75,
+            "p33.333": 151.0,
+            "p50": 154.0,
+            "p66.667": 159.0,
+            "p75": 161.0,
+            "p90": 171.0,
+            "p95": 183.20000000000005,
+            "p99": 208.01999999999998
+          },
+          "conversation_tokens": {
+            "count": 300,
+            "min": 192,
+            "max": 326,
+            "mean": 234.78333333333333,
+            "total": 70435,
+            "p1": 201.99,
+            "p5": 209.9,
+            "p10": 213.0,
+            "p25": 220.0,
+            "p33.333": 224.0,
+            "p50": 231.0,
+            "p66.667": 238.0,
+            "p75": 242.0,
+            "p90": 259.1,
+            "p95": 282.05,
+            "p99": 319.03999999999996
+          }
+        }
+      },
+      "negative_types_by_question": {
+        "different_domain_schema": 186,
+        "same_domain_wrong_schema": 100,
+        "missing_required_table": 14
+      }
+    }
+  },
+  "overlaps": {
+    "source_or_donor_id": 0,
+    "family": 0,
+    "domain": 0,
+    "provided_schema": 0,
+    "question": 0
+  },
+  "files": {
+    "train.parquet": {
+      "rows": 9000,
+      "bytes": 1382094,
+      "sha256": "4062d37500cde7e46a21d944b2f74ac57b85375065822c12bba4c049251c1ad7"
+    },
+    "train/zero.parquet": {
+      "rows": 3000,
+      "bytes": 644877,
+      "sha256": "3fddd827b4000db6ec6df6b3dcc5eda24186daf70d6d936731ac879b030e20d9"
+    },
+    "train/low.parquet": {
+      "rows": 3000,
+      "bytes": 774099,
+      "sha256": "28c56649ec951fca4ab349d4e4d657fe222a374682d0e04da16f528ca479d971"
+    },
+    "train/medium.parquet": {
+      "rows": 3000,
+      "bytes": 945930,
+      "sha256": "41fa55117ec9d5d703384a331404b48bcc69e020917a55f307ba69760f6d6b93"
+    },
+    "val.parquet": {
+      "rows": 900,
+      "bytes": 147697,
+      "sha256": "e5ed1975eadfc3e8dc171aee0f59c5cfaf3876ceb83bc4598da7c762026b3096"
+    },
+    "val/zero.parquet": {
+      "rows": 300,
+      "bytes": 74883,
+      "sha256": "5058c28351d16e815a7cacaa8aac536129315c4e160ec05524b1b63f6f620715"
+    },
+    "val/low.parquet": {
+      "rows": 300,
+      "bytes": 89388,
+      "sha256": "38f1fc81fc8c031a921e4698ec5cddf1963a4b4d9fa9169688f15a2580026f87"
+    },
+    "val/medium.parquet": {
+      "rows": 300,
+      "bytes": 108300,
+      "sha256": "63c8a51e2aac9fcb6cbcc5de0531c9a422e5cdf88a7ba1f30c78f28e34fde606"
+    },
+    "examples.json": {
+      "bytes": 44560,
+      "sha256": "7bf83da27ed3b294588c20eb2b1899d1ff8911370e4c1102c34d7f1edfacc08e",
+      "examples": 18
+    },
+    "examples/zero/examples.json": {
+      "bytes": 11474,
+      "sha256": "662a024087192db2f45d463af5095a428e6a65a31cfc9d937dd02fa63243919c",
+      "examples": 6
+    },
+    "examples/low/examples.json": {
+      "bytes": 14112,
+      "sha256": "54826e764dc1df38d0e200dbb187488422953e0c4ff21956d8d90a9729fc0326",
+      "examples": 6
+    },
+    "examples/medium/examples.json": {
+      "bytes": 19042,
+      "sha256": "38f3cd3ff393a39e29ac8b4046833ec39de09e505171e2798693312c957bd083",
+      "examples": 6
+    }
+  },
+  "limitations": [
+    "Literal table requests only; not complete semantic unanswerability coverage.",
+    "No missing-column, ambiguous-business-rule, or live retrieval-error labels.",
+    "Label audits do not establish learned abstention before SFT.",
+    "Template variation is not independently human-reviewed language diversity.",
+    "Budget labels require the same prompt/target convention in normal SQL SFT examples."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "app_url": "https://modal.com/apps/ansh251/main/ap-yiFpkMBr21WilaqdXiJA2l",
+  "function_call": "fc-01M9BD6HSG8TJFZ5K37RV24DR2",
+  "manifest_readback_matches": true,
+  "files_sha256_verified": true,
+  "split_audit_recomputed": true,
+  "overlaps": {
+    "source_or_donor_id": 0,
+    "family": 0,
+    "domain": 0,
+    "provided_schema": 0,
+    "question": 0
+  },
+  "conversation_tokens": {
+    "train": {
+      "min": 100,
+      "max": 313,
+      "mean": 146.59016666666668
+    },
+    "val": {
+      "min": 103,
+      "max": 237,
+      "mean": 144.97833333333332
+    }
+  }
+}

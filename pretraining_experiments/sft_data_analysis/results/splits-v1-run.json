@@ -1,0 +1,8 @@
+{
+  "app_url": "https://modal.com/apps/ansh251/main/ap-5mhi8e6DwxAQQJmJOjR8lm",
+  "function_call": "fc-01M93TY6G0T594XC5VPNKWZDVZ",
+  "manifest_read_back_matches": true,
+  "manifest_sha256": "1279c281d2cf3436cc433b8135b9c90cb18c26041c505f466da647389bd67dd7",
+  "assignment_files_sha256_verified": true,
+  "sql_question_chat_prompt_cross_source_matches": {}
+}

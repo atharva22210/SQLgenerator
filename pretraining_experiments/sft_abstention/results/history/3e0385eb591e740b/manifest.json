@@ -1,0 +1,87 @@
+{
+  "workspace": "ansh251",
+  "environment": "main",
+  "volume": "sqlgen-sft-data",
+  "bundle": "sft-prep-20261206-v1",
+  "output": "abstention-v1",
+  "seed": 42,
+  "tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1",
+  "parent_split": "splits-domain-v2",
+  "parent_manifest_sha256": "602dec64405fd6e08f0a23fe619eb1e97b5d6444fa0069c1489a8b1816793f52",
+  "eligible_anchors": {
+    "train": 3647,
+    "val": 435
+  },
+  "skipped": {
+    "train/no_explicit_required_table": 36112,
+    "val/no_explicit_required_table": 4103
+  },
+  "splits": {
+    "train": {
+      "rows": 3000,
+      "answerable": 0,
+      "abstain": 3000,
+      "negative_types": {
+        "different_domain_schema": 1891,
+        "same_domain_wrong_schema": 1000,
+        "missing_required_table": 109
+      },
+      "source_questions": 3000
+    },
+    "val": {
+      "rows": 300,
+      "answerable": 0,
+      "abstain": 300,
+      "negative_types": {
+        "different_domain_schema": 186,
+        "same_domain_wrong_schema": 100,
+        "missing_required_table": 14
+      },
+      "source_questions": 300
+    }
+  },
+  "overlaps": {
+    "source_or_donor_id": 0,
+    "family": 0,
+    "domain": 0,
+    "provided_schema": 0,
+    "question": 0
+  },
+  "files": {
+    "train.parquet": {
+      "rows": 3000,
+      "bytes": 561101,
+      "sha256": "ab12f0e5e4d6d41563c6e72e864c4a8ca6bbffab3c3b75dfb98f72bd1e685c38"
+    },
+    "val.parquet": {
+      "rows": 300,
+      "bytes": 62889,
+      "sha256": "fac7a11e8b8ae02a21101b8b1ba3c0cb62c52eab6c322685fb444d28473c2005"
+    }
+  },
+  "training_submitted": false,
+  "context": "User/assistant Role headers and one final EOS; no system message or truncation",
+  "source_policy": "Current retained domain-v2 MySQL pool, not the full 64,550-row source",
+  "training_policy": "Abstention-only auxiliary bucket; normal SQL/chat files supply answerable examples",
+  "limitations": [
+    "Literal table requests only; not complete semantic unanswerability coverage.",
+    "No missing-column, ambiguous-business-rule, or live retrieval-error labels.",
+    "Label audits do not establish learned abstention before SFT."
+  ],
+  "system_prompt": false,
+  "message_roles": [
+    "user",
+    "assistant"
+  ],
+  "format_revision": 3,
+  "system_messages_removed": 6600,
+  "supersedes_manifest_sha256": "2427733ee595579ec644a49cd63ec6f51eaaad0c4d27e2dd1746b045c025e2fb",
+  "historical_backup": "history/2427733ee595579e",
+  "system_messages_removed_in_revision": 0,
+  "abstention_only": true,
+  "answerable_controls_removed": 3300,
+  "requested_examples": {
+    "train": 3000,
+    "val": 300
+  }
+}

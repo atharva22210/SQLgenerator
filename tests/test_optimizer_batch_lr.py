@@ -7,7 +7,7 @@ import torch
 
 from pretraining_experiments.optimizer_batch_lr.plan import TOKEN_BUDGET, experiment_plan
 from training.config import TrainConfig, checkpoint_config_matches
-from training.optimizers import build_optimizer
+from training.optimizers import DecoupledSGD, build_optimizer
 from training.schedules import learning_rate, wsd_boundaries
 
 
@@ -37,8 +37,8 @@ class OptimizerSweepTests(unittest.TestCase):
                 config = TrainConfig(optimizer=name, peak_lr=.02, weight_decay=0)
                 optimizer = build_optimizer(model, config)
                 if name == 'sgd':
-                    self.assertIsInstance(optimizer, torch.optim.SGD)
-                    self.assertEqual(optimizer.defaults['momentum'], 0.0)
+                    self.assertIsInstance(optimizer, DecoupledSGD)
+                    self.assertEqual(optimizer.defaults.get('momentum', 0.0), 0.0)
                 for p in model.parameters():
                     p.grad = torch.ones_like(p)
                 optimizer.step()

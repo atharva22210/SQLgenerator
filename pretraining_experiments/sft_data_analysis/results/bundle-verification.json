@@ -1,0 +1,16 @@
+{
+  "workspace": "ansh251",
+  "environment": "main",
+  "volume": "sqlgen-sft-data",
+  "bundle": "sft-prep-20261206-v1",
+  "source_files_verified": true,
+  "chat_files_verified": true,
+  "chat_rows": {
+    "train": 460341,
+    "test": 24229
+  },
+  "thresholds_finalized": false,
+  "training_submitted": false,
+  "sql_rows": 45000,
+  "sql_tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1"
+}

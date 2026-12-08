@@ -1,0 +1,175 @@
+{
+  "budget": "medium",
+  "preview_only": true,
+  "note": "messages shows the shared user/assistant format; content is the text of that role. Other fields are source metadata. Training Parquets unchanged; sql_explanation excluded.",
+  "source_files": {
+    "train": {
+      "path": "splits-domain-v2/sql/train/medium.parquet",
+      "sha256": "beb9c6f6c5e48bce4f10216c807dd784aad95935f38b4906628d5c97fb58b0f1"
+    },
+    "val": {
+      "path": "splits-domain-v2/sql/val/medium.parquet",
+      "sha256": "6c5d42feb221c96bb4d9e9c16289cd8b4cb0e3bfd57a00401f164a51d4e2f9cb"
+    }
+  },
+  "train": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE equipment_maintenance (equipment_type VARCHAR(255), maintenance_frequency INT);\n\nQuestion:\nList all the unique equipment types and their corresponding total maintenance frequency from the equipment_maintenance table."
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\n1. Parse the natural language request: identify the main goal (list each equipment type) and the metric to compute (total maintenance frequency). Note that the word \"unique\" implies grouping by equipment_type, and \"total\" indicates a sum aggregation.\n2. Examine the provided schema: the table equipment_maintenance contains two columns\u2014equipment_type (VARCHAR) and maintenance_frequency (INT). No other tables or foreign keys are mentioned, so all needed data resides in this single table.\n3. Determine which columns are needed: equipment_type is required for the output list, and maintenance_frequency is needed for the aggregation. No filtering conditions are mentioned, so all rows should be considered.\n4. Map the requirement to SQL concepts: because we need a total per equipment_type, we will use GROUP BY on equipment_type and apply the SUM aggregate function to maintenance_frequency. The result column should be aliased as total_maintenance_frequency for clarity.\n5. Outline the query skeleton: start with SELECT clause listing equipment_type and the aggregated expression, then specify FROM equipment_maintenance, and finally add GROUP BY equipment_type.\n6. Choose the appropriate SQL constructs: SELECT for column selection, SUM() for aggregation, AS for aliasing, FROM to indicate the source table, and GROUP BY to group rows by equipment_type. No WHERE, JOIN, ORDER BY, or HAVING clauses are needed for this request.\n7. Assemble the query incrementally: a) write the FROM clause \u2013 \"FROM equipment_maintenance\"; b) add the SELECT list \u2013 \"SELECT equipment_type, SUM(maintenance_frequency) AS total_maintenance_frequency\"; c) attach the GROUP BY clause \u2013 \"GROUP BY equipment_type\".\n8. Validate the constructed query against the request: it returns each distinct equipment_type with the summed maintenance_frequency, matching the description of \"unique equipment types and their corresponding total maintenance frequency\". No syntax errors are present, and all required elements are covered.\n</think>\n<sql>\nSELECT equipment_type, SUM(maintenance_frequency) AS total_maintenance_frequency FROM equipment_maintenance GROUP BY equipment_type;\n</sql>"
+        }
+      ],
+      "source_id": 5098,
+      "schema_group": "sql-family-5098",
+      "split": "train",
+      "question": "List all the unique equipment types and their corresponding total maintenance frequency from the equipment_maintenance table.",
+      "schema": "CREATE TABLE equipment_maintenance (equipment_type VARCHAR(255), maintenance_frequency INT);",
+      "sql": "SELECT equipment_type, SUM(maintenance_frequency) AS total_maintenance_frequency FROM equipment_maintenance GROUP BY equipment_type;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 1,
+      "budget": "medium",
+      "reasoning": "1. Parse the natural language request: identify the main goal (list each equipment type) and the metric to compute (total maintenance frequency). Note that the word \"unique\" implies grouping by equipment_type, and \"total\" indicates a sum aggregation.\n2. Examine the provided schema: the table equipment_maintenance contains two columns\u2014equipment_type (VARCHAR) and maintenance_frequency (INT). No other tables or foreign keys are mentioned, so all needed data resides in this single table.\n3. Determine which columns are needed: equipment_type is required for the output list, and maintenance_frequency is needed for the aggregation. No filtering conditions are mentioned, so all rows should be considered.\n4. Map the requirement to SQL concepts: because we need a total per equipment_type, we will use GROUP BY on equipment_type and apply the SUM aggregate function to maintenance_frequency. The result column should be aliased as total_maintenance_frequency for clarity.\n5. Outline the query skeleton: start with SELECT clause listing equipment_type and the aggregated expression, then specify FROM equipment_maintenance, and finally add GROUP BY equipment_type.\n6. Choose the appropriate SQL constructs: SELECT for column selection, SUM() for aggregation, AS for aliasing, FROM to indicate the source table, and GROUP BY to group rows by equipment_type. No WHERE, JOIN, ORDER BY, or HAVING clauses are needed for this request.\n7. Assemble the query incrementally: a) write the FROM clause \u2013 \"FROM equipment_maintenance\"; b) add the SELECT list \u2013 \"SELECT equipment_type, SUM(maintenance_frequency) AS total_maintenance_frequency\"; c) attach the GROUP BY clause \u2013 \"GROUP BY equipment_type\".\n8. Validate the constructed query against the request: it returns each distinct equipment_type with the summed maintenance_frequency, matching the description of \"unique equipment types and their corresponding total maintenance frequency\". No syntax errors are present, and all required elements are covered.",
+      "reasoning_tokens": 424,
+      "domain": "defense industry",
+      "sql_complexity": "aggregation"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE upgrades (id INT, cost FLOAT, type TEXT);\n\nQuestion:\nFind the energy efficiency upgrades with the highest cost and their types."
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\n1. Read the natural language request carefully: it asks for the energy\u2011efficiency upgrades that have the highest cost and also wants to return each upgrade's type together with its cost.\n2. Identify the relevant table from the schema. The schema defines a single table `upgrades` with columns `id`, `cost`, and `type`; this table contains all information needed, so no joins are required.\n3. Determine the core operation required by the request: we need the row(s) with the maximum `cost`. This is a ranking problem, not a simple aggregation, because we must also return the `type` column for the top\u2011cost row(s).\n4. Choose a SQL construct that can isolate the highest\u2011cost row while preserving other columns. Options include `ORDER BY cost DESC LIMIT 1`, a sub\u2011query with `MAX(cost)`, or a window function with `ROW_NUMBER()`. The window function approach is robust when ties need handling, so we select `ROW_NUMBER() OVER (ORDER BY cost DESC)`.\n5. Draft the inner sub\u2011query that adds a row number based on descending cost: `SELECT type, cost, ROW_NUMBER() OVER (ORDER BY cost DESC) AS rn FROM upgrades`. This step creates a ranking for every upgrade.\n6. Filter the ranked results to keep only the row(s) where the row number equals 1, i.e., the highest\u2011cost upgrade(s): `SELECT type, cost FROM ( ... ) sub WHERE rn = 1`.\n7. Assemble the full query by placing the inner ranking query inside a derived table (`sub`) and applying the outer filter, resulting in the final SQL statement.\n8. Verify the query meets all requirements: it returns `type` and `cost`, includes only the upgrade(s) with the maximum cost, and works on the given schema without unnecessary joins or aggregations.\n</think>\n<sql>\nSELECT type, cost FROM (SELECT type, cost, ROW_NUMBER() OVER (ORDER BY cost DESC) as rn FROM upgrades) sub WHERE rn = 1;\n</sql>"
+        }
+      ],
+      "source_id": 5101,
+      "schema_group": "sql-family-5101",
+      "split": "train",
+      "question": "Find the energy efficiency upgrades with the highest cost and their types.",
+      "schema": "CREATE TABLE upgrades (id INT, cost FLOAT, type TEXT);",
+      "sql": "SELECT type, cost FROM (SELECT type, cost, ROW_NUMBER() OVER (ORDER BY cost DESC) as rn FROM upgrades) sub WHERE rn = 1;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 4,
+      "budget": "medium",
+      "reasoning": "1. Read the natural language request carefully: it asks for the energy\u2011efficiency upgrades that have the highest cost and also wants to return each upgrade's type together with its cost.\n2. Identify the relevant table from the schema. The schema defines a single table `upgrades` with columns `id`, `cost`, and `type`; this table contains all information needed, so no joins are required.\n3. Determine the core operation required by the request: we need the row(s) with the maximum `cost`. This is a ranking problem, not a simple aggregation, because we must also return the `type` column for the top\u2011cost row(s).\n4. Choose a SQL construct that can isolate the highest\u2011cost row while preserving other columns. Options include `ORDER BY cost DESC LIMIT 1`, a sub\u2011query with `MAX(cost)`, or a window function with `ROW_NUMBER()`. The window function approach is robust when ties need handling, so we select `ROW_NUMBER() OVER (ORDER BY cost DESC)`.\n5. Draft the inner sub\u2011query that adds a row number based on descending cost: `SELECT type, cost, ROW_NUMBER() OVER (ORDER BY cost DESC) AS rn FROM upgrades`. This step creates a ranking for every upgrade.\n6. Filter the ranked results to keep only the row(s) where the row number equals 1, i.e., the highest\u2011cost upgrade(s): `SELECT type, cost FROM ( ... ) sub WHERE rn = 1`.\n7. Assemble the full query by placing the inner ranking query inside a derived table (`sub`) and applying the outer filter, resulting in the final SQL statement.\n8. Verify the query meets all requirements: it returns `type` and `cost`, includes only the upgrade(s) with the maximum cost, and works on the given schema without unnecessary joins or aggregations.",
+      "reasoning_tokens": 406,
+      "domain": "energy",
+      "sql_complexity": "window functions"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE artist (id INT, name VARCHAR(50));\nCREATE TABLE artists_valuation (artist_id INT, valuation INT);\n\nQuestion:\nWhat is the total value of artworks for each artist in the 'artists_valuation' table?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\n1. Read the natural language request carefully: it asks for the total value of artworks for each artist, implying we need to aggregate valuations per artist and return one row per artist.\n2. Examine the provided schema. There are two tables: 'artist' (id, name) and 'artists_valuation' (artist_id, valuation). The 'artist_id' column in 'artists_valuation' references 'artist.id', establishing a one\u2011to\u2011many relationship between artists and their valuations.\n3. Identify the columns needed for the output: the artist's name (from 'artist') and the sum of all valuation amounts (from 'artists_valuation'). No filtering conditions are mentioned, so all rows should be considered.\n4. Translate the requirement into SQL concepts: we need a JOIN to combine artist names with their valuations, and an aggregation (SUM) grouped by each artist.\n5. Choose the appropriate join type. Since every valuation belongs to an existing artist and we only need artists that have valuations, an INNER JOIN on artist.id = artists_valuation.artist_id is sufficient.\n6. Draft the SELECT clause: include 'artist.name' and 'SUM(artists_valuation.valuation) AS total_valuation'.\n7. Add the FROM clause with the chosen join: 'FROM artist a JOIN artists_valuation av ON a.id = av.artist_id'.\n8. Append the GROUP BY clause. To satisfy SQL standards and ensure deterministic results, group by the columns that are not aggregated: 'GROUP BY a.id, a.name'.\n9. Assemble the full query from the pieces built in steps 6\u20118, checking that aliases are consistent and that the aggregation column is correctly named.\n10. Perform a quick mental validation: the query selects each artist's name, sums all related valuation rows, and returns one row per artist, exactly matching the natural language request.\n</think>\n<sql>\nSELECT a.name, SUM(av.valuation) AS total_valuation FROM artist a JOIN artists_valuation av ON a.id = av.artist_id GROUP BY a.id, a.name;\n</sql>"
+        }
+      ],
+      "source_id": 5114,
+      "schema_group": "sql-family-5114",
+      "split": "train",
+      "question": "What is the total value of artworks for each artist in the 'artists_valuation' table?",
+      "schema": "CREATE TABLE artist (id INT, name VARCHAR(50));\nCREATE TABLE artists_valuation (artist_id INT, valuation INT);",
+      "sql": "SELECT a.name, SUM(av.valuation) AS total_valuation FROM artist a JOIN artists_valuation av ON a.id = av.artist_id GROUP BY a.id, a.name;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 17,
+      "budget": "medium",
+      "reasoning": "1. Read the natural language request carefully: it asks for the total value of artworks for each artist, implying we need to aggregate valuations per artist and return one row per artist.\n2. Examine the provided schema. There are two tables: 'artist' (id, name) and 'artists_valuation' (artist_id, valuation). The 'artist_id' column in 'artists_valuation' references 'artist.id', establishing a one\u2011to\u2011many relationship between artists and their valuations.\n3. Identify the columns needed for the output: the artist's name (from 'artist') and the sum of all valuation amounts (from 'artists_valuation'). No filtering conditions are mentioned, so all rows should be considered.\n4. Translate the requirement into SQL concepts: we need a JOIN to combine artist names with their valuations, and an aggregation (SUM) grouped by each artist.\n5. Choose the appropriate join type. Since every valuation belongs to an existing artist and we only need artists that have valuations, an INNER JOIN on artist.id = artists_valuation.artist_id is sufficient.\n6. Draft the SELECT clause: include 'artist.name' and 'SUM(artists_valuation.valuation) AS total_valuation'.\n7. Add the FROM clause with the chosen join: 'FROM artist a JOIN artists_valuation av ON a.id = av.artist_id'.\n8. Append the GROUP BY clause. To satisfy SQL standards and ensure deterministic results, group by the columns that are not aggregated: 'GROUP BY a.id, a.name'.\n9. Assemble the full query from the pieces built in steps 6\u20118, checking that aliases are consistent and that the aggregation column is correctly named.\n10. Perform a quick mental validation: the query selects each artist's name, sums all related valuation rows, and returns one row per artist, exactly matching the natural language request.",
+      "reasoning_tokens": 426,
+      "domain": "arts operations and management",
+      "sql_complexity": "single join"
+    }
+  ],
+  "val": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE vessels (id INT, name TEXT, max_cargo_weight INT);\n\nQuestion:\nWhat is the maximum cargo weight for VesselC?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\n1. Read the natural language request carefully: it asks for the *maximum cargo weight* associated with a vessel named *VesselC*. Identify the key entity (vessel) and the attribute to retrieve (max_cargo_weight).\n2. Examine the provided database schema. The CREATE TABLE statement defines a table called **vessels** with columns: id, name, and max_cargo_weight. No other tables are present, so the answer must come from this single table.\n3. Determine which column(s) satisfy the request. The phrase \"maximum cargo weight\" directly matches the column **max_cargo_weight**. No aggregation (e.g., MAX()) is needed because the column already stores the maximum weight for each vessel.\n4. Identify the filtering condition. The request specifies the vessel name \"VesselC\", so we need to restrict rows where the **name** column equals the literal string 'VesselC'.\n5. Choose the appropriate SQL clause for the filter. A simple **WHERE** clause is sufficient because we are selecting from a single table without joins.\n6. Draft the SELECT clause: we only need the **max_cargo_weight** column, so the SELECT list will contain that column alone.\n7. Combine the SELECT list and the WHERE clause into a complete query skeleton: `SELECT max_cargo_weight FROM vessels WHERE name = ?;`.\n8. Substitute the actual string value from the request into the placeholder, ensuring proper quoting for a TEXT literal: `SELECT max_cargo_weight FROM vessels WHERE name = 'VesselC';`.\n9. Validate the final query against the requirements: it retrieves the max_cargo_weight column, filters exactly one vessel named VesselC, and uses only the vessels table as dictated by the schema. The query therefore fulfills the natural language request.\n</think>\n<sql>\nSELECT max_cargo_weight FROM vessels WHERE name = 'VesselC';\n</sql>"
+        }
+      ],
+      "source_id": 5130,
+      "schema_group": "sql-family-5130",
+      "split": "val",
+      "question": "What is the maximum cargo weight for VesselC?",
+      "schema": "CREATE TABLE vessels (id INT, name TEXT, max_cargo_weight INT);",
+      "sql": "SELECT max_cargo_weight FROM vessels WHERE name = 'VesselC';",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 33,
+      "budget": "medium",
+      "reasoning": "1. Read the natural language request carefully: it asks for the *maximum cargo weight* associated with a vessel named *VesselC*. Identify the key entity (vessel) and the attribute to retrieve (max_cargo_weight).\n2. Examine the provided database schema. The CREATE TABLE statement defines a table called **vessels** with columns: id, name, and max_cargo_weight. No other tables are present, so the answer must come from this single table.\n3. Determine which column(s) satisfy the request. The phrase \"maximum cargo weight\" directly matches the column **max_cargo_weight**. No aggregation (e.g., MAX()) is needed because the column already stores the maximum weight for each vessel.\n4. Identify the filtering condition. The request specifies the vessel name \"VesselC\", so we need to restrict rows where the **name** column equals the literal string 'VesselC'.\n5. Choose the appropriate SQL clause for the filter. A simple **WHERE** clause is sufficient because we are selecting from a single table without joins.\n6. Draft the SELECT clause: we only need the **max_cargo_weight** column, so the SELECT list will contain that column alone.\n7. Combine the SELECT list and the WHERE clause into a complete query skeleton: `SELECT max_cargo_weight FROM vessels WHERE name = ?;`.\n8. Substitute the actual string value from the request into the placeholder, ensuring proper quoting for a TEXT literal: `SELECT max_cargo_weight FROM vessels WHERE name = 'VesselC';`.\n9. Validate the final query against the requirements: it retrieves the max_cargo_weight column, filters exactly one vessel named VesselC, and uses only the vessels table as dictated by the schema. The query therefore fulfills the natural language request.",
+      "reasoning_tokens": 416,
+      "domain": "maritime",
+      "sql_complexity": "basic SQL"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE production (prod_id INT, well_id INT, prod_date DATE, production_rate FLOAT);\n\nQuestion:\nWhat is the monthly production trend for a specific well?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\n1. Read the natural language request carefully: it asks for the monthly production trend of a specific well, which implies we need the production values for each month and a way to compare each month to the previous month.\n2. Identify the relevant table(s) from the schema: the table `production` contains columns `well_id`, `prod_date`, and `production_rate`, which are exactly the data needed for this request. No other tables are required.\n3. Determine the filtering condition: the request mentions a \"specific well\"; the example uses well_id = 1, so we will add a WHERE clause `well_id = 1` to restrict the rows to that well.\n4. Decide how to order the data chronologically: to see a monthly trend, rows must be sorted by `prod_date`. This ordering will also be needed for any window function that looks at previous rows.\n5. Choose the SQL construct for comparing each month to the previous month: the LAG() window function provides the prior row's value when ordered appropriately. We will compute `LAG(production_rate, 1) OVER (ORDER BY prod_date)` and alias it as `previous_month_rate`.\n6. Select the columns to output: the request wants the date, the current production rate, and the previous month\u2019s rate, so the SELECT list will include `prod_date`, `production_rate`, and the LAG expression.\n7. Assemble the SELECT clause with the chosen columns and window function, ensuring the alias is clear for downstream interpretation.\n8. Add the FROM clause referencing the `production` table, followed by the WHERE clause for the specific well, and finally the ORDER BY clause (implicit inside the window function) to guarantee correct chronological order.\n9. Review the constructed query against the original requirement: it returns each month\u2019s production rate for well 1 and the rate from the prior month, providing the desired monthly trend. The query is syntactically complete and logically satisfies the request.\n</think>\n<sql>\nSELECT prod_date, production_rate, LAG(production_rate, 1) OVER (ORDER BY prod_date) AS previous_month_rate FROM production WHERE well_id = 1;\n</sql>"
+        }
+      ],
+      "source_id": 5421,
+      "schema_group": "sql-family-5421",
+      "split": "val",
+      "question": "What is the monthly production trend for a specific well?",
+      "schema": "CREATE TABLE production (prod_id INT, well_id INT, prod_date DATE, production_rate FLOAT);",
+      "sql": "SELECT prod_date, production_rate, LAG(production_rate, 1) OVER (ORDER BY prod_date) AS previous_month_rate FROM production WHERE well_id = 1;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 324,
+      "budget": "medium",
+      "reasoning": "1. Read the natural language request carefully: it asks for the monthly production trend of a specific well, which implies we need the production values for each month and a way to compare each month to the previous month.\n2. Identify the relevant table(s) from the schema: the table `production` contains columns `well_id`, `prod_date`, and `production_rate`, which are exactly the data needed for this request. No other tables are required.\n3. Determine the filtering condition: the request mentions a \"specific well\"; the example uses well_id = 1, so we will add a WHERE clause `well_id = 1` to restrict the rows to that well.\n4. Decide how to order the data chronologically: to see a monthly trend, rows must be sorted by `prod_date`. This ordering will also be needed for any window function that looks at previous rows.\n5. Choose the SQL construct for comparing each month to the previous month: the LAG() window function provides the prior row's value when ordered appropriately. We will compute `LAG(production_rate, 1) OVER (ORDER BY prod_date)` and alias it as `previous_month_rate`.\n6. Select the columns to output: the request wants the date, the current production rate, and the previous month\u2019s rate, so the SELECT list will include `prod_date`, `production_rate`, and the LAG expression.\n7. Assemble the SELECT clause with the chosen columns and window function, ensuring the alias is clear for downstream interpretation.\n8. Add the FROM clause referencing the `production` table, followed by the WHERE clause for the specific well, and finally the ORDER BY clause (implicit inside the window function) to guarantee correct chronological order.\n9. Review the constructed query against the original requirement: it returns each month\u2019s production rate for well 1 and the rate from the prior month, providing the desired monthly trend. The query is syntactically complete and logically satisfies the request.",
+      "reasoning_tokens": 436,
+      "domain": "oil and gas",
+      "sql_complexity": "window functions"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE employee_demographics (id INT PRIMARY KEY, employee_id INT, name VARCHAR(255), department VARCHAR(255), region VARCHAR(255));\n\nQuestion:\nShow the number of employees in each region from 'employee_demographics'"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\n1. Read the natural language request carefully: it asks for the *number of employees* grouped *by each region* using data from the table named 'employee_demographics'. Identify the key verbs (\"show\" = SELECT) and nouns (\"number of employees\" = COUNT, \"region\" = grouping column).\n2. Examine the provided CREATE TABLE statement. Note the table name (employee_demographics) and its columns: id, employee_id, name, department, region. Determine which columns are needed: 'region' for grouping and any column that can represent an employee record for counting (e.g., employee_id or the primary key id).\n3. Verify that there are no additional filtering conditions in the request (e.g., no WHERE clause). Since the request is to count all employees per region, no filters are required.\n4. Translate the requirement \"number of employees\" into an aggregation operation: COUNT(*). Decide whether COUNT(*) or COUNT(employee_id) is appropriate; both work because each row represents one employee, so COUNT(*) is simplest.\n5. Determine the grouping level: the request wants a separate count for each distinct region, so the GROUP BY clause must include the 'region' column.\n6. Outline the skeleton of the SELECT statement: SELECT <grouping column>, <aggregation> FROM <table> GROUP BY <grouping column>.\n7. Substitute the concrete identifiers: SELECT region, COUNT(*) FROM employee_demographics GROUP BY region.\n8. Review the query to ensure it matches all parts of the request: it selects the region column, counts all rows per region, uses the correct table, and includes the necessary GROUP BY clause.\n9. Consider edge cases (e.g., regions with zero employees). Since the table only contains existing employee rows, regions without employees will not appear, which aligns with the natural language request. The final query is ready for execution.\n</think>\n<sql>\nSELECT region, COUNT(*) FROM employee_demographics GROUP BY region;\n</sql>"
+        }
+      ],
+      "source_id": 5511,
+      "schema_group": "sql-family-5511",
+      "split": "val",
+      "question": "Show the number of employees in each region from 'employee_demographics'",
+      "schema": "CREATE TABLE employee_demographics (id INT PRIMARY KEY, employee_id INT, name VARCHAR(255), department VARCHAR(255), region VARCHAR(255));",
+      "sql": "SELECT region, COUNT(*) FROM employee_demographics GROUP BY region;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 414,
+      "budget": "medium",
+      "reasoning": "1. Read the natural language request carefully: it asks for the *number of employees* grouped *by each region* using data from the table named 'employee_demographics'. Identify the key verbs (\"show\" = SELECT) and nouns (\"number of employees\" = COUNT, \"region\" = grouping column).\n2. Examine the provided CREATE TABLE statement. Note the table name (employee_demographics) and its columns: id, employee_id, name, department, region. Determine which columns are needed: 'region' for grouping and any column that can represent an employee record for counting (e.g., employee_id or the primary key id).\n3. Verify that there are no additional filtering conditions in the request (e.g., no WHERE clause). Since the request is to count all employees per region, no filters are required.\n4. Translate the requirement \"number of employees\" into an aggregation operation: COUNT(*). Decide whether COUNT(*) or COUNT(employee_id) is appropriate; both work because each row represents one employee, so COUNT(*) is simplest.\n5. Determine the grouping level: the request wants a separate count for each distinct region, so the GROUP BY clause must include the 'region' column.\n6. Outline the skeleton of the SELECT statement: SELECT <grouping column>, <aggregation> FROM <table> GROUP BY <grouping column>.\n7. Substitute the concrete identifiers: SELECT region, COUNT(*) FROM employee_demographics GROUP BY region.\n8. Review the query to ensure it matches all parts of the request: it selects the region column, counts all rows per region, uses the correct table, and includes the necessary GROUP BY clause.\n9. Consider edge cases (e.g., regions with zero employees). Since the table only contains existing employee rows, regions without employees will not appear, which aligns with the natural language request. The final query is ready for execution.",
+      "reasoning_tokens": 412,
+      "domain": "human resources",
+      "sql_complexity": "aggregation"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "app_url": "https://modal.com/apps/ansh251/main/ap-Js4qgkTX7EYMBUvKYj1aLx",
+  "function_call": "fc-01M93SDGHVHZ75HT0S7A836SFQ",
+  "workspace": "ansh251",
+  "environment": "main",
+  "volume": "sqlgen-sft-data",
+  "bundle": "/vol/sft/sft-prep-20261206-v1",
+  "cpu": 4,
+  "memory_mib": 8192,
+  "gpu": null,
+  "thresholds_finalized": false,
+  "training_submitted": false
+}

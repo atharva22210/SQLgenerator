@@ -1,0 +1,14 @@
+{
+  "files": {
+    "sql-statistics.json": {
+      "bytes": 6618,
+      "sha256": "ed6efd6197448f0c70219683ce22dde4095053c995dc2909fd4b9f16896db6af"
+    },
+    "sql-tokenized.parquet": {
+      "bytes": 58926214,
+      "sha256": "0ab347baebecd60ed01af9b2ca130bbd2927cfcd634b99cfad98bb362849d771"
+    }
+  },
+  "rows": 45000,
+  "thresholds_finalized": false
+}
