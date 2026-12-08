@@ -33,6 +33,11 @@ image = (
 )
 
 
+# Earlier trainer checkpoints always used this architecture and unscaled readout.
+HISTORICAL_SHAPE = dict(d_model=512, n_layers=6, n_heads=8, n_kv_heads=4,
+                        ffn_dim=1408, readout_base_width=None)
+
+
 @dataclass(frozen=True)
 class TrainConfig:
     """Optimizer and batching settings shared by the training experiments.
@@ -95,6 +100,13 @@ class TrainConfig:
     ema_half_life_tokens: int = 0  # Zero disables the evaluation-only weight copy.
     optimizer: str = "adamw"
     companion_peak_lr: float = 6e-4
+    # Hidden width, residual blocks, query/KV head counts, and SwiGLU width.
+    d_model: int = 512
+    n_layers: int = 6
+    n_heads: int = 8
+    n_kv_heads: int = 4
+    ffn_dim: int = 1408
+    readout_base_width: int | None = None  # None retains historical logits.
 
     def __post_init__(self) -> None:
         if self.initialization not in {"normal", "depth_scaled"}:
@@ -136,10 +148,10 @@ class TrainConfig:
 def result_config_matches(saved: dict, expected: dict) -> bool:
     """Compare archived analysis configs; an absent initialization means normal.
 
-    Only this new field receives a default. All older shape, data, optimizer,
+    Historical shape fields also receive defaults. All other data, optimizer,
     and schedule fields must still match exactly; unknown fields stay visible.
     """
-    return {"initialization": "normal", **saved} == {"initialization": "normal", **expected}
+    return {"initialization": "normal", **HISTORICAL_SHAPE, **saved} == {"initialization": "normal", **HISTORICAL_SHAPE, **expected}
 
 
 def checkpoint_config_matches(saved: dict, current: TrainConfig) -> bool:
@@ -150,7 +162,7 @@ def checkpoint_config_matches(saved: dict, current: TrainConfig) -> bool:
     Only fields introduced after the original runs receive defaults; existing
     batch, optimizer, seed and corpus choices must still match exactly.
     """
-    legacy_defaults = {"initialization": "normal", "use_qk_norm": False, "ema_half_life_tokens": 0, "optimizer": "adamw", "companion_peak_lr": 6e-4, "initializer_range": 0.02, "validation_seed": None,
+    legacy_defaults = {**HISTORICAL_SHAPE, "initialization": "normal", "use_qk_norm": False, "ema_half_life_tokens": 0, "optimizer": "adamw", "companion_peak_lr": 6e-4, "initializer_range": 0.02, "validation_seed": None,
                        "wsd_stable_frac": 0.7, "wsd_decay_frac": 0.2, "wsd_decay_type": "linear"}
     return {**legacy_defaults, **saved} == asdict(current)
 

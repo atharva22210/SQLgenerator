@@ -91,9 +91,12 @@ class TransformerConfig:
     use_qk_norm: bool = False
     initializer_range: float = 0.02
     initialization: str = "normal"
+    readout_base_width: int | None = None
 
     def __post_init__(self) -> None:
         """Reject dimensions that cannot be reshaped into attention heads."""
+        if self.readout_base_width is not None and self.readout_base_width <= 0:
+            raise ValueError("readout_base_width must be positive")
         if self.initialization not in {"normal", "depth_scaled"}:
             raise ValueError("initialization must be normal or depth_scaled")
         if (isinstance(self.initializer_range, bool)
@@ -299,6 +302,18 @@ class Transformer(nn.Module):
         else:
             self._init_depth_scaled_weights()
 
+    def _vocabulary_logits(self, hidden: Tensor) -> Tensor:
+        """Project [..., width] to [..., vocab] with the shared embedding weights.
+
+        Only the output scores scale. For the wide case, M=640/512 and the
+        vocabulary scores are multiplied by 0.8 before cross-entropy.
+        """
+        scores = F.linear(hidden, self.token_embedding.weight)
+        base = self.config.readout_base_width
+        if base is None or base == self.config.d_model:
+            return scores
+        return scores * (base / self.config.d_model)
+
     def _init_depth_scaled_weights(self) -> None:
         """Initialize each matrix once, using its actual input width.
 
@@ -419,7 +434,7 @@ class Transformer(nn.Module):
 
             def chunk_loss(chunk_hidden: Tensor, chunk_targets: Tensor) -> Tensor:
                 """Sum loss before dividing, so chunk boundaries cannot change it."""
-                scores = F.linear(chunk_hidden, self.token_embedding.weight)
+                scores = self._vocabulary_logits(chunk_hidden)
                 return F.cross_entropy(
                     scores.reshape(-1, self.config.vocab_size),
                     chunk_targets.reshape(-1), ignore_index=-100, reduction="sum",
@@ -437,7 +452,7 @@ class Transformer(nn.Module):
                     use_reentrant=False, preserve_rng_state=False,
                 )
             return None, total_loss / valid_count
-        logits = F.linear(hidden, self.token_embedding.weight)
+        logits = self._vocabulary_logits(hidden)
 
         loss = None
         if labels is not None:

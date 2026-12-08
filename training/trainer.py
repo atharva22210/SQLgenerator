@@ -164,6 +164,9 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
         torch.save({'batch': probe, 'recipe': probe_recipe, 'dataset_identity': identity},
                    path.parent / 'fixed_probe.pt')
     model = Transformer(TransformerConfig(vocab_size=len(tokenizer), max_seq_len=config.seq_len,
+                                        d_model=config.d_model, n_layers=config.n_layers,
+                                        n_heads=config.n_heads, n_kv_heads=config.n_kv_heads,
+                                        ffn_dim=config.ffn_dim, readout_base_width=config.readout_base_width,
                                         initializer_range=config.initializer_range,
                                         initialization=config.initialization,
                                         use_qk_norm=config.use_qk_norm)).to(device)
@@ -254,11 +257,8 @@ def run_training(config: TrainConfig, wandb_entity: str, wandb_project: str, run
                 if 'non-finite' not in str(error):
                     raise  # Do not label OOMs or unrelated runtime bugs as LR divergence.
                 raise NumericalDivergence(update, str(error)) from error
-            # Optional diagnostics measure actual single-step changes, including
-            # clipping, decay, and optimizer transforms. Keep fixed-batch probes
-            # used by the SGD branching experiments independent of this hook.
-            if (attention_probe is not None and hasattr(attention_probe, 'before_update')
-                    and (update % 25 == 0 or update == final_update)):
+            # Capture the pre-step weights on the same updates measured below.
+            if hasattr(attention_probe, 'before_update') and (update % 25 == 0 or update == final_update):
                 attention_probe.before_update(model, update)
             optimizer.step()
             direction = None

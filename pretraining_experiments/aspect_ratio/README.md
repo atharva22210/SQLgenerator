@@ -54,3 +54,18 @@ Report final raw SQL loss and its difference from the calibrated reference. Incl
 Use the selected d/L ratio as the design target, enumerate valid dimensions again, and record the achieved ratio and parameter count. The intended full-run budget is **2.2 billion tokens**, about 67.1 times the 32.768M-token reference. Before choosing a batch, specify the proposed batch-scaling equation and the reference run it uses. Calculate optimizer updates from total tokens divided by global tokens per update.
 
 Once batch and shape are fixed, budget a short LR comparison at equal token exposure using the transferred Muon peak and 1.4 times that peak. Apply the depth discount to the transferred peak only if the paired depth experiment supports it. Select the LR before committing to the full 2.2B-token run. The 35M ranking is a prediction at this scale; a short runner-up comparison would test whether it transfers.
+
+## Running one shape
+
+The wide model has 3 layers, width 640, 10 query heads, 5 KV heads and MLP width 1760 (34,800,384 parameters). Both deep cases have 13 layers, width 384, 6 query heads, 3 KV heads and MLP width 1056 (34,160,384 parameters). All use head dimension 64. The measured reference is the 6×512 SQL40 calibration winner at Muon peak 0.02 and raw SQL loss 0.778605. The wide and deep cases transfer that peak. The deep-discount case uses 0.02 × √(6/13).
+
+Our pre-run prediction is that the wide case will train faster because it executes three sequential blocks per token instead of six. Fewer blocks may cost SQL quality. The two changes and the output scaling travel together. Compare final raw loss at 32.768M input tokens and report English loss, throughput and peak reserved memory.
+
+Run each command from the repository root and wait for its Modal app to finish. The first command uses two updates and two validation batches per corpus. The second starts from fresh weights and uses the full validation set. Each invocation uses one A10 worker for training and W&B verification. Results and resumable checkpoints live under the shape-sql40-v1 group on the training volume.
+
+```sh
+.venv/bin/modal run -m pretraining_experiments.aspect_ratio.shapes --case wide --smoke
+.venv/bin/modal run -m pretraining_experiments.aspect_ratio.shapes --case wide
+```
+
+The same launcher accepts deep and deep-discount for the later comparison.

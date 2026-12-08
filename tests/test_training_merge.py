@@ -8,7 +8,6 @@ from unittest.mock import MagicMock, patch
 import torch
 import torch._dynamo  # Load optimizer internals before mocking CUDA plumbing.
 
-from model.transformer_35m import TransformerConfig
 from training.config import TrainConfig
 from training.trainer import run_training
 
@@ -28,14 +27,12 @@ class CombinedDiagnosticsTests(unittest.TestCase):
         cfg = TrainConfig(optimizer='sgd', use_qk_norm=True, ema_half_life_tokens=16,
                           mode='masked_pack', seq_len=8, micro_batch_size=1,
                           grad_accum_steps=1, max_steps=2, warmup_steps=0,
-                          eval_every=1, val_batches=1, peak_lr=.01, min_lr=.01)
+                          eval_every=1, val_batches=1, peak_lr=.01, min_lr=.01,
+                          d_model=16, n_layers=1, n_heads=2, n_kv_heads=1, ffn_dim=32)
         class Tokenizer:
             pad_token_id = 0
             def __len__(self):
                 return 16
-        def architecture(**kwargs):
-            return TransformerConfig(d_model=16, n_layers=1, n_heads=2,
-                                     n_kv_heads=1, ffn_dim=32, **kwargs)
         probe = MagicMock()
         probe.measure.return_value = {'probe/max_score': .5}
         factory = MagicMock(return_value=probe)
@@ -67,7 +64,6 @@ class CombinedDiagnosticsTests(unittest.TestCase):
                 'torch.cuda.set_rng_state': lambda *a: None,
                 'torch.device': CPUDevice,
                 'torch.autocast': lambda *a, **kw: nullcontext(),
-                'model.transformer_35m.TransformerConfig': architecture,
                 'training.trainer.dataset_identity': lambda *a: identity,
                 'training.trainer._load_data_and_tokenizer': lambda *a, **kw:
                     (Tokenizer(), TinyCorpus(), TinyCorpus()),
