@@ -1,0 +1,101 @@
+{
+  "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+  "source_hashes_verified": true,
+  "all_shard_hashes_verified": true,
+  "all_saved_example_ids_and_groups_verified": true,
+  "exclusions_cover_remaining_source_ids": true,
+  "sampled_labels_and_decodes_verified": true,
+  "overlaps": {
+    "sql_family/train/val": 0,
+    "chat/test/train": 0,
+    "chat/test/val": 0,
+    "chat/train/val": 0
+  },
+  "buckets": {
+    "sql/train/zero": {
+      "rows": 39759,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "sql/train/low": {
+      "rows": 14454,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "sql/train/medium": {
+      "rows": 11099,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "sql/train/high": {
+      "rows": 14196,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "abstention/train/zero": {
+      "rows": 3000,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "abstention/train/low": {
+      "rows": 3000,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "abstention/train/medium": {
+      "rows": 3000,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "sql/val/zero": {
+      "rows": 4538,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "sql/val/low": {
+      "rows": 1778,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "sql/val/medium": {
+      "rows": 1277,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "sql/val/high": {
+      "rows": 1480,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "abstention/val/zero": {
+      "rows": 300,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "abstention/val/low": {
+      "rows": 300,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "abstention/val/medium": {
+      "rows": 300,
+      "excluded": 0,
+      "sampled_decodes": 3
+    },
+    "chat/val": {
+      "rows": 37118,
+      "excluded": 6979,
+      "sampled_decodes": 3
+    },
+    "chat/test": {
+      "rows": 20329,
+      "excluded": 3699,
+      "sampled_decodes": 3
+    },
+    "chat/train": {
+      "rows": 334209,
+      "excluded": 62681,
+      "sampled_decodes": 3
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "budget": "high",
+  "preview_only": true,
+  "note": "messages shows the shared user/assistant format; content is the text of that role. Other fields are source metadata. Training Parquets unchanged; sql_explanation excluded.",
+  "source_files": {
+    "train": {
+      "path": "splits-domain-v2/sql/train/high.parquet",
+      "sha256": "5b993de20dbb618dfab83857f7dbf7094c599eab3f64a88e6fecbdfe85303c92"
+    },
+    "val": {
+      "path": "splits-domain-v2/sql/val/high.parquet",
+      "sha256": "0a1c6d8731df7ea109def108df9f7e5748d202865ad2d0d5548d3936ee6730ff"
+    }
+  },
+  "train": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: high (at most 1024 reasoning tokens).\n\nSchema:\nCREATE TABLE Ocean (id INT, region VARCHAR(20), temperature DECIMAL(5, 2));\n\nQuestion:\nWhat is the average sea surface temperature in the Pacific Ocean per year?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>high</budget>\n<think>\n1. Parse the request: Identify the metric (average sea surface temperature), the geographic filter (Pacific Ocean), and the time dimension (per year). This tells us we need to aggregate temperature values by year after restricting rows to the Pacific region.\n2. Examine the schema: The only table provided is Ocean(id, region, temperature). The column 'region' holds the ocean name, and 'temperature' holds the measured value. No explicit date column exists, so we must infer the year from the 'region' field or assume the data includes a year encoded elsewhere (e.g., as part of the region string).\n3. Determine required operations: a) FILTER rows where region = 'Pacific'; b) EXTRACT the year for each row; c) GROUP BY the extracted year; d) Compute AVG(temperature) for each group. This maps to WHERE, a date\u2011extraction function, GROUP BY, and AVG aggregation.\n4. Choose a method to obtain the year: Since the schema lacks a dedicated year column, we will use STR_TO_DATE on the 'region' field assuming it contains a year suffix (e.g., 'Pacific2020'). The YEAR() function will then retrieve the numeric year.\n5. Outline the query structure: Start with a subquery that selects temperature and the derived year for Pacific rows. Then, in the outer query, GROUP BY the derived year and apply AVG to the temperature column.\n6. Write the inner subquery: SELECT temperature, YEAR(STR_TO_DATE(region, '%Y')) AS yr FROM Ocean WHERE region LIKE 'Pacific%'. This isolates the needed columns and creates a usable year alias.\n7. Write the outer query using the subquery as a derived table: SELECT yr, AVG(temperature) AS avg_temp FROM ( ...inner subquery... ) AS pacific_data GROUP BY yr; This fulfills the per\u2011year average requirement.\n8. Review the query for correctness: Ensure the WHERE clause correctly filters Pacific records, the YEAR extraction matches the assumed format, and the GROUP BY aligns with the alias 'yr'. Also verify that AVG is applied to the temperature column only.\n9. Finalize the SQL statement: Combine the steps into a single, executable query and optionally add an ORDER BY yr to present results chronologically.\n</think>\n<sql>\nSELECT AVG(temperature) FROM (SELECT temperature FROM Ocean WHERE region = 'Pacific' GROUP BY temperature, YEAR(STR_TO_DATE(region, '%Y'))) AS PacificAverage;\n</sql>"
+        }
+      ],
+      "source_id": 5108,
+      "schema_group": "sql-family-5108",
+      "split": "train",
+      "question": "What is the average sea surface temperature in the Pacific Ocean per year?",
+      "schema": "CREATE TABLE Ocean (id INT, region VARCHAR(20), temperature DECIMAL(5, 2));",
+      "sql": "SELECT AVG(temperature) FROM (SELECT temperature FROM Ocean WHERE region = 'Pacific' GROUP BY temperature, YEAR(STR_TO_DATE(region, '%Y'))) AS PacificAverage;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 11,
+      "budget": "high",
+      "reasoning": "1. Parse the request: Identify the metric (average sea surface temperature), the geographic filter (Pacific Ocean), and the time dimension (per year). This tells us we need to aggregate temperature values by year after restricting rows to the Pacific region.\n2. Examine the schema: The only table provided is Ocean(id, region, temperature). The column 'region' holds the ocean name, and 'temperature' holds the measured value. No explicit date column exists, so we must infer the year from the 'region' field or assume the data includes a year encoded elsewhere (e.g., as part of the region string).\n3. Determine required operations: a) FILTER rows where region = 'Pacific'; b) EXTRACT the year for each row; c) GROUP BY the extracted year; d) Compute AVG(temperature) for each group. This maps to WHERE, a date\u2011extraction function, GROUP BY, and AVG aggregation.\n4. Choose a method to obtain the year: Since the schema lacks a dedicated year column, we will use STR_TO_DATE on the 'region' field assuming it contains a year suffix (e.g., 'Pacific2020'). The YEAR() function will then retrieve the numeric year.\n5. Outline the query structure: Start with a subquery that selects temperature and the derived year for Pacific rows. Then, in the outer query, GROUP BY the derived year and apply AVG to the temperature column.\n6. Write the inner subquery: SELECT temperature, YEAR(STR_TO_DATE(region, '%Y')) AS yr FROM Ocean WHERE region LIKE 'Pacific%'. This isolates the needed columns and creates a usable year alias.\n7. Write the outer query using the subquery as a derived table: SELECT yr, AVG(temperature) AS avg_temp FROM ( ...inner subquery... ) AS pacific_data GROUP BY yr; This fulfills the per\u2011year average requirement.\n8. Review the query for correctness: Ensure the WHERE clause correctly filters Pacific records, the YEAR extraction matches the assumed format, and the GROUP BY aligns with the alias 'yr'. Also verify that AVG is applied to the temperature column only.\n9. Finalize the SQL statement: Combine the steps into a single, executable query and optionally add an ORDER BY yr to present results chronologically.",
+      "reasoning_tokens": 513,
+      "domain": "marine biology",
+      "sql_complexity": "subqueries"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: high (at most 1024 reasoning tokens).\n\nSchema:\nCREATE TABLE HumanitarianAssistance (Country VARCHAR(50), Organization VARCHAR(50), Amount INT, Year INT);\n\nQuestion:\nWhat is the total amount of humanitarian assistance provided by non-governmental organizations (NGOs) to countries in Africa in the last 5 years?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>high</budget>\n<think>\n1. Read the natural language request carefully: it asks for the total amount of humanitarian assistance provided by NGOs to African countries over the last 5 years. Identify the key entities \u2013 assistance amount, organization type (non\u2011governmental), geographic region (Africa), and a time window (last 5 years).\n2. Examine the provided schema: the table HumanitarianAssistance has columns Country, Organization, Amount, and Year. No separate tables for regions or organization types, so all needed data must be filtered directly from this single table.\n3. Translate each requirement into SQL concepts: \u2022 'total amount' \u2192 SUM aggregation; \u2022 'by NGOs' \u2192 filter out government/military organizations (or include only known NGO names if listed); \u2022 'countries in Africa' \u2192 assume all rows belong to African countries (or would need a lookup table, but not present, so use the existing rows); \u2022 'last 5 years' \u2192 Year BETWEEN (current year\u20114) and current year, which given the sample data translates to 2016\u20112020.\n4. Decide on the level of grouping: the request wants the total per country, not a single grand total, so include a GROUP BY Country clause and alias the aggregated column as TotalAssistance.\n5. Choose the filtering predicates: use WHERE Organization NOT IN ('Government', 'Military') to exclude non\u2011NGO entities, and add the Year range predicate identified in step 3. Combine them with AND.\n6. Assemble the SELECT clause: SELECT SUM(Amount) AS TotalAssistance, Country. The order of columns matches the desired output (aggregated amount first, then the grouping key).\n7. Construct the FROM clause: FROM HumanitarianAssistance, because all needed fields reside in this single table.\n8. Add the WHERE clause built in step 5, ensuring proper parentheses if needed, e.g., WHERE Organization NOT IN ('Government', 'Military') AND Year BETWEEN 2016 AND 2020.\n9. Append the GROUP BY clause from step 4: GROUP BY Country. Review the full statement for syntax correctness and that every requirement from step 1 is satisfied.\n10. Final validation: check that the query returns one row per African country with the summed assistance amount for NGO organizations within the 5\u2011year window, which aligns with the natural language request.\n</think>\n<sql>\nSELECT SUM(Amount) AS TotalAssistance, Country FROM HumanitarianAssistance WHERE Organization NOT IN ('Government', 'Military') AND Year BETWEEN 2016 AND 2020 GROUP BY Country;\n</sql>"
+        }
+      ],
+      "source_id": 5116,
+      "schema_group": "sql-family-5116",
+      "split": "train",
+      "question": "What is the total amount of humanitarian assistance provided by non-governmental organizations (NGOs) to countries in Africa in the last 5 years?",
+      "schema": "CREATE TABLE HumanitarianAssistance (Country VARCHAR(50), Organization VARCHAR(50), Amount INT, Year INT);",
+      "sql": "SELECT SUM(Amount) AS TotalAssistance, Country FROM HumanitarianAssistance WHERE Organization NOT IN ('Government', 'Military') AND Year BETWEEN 2016 AND 2020 GROUP BY Country;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 19,
+      "budget": "high",
+      "reasoning": "1. Read the natural language request carefully: it asks for the total amount of humanitarian assistance provided by NGOs to African countries over the last 5 years. Identify the key entities \u2013 assistance amount, organization type (non\u2011governmental), geographic region (Africa), and a time window (last 5 years).\n2. Examine the provided schema: the table HumanitarianAssistance has columns Country, Organization, Amount, and Year. No separate tables for regions or organization types, so all needed data must be filtered directly from this single table.\n3. Translate each requirement into SQL concepts: \u2022 'total amount' \u2192 SUM aggregation; \u2022 'by NGOs' \u2192 filter out government/military organizations (or include only known NGO names if listed); \u2022 'countries in Africa' \u2192 assume all rows belong to African countries (or would need a lookup table, but not present, so use the existing rows); \u2022 'last 5 years' \u2192 Year BETWEEN (current year\u20114) and current year, which given the sample data translates to 2016\u20112020.\n4. Decide on the level of grouping: the request wants the total per country, not a single grand total, so include a GROUP BY Country clause and alias the aggregated column as TotalAssistance.\n5. Choose the filtering predicates: use WHERE Organization NOT IN ('Government', 'Military') to exclude non\u2011NGO entities, and add the Year range predicate identified in step 3. Combine them with AND.\n6. Assemble the SELECT clause: SELECT SUM(Amount) AS TotalAssistance, Country. The order of columns matches the desired output (aggregated amount first, then the grouping key).\n7. Construct the FROM clause: FROM HumanitarianAssistance, because all needed fields reside in this single table.\n8. Add the WHERE clause built in step 5, ensuring proper parentheses if needed, e.g., WHERE Organization NOT IN ('Government', 'Military') AND Year BETWEEN 2016 AND 2020.\n9. Append the GROUP BY clause from step 4: GROUP BY Country. Review the full statement for syntax correctness and that every requirement from step 1 is satisfied.\n10. Final validation: check that the query returns one row per African country with the summed assistance amount for NGO organizations within the 5\u2011year window, which aligns with the natural language request.",
+      "reasoning_tokens": 501,
+      "domain": "defense operations",
+      "sql_complexity": "aggregation"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: high (at most 1024 reasoning tokens).\n\nSchema:\nCREATE TABLE virtual_tour_stats (hotel_id INT, hotel_name TEXT, region TEXT, q1_2022_views INT);\n\nQuestion:\nIdentify hotels with the highest virtual tour engagement in the APAC region in Q1 2022"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>high</budget>\n<think>\nRead the natural language request carefully: it asks for hotels that have the highest virtual tour engagement, limited to the APAC region, and specifically for the first quarter of 2022.\nIdentify the key entities and metrics in the request: 'hotels', 'virtual tour engagement' (measured by view counts), 'region' filter (APAC), and the time period (Q1 2022). Also note that the user wants the top results (highest engagement).\nExamine the provided database schema: the table 'virtual_tour_stats' contains columns hotel_id, hotel_name, region, and q1_2022_views. The column q1_2022_views directly represents the engagement metric for the required time period.\nDetermine which columns are needed for the output: the hotel name (hotel_name) and the engagement count (q1_2022_views). No other tables or joins are required because all needed information resides in a single table.\nTranslate the request constraints into SQL clauses: a WHERE clause to filter region = 'APAC', an ORDER BY clause to sort by q1_2022_views in descending order to get the highest values, and a LIMIT clause to restrict the result set to the desired number of top hotels (e.g., top 5).\nPlan the query structure step\u2011by\u2011step: start with SELECT, add FROM, then WHERE, followed by ORDER BY, and finally LIMIT. This ensures each logical component is added in a clear order.\nWrite the SELECT clause selecting the required columns: SELECT hotel_name, q1_2022_views.\nAdd the FROM clause referencing the correct table: FROM virtual_tour_stats.\nInsert the WHERE clause for the region filter: WHERE region = 'APAC'.\nAdd the ORDER BY clause to rank hotels by engagement: ORDER BY q1_2022_views DESC.\nFinalize with a LIMIT clause to return only the top N hotels (the example uses 5): LIMIT 5.\nReview the assembled query against the original request to confirm it selects the correct fields, applies the proper region filter, orders by the correct metric, and limits the results to the highest engagement hotels.\n</think>\n<sql>\nSELECT hotel_name, q1_2022_views FROM virtual_tour_stats WHERE region = 'APAC' ORDER BY q1_2022_views DESC LIMIT 5;\n</sql>"
+        }
+      ],
+      "source_id": 5124,
+      "schema_group": "sql-family-5124",
+      "split": "train",
+      "question": "Identify hotels with the highest virtual tour engagement in the APAC region in Q1 2022",
+      "schema": "CREATE TABLE virtual_tour_stats (hotel_id INT, hotel_name TEXT, region TEXT, q1_2022_views INT);",
+      "sql": "SELECT hotel_name, q1_2022_views FROM virtual_tour_stats WHERE region = 'APAC' ORDER BY q1_2022_views DESC LIMIT 5;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 27,
+      "budget": "high",
+      "reasoning": "Read the natural language request carefully: it asks for hotels that have the highest virtual tour engagement, limited to the APAC region, and specifically for the first quarter of 2022.\nIdentify the key entities and metrics in the request: 'hotels', 'virtual tour engagement' (measured by view counts), 'region' filter (APAC), and the time period (Q1 2022). Also note that the user wants the top results (highest engagement).\nExamine the provided database schema: the table 'virtual_tour_stats' contains columns hotel_id, hotel_name, region, and q1_2022_views. The column q1_2022_views directly represents the engagement metric for the required time period.\nDetermine which columns are needed for the output: the hotel name (hotel_name) and the engagement count (q1_2022_views). No other tables or joins are required because all needed information resides in a single table.\nTranslate the request constraints into SQL clauses: a WHERE clause to filter region = 'APAC', an ORDER BY clause to sort by q1_2022_views in descending order to get the highest values, and a LIMIT clause to restrict the result set to the desired number of top hotels (e.g., top 5).\nPlan the query structure step\u2011by\u2011step: start with SELECT, add FROM, then WHERE, followed by ORDER BY, and finally LIMIT. This ensures each logical component is added in a clear order.\nWrite the SELECT clause selecting the required columns: SELECT hotel_name, q1_2022_views.\nAdd the FROM clause referencing the correct table: FROM virtual_tour_stats.\nInsert the WHERE clause for the region filter: WHERE region = 'APAC'.\nAdd the ORDER BY clause to rank hotels by engagement: ORDER BY q1_2022_views DESC.\nFinalize with a LIMIT clause to return only the top N hotels (the example uses 5): LIMIT 5.\nReview the assembled query against the original request to confirm it selects the correct fields, applies the proper region filter, orders by the correct metric, and limits the results to the highest engagement hotels.",
+      "reasoning_tokens": 462,
+      "domain": "hospitality technology",
+      "sql_complexity": "basic SQL"
+    }
+  ],
+  "val": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: high (at most 1024 reasoning tokens).\n\nSchema:\nCREATE TABLE production (well_id INT, type VARCHAR(10), region VARCHAR(50), quantity INT);\n\nQuestion:\nCalculate the total production in the Southern region by oil and gas type"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>high</budget>\n<think>\nRead the natural language request carefully: it asks for the total production (i.e., sum of quantity) in the Southern region, broken down by each oil and gas type.\nExamine the provided schema. The table 'production' contains columns: well_id, type, region, and quantity. Identify that 'type' stores oil/gas categories, 'region' stores geographic area, and 'quantity' stores production amount.\nDetermine which columns are needed to satisfy the request: we need 'type' for grouping, 'quantity' for aggregation, and 'region' for filtering to 'Southern'. The primary key well_id is not required for the result.\nMap the natural language requirements to SQL concepts: a WHERE clause for filtering region = 'Southern', a GROUP BY clause on 'type' to get totals per type, and an aggregation function SUM() applied to 'quantity' to compute total production.\nPlan the query skeleton in logical order: start with SELECT, add the aggregation expression, include FROM clause with the table name, apply the WHERE filter, and finish with GROUP BY.\nChoose the exact SQL constructs: SELECT type, SUM(quantity) AS total_production \u2013 we alias the aggregated column for clarity; FROM production \u2013 the only relevant table; WHERE region = 'Southern' \u2013 filters the rows; GROUP BY type \u2013 groups results by oil/gas type.\nWrite the SELECT clause first: \"SELECT type, SUM(quantity) AS total_production\".\nAdd the FROM clause: \"FROM production\" and combine with SELECT to form \"SELECT type, SUM(quantity) AS total_production FROM production\".\nAppend the WHERE clause for the region filter: \"WHERE region = 'Southern'\" resulting in \"SELECT type, SUM(quantity) AS total_production FROM production WHERE region = 'Southern'\".\nFinally, add the GROUP BY clause to complete the aggregation: \"GROUP BY type\". The full query becomes \"SELECT type, SUM(quantity) AS total_production FROM production WHERE region = 'Southern' GROUP BY type;\".\nValidate the query against the request: it returns one row per oil/gas type with the summed quantity for only Southern region rows, exactly matching the desired output.\n</think>\n<sql>\nSELECT type, SUM(quantity) as total_production FROM production WHERE region = 'Southern' GROUP BY type;\n</sql>"
+        }
+      ],
+      "source_id": 5195,
+      "schema_group": "sql-family-2610",
+      "split": "val",
+      "question": "Calculate the total production in the Southern region by oil and gas type",
+      "schema": "CREATE TABLE production (well_id INT, type VARCHAR(10), region VARCHAR(50), quantity INT);",
+      "sql": "SELECT type, SUM(quantity) as total_production FROM production WHERE region = 'Southern' GROUP BY type;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 98,
+      "budget": "high",
+      "reasoning": "Read the natural language request carefully: it asks for the total production (i.e., sum of quantity) in the Southern region, broken down by each oil and gas type.\nExamine the provided schema. The table 'production' contains columns: well_id, type, region, and quantity. Identify that 'type' stores oil/gas categories, 'region' stores geographic area, and 'quantity' stores production amount.\nDetermine which columns are needed to satisfy the request: we need 'type' for grouping, 'quantity' for aggregation, and 'region' for filtering to 'Southern'. The primary key well_id is not required for the result.\nMap the natural language requirements to SQL concepts: a WHERE clause for filtering region = 'Southern', a GROUP BY clause on 'type' to get totals per type, and an aggregation function SUM() applied to 'quantity' to compute total production.\nPlan the query skeleton in logical order: start with SELECT, add the aggregation expression, include FROM clause with the table name, apply the WHERE filter, and finish with GROUP BY.\nChoose the exact SQL constructs: SELECT type, SUM(quantity) AS total_production \u2013 we alias the aggregated column for clarity; FROM production \u2013 the only relevant table; WHERE region = 'Southern' \u2013 filters the rows; GROUP BY type \u2013 groups results by oil/gas type.\nWrite the SELECT clause first: \"SELECT type, SUM(quantity) AS total_production\".\nAdd the FROM clause: \"FROM production\" and combine with SELECT to form \"SELECT type, SUM(quantity) AS total_production FROM production\".\nAppend the WHERE clause for the region filter: \"WHERE region = 'Southern'\" resulting in \"SELECT type, SUM(quantity) AS total_production FROM production WHERE region = 'Southern'\".\nFinally, add the GROUP BY clause to complete the aggregation: \"GROUP BY type\". The full query becomes \"SELECT type, SUM(quantity) AS total_production FROM production WHERE region = 'Southern' GROUP BY type;\".\nValidate the query against the request: it returns one row per oil/gas type with the summed quantity for only Southern region rows, exactly matching the desired output.",
+      "reasoning_tokens": 488,
+      "domain": "oil and gas",
+      "sql_complexity": "aggregation"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: high (at most 1024 reasoning tokens).\n\nSchema:\nCREATE TABLE Areas (id INT, type VARCHAR(50));\nCREATE TABLE Transportation_Trips (area_id INT, year INT, trips INT);\n\nQuestion:\nHow many public transportation trips were taken in urban areas compared to rural areas in 2020?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>high</budget>\n<think>\n1. Parse the request: Identify the key entities (public transportation trips), the dimensions for comparison (urban vs. rural areas), the time filter (year 2020), and the required metric (count of trips). The user wants a breakdown of total trips by area type for that specific year.\n2. Examine the schema: Two tables are present \u2013 Areas(id, type) describing each area and Transportation_Trips(area_id, year, trips) recording trip counts per area per year. The foreign key relationship is Areas.id = Transportation_Trips.area_id.\n3. Determine which columns satisfy each part of the request: - Area type comes from Areas.type. - Year filter uses Transportation_Trips.year. - Trip counts are in Transportation_Trips.trips. The join key is area_id \u2194 id.\n4. Map the natural language requirements to SQL operations:   \u2022 Filtering: WHERE year = 2020   \u2022 Joining: INNER JOIN Areas to associate each trip record with its area type   \u2022 Aggregation: SUM(trips) to get total trips per area type   \u2022 Grouping: GROUP BY area type to produce separate results for Urban and Rural.\n5. Sketch the high\u2011level query structure: SELECT <grouping column>, <aggregation> FROM <fact table> JOIN <dimension table> ON <join condition> WHERE <filter> GROUP BY <grouping column>.\n6. Choose explicit column aliases for readability: Use A for Areas and TT for Transportation_Trips, and name the aggregated column Total_Trips.\n7. Write the FROM and JOIN clause first, ensuring the relationship is correct: FROM Transportation_Trips TT JOIN Areas A ON TT.area_id = A.id.\n8. Add the WHERE clause to restrict rows to the year 2020: WHERE TT.year = 2020.\n9. Append the SELECT list with the grouping column and aggregation, and finish with GROUP BY: SELECT A.type, SUM(TT.trips) AS Total_Trips ... GROUP BY A.type.\n10. Review the assembled query against each requirement: it filters to 2020, joins to obtain area type, sums trips, and groups by Urban/Rural, thus fulfilling the request.\n</think>\n<sql>\nSELECT A.type, SUM(TT.trips) as Total_Trips FROM Transportation_Trips TT JOIN Areas A ON TT.area_id = A.id WHERE TT.year = 2020 GROUP BY A.type;\n</sql>"
+        }
+      ],
+      "source_id": 5279,
+      "schema_group": "sql-family-5279",
+      "split": "val",
+      "question": "How many public transportation trips were taken in urban areas compared to rural areas in 2020?",
+      "schema": "CREATE TABLE Areas (id INT, type VARCHAR(50));\nCREATE TABLE Transportation_Trips (area_id INT, year INT, trips INT);",
+      "sql": "SELECT A.type, SUM(TT.trips) as Total_Trips FROM Transportation_Trips TT JOIN Areas A ON TT.area_id = A.id WHERE TT.year = 2020 GROUP BY A.type;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 182,
+      "budget": "high",
+      "reasoning": "1. Parse the request: Identify the key entities (public transportation trips), the dimensions for comparison (urban vs. rural areas), the time filter (year 2020), and the required metric (count of trips). The user wants a breakdown of total trips by area type for that specific year.\n2. Examine the schema: Two tables are present \u2013 Areas(id, type) describing each area and Transportation_Trips(area_id, year, trips) recording trip counts per area per year. The foreign key relationship is Areas.id = Transportation_Trips.area_id.\n3. Determine which columns satisfy each part of the request: - Area type comes from Areas.type. - Year filter uses Transportation_Trips.year. - Trip counts are in Transportation_Trips.trips. The join key is area_id \u2194 id.\n4. Map the natural language requirements to SQL operations:   \u2022 Filtering: WHERE year = 2020   \u2022 Joining: INNER JOIN Areas to associate each trip record with its area type   \u2022 Aggregation: SUM(trips) to get total trips per area type   \u2022 Grouping: GROUP BY area type to produce separate results for Urban and Rural.\n5. Sketch the high\u2011level query structure: SELECT <grouping column>, <aggregation> FROM <fact table> JOIN <dimension table> ON <join condition> WHERE <filter> GROUP BY <grouping column>.\n6. Choose explicit column aliases for readability: Use A for Areas and TT for Transportation_Trips, and name the aggregated column Total_Trips.\n7. Write the FROM and JOIN clause first, ensuring the relationship is correct: FROM Transportation_Trips TT JOIN Areas A ON TT.area_id = A.id.\n8. Add the WHERE clause to restrict rows to the year 2020: WHERE TT.year = 2020.\n9. Append the SELECT list with the grouping column and aggregation, and finish with GROUP BY: SELECT A.type, SUM(TT.trips) AS Total_Trips ... GROUP BY A.type.\n10. Review the assembled query against each requirement: it filters to 2020, joins to obtain area type, sums trips, and groups by Urban/Rural, thus fulfilling the request.",
+      "reasoning_tokens": 482,
+      "domain": "government services",
+      "sql_complexity": "single join"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: high (at most 1024 reasoning tokens).\n\nSchema:\nCREATE TABLE wind_projects (project_id INT, project_name VARCHAR(255), city VARCHAR(255), state VARCHAR(255), capacity FLOAT);\n\nQuestion:\nWhat is the total installed capacity of wind power projects in the city of Seattle?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>high</budget>\n<think>\n1. Read the natural language request carefully: it asks for the total installed capacity of wind power projects located in the city of Seattle. Identify the key entities (wind power projects), the metric to compute (total capacity), and the filter condition (city = Seattle).\n2. Examine the provided schema: the table wind_projects contains columns project_id, project_name, city, state, and capacity. Determine which columns correspond to the entities and attributes identified in step 1. The column 'capacity' holds the numeric value to sum, and 'city' holds the location needed for filtering.\n3. Confirm that all required information is present in a single table. No joins are needed because the city and capacity fields are in the same table, simplifying the query to a single\u2011table aggregation.\n4. Translate the natural language requirements into SQL concepts: a) FILTER on city = 'Seattle' (WHERE clause), b) AGGREGATE the capacity values using SUM (SELECT clause with aggregation function). No GROUP BY is required because we are aggregating over the entire filtered set.\n5. Sketch the skeleton of the query: SELECT <aggregation> FROM <table> WHERE <condition>. This helps keep the structure organized before filling in the details.\n6. Insert the specific aggregation function and column: SELECT SUM(capacity). This matches the request for the total installed capacity.\n7. Add the table name to the FROM clause: FROM wind_projects, because that is the only table containing the needed data.\n8. Formulate the filter condition using the city column: WHERE city = 'Seattle'. Use a string literal that matches the case used in the data (assuming case\u2011sensitivity).\n9. Assemble the complete query by concatenating the parts from steps 6\u20118: SELECT SUM(capacity) FROM wind_projects WHERE city = 'Seattle';\n10. Validate the query against the original request: it selects the sum of capacity (total installed capacity) and restricts rows to those where city equals Seattle, satisfying both the metric and the location filter.\n11. Perform a quick sanity check: the query uses only columns that exist in wind_projects, applies the correct aggregation, and does not include unnecessary clauses such as GROUP BY or ORDER BY.\n12. Finalize the answer by presenting the validated SQL statement exactly as required.\n</think>\n<sql>\nSELECT SUM(capacity) FROM wind_projects WHERE city = 'Seattle';\n</sql>"
+        }
+      ],
+      "source_id": 5575,
+      "schema_group": "sql-family-5575",
+      "split": "val",
+      "question": "What is the total installed capacity of wind power projects in the city of Seattle?",
+      "schema": "CREATE TABLE wind_projects (project_id INT, project_name VARCHAR(255), city VARCHAR(255), state VARCHAR(255), capacity FLOAT);",
+      "sql": "SELECT SUM(capacity) FROM wind_projects WHERE city = 'Seattle';",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 478,
+      "budget": "high",
+      "reasoning": "1. Read the natural language request carefully: it asks for the total installed capacity of wind power projects located in the city of Seattle. Identify the key entities (wind power projects), the metric to compute (total capacity), and the filter condition (city = Seattle).\n2. Examine the provided schema: the table wind_projects contains columns project_id, project_name, city, state, and capacity. Determine which columns correspond to the entities and attributes identified in step 1. The column 'capacity' holds the numeric value to sum, and 'city' holds the location needed for filtering.\n3. Confirm that all required information is present in a single table. No joins are needed because the city and capacity fields are in the same table, simplifying the query to a single\u2011table aggregation.\n4. Translate the natural language requirements into SQL concepts: a) FILTER on city = 'Seattle' (WHERE clause), b) AGGREGATE the capacity values using SUM (SELECT clause with aggregation function). No GROUP BY is required because we are aggregating over the entire filtered set.\n5. Sketch the skeleton of the query: SELECT <aggregation> FROM <table> WHERE <condition>. This helps keep the structure organized before filling in the details.\n6. Insert the specific aggregation function and column: SELECT SUM(capacity). This matches the request for the total installed capacity.\n7. Add the table name to the FROM clause: FROM wind_projects, because that is the only table containing the needed data.\n8. Formulate the filter condition using the city column: WHERE city = 'Seattle'. Use a string literal that matches the case used in the data (assuming case\u2011sensitivity).\n9. Assemble the complete query by concatenating the parts from steps 6\u20118: SELECT SUM(capacity) FROM wind_projects WHERE city = 'Seattle';\n10. Validate the query against the original request: it selects the sum of capacity (total installed capacity) and restricts rows to those where city equals Seattle, satisfying both the metric and the location filter.\n11. Perform a quick sanity check: the query uses only columns that exist in wind_projects, applies the correct aggregation, and does not include unnecessary clauses such as GROUP BY or ORDER BY.\n12. Finalize the answer by presenting the validated SQL statement exactly as required.",
+      "reasoning_tokens": 511,
+      "domain": "sustainable infrastructure",
+      "sql_complexity": "basic SQL"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "train": [
+    {
+      "pair_id": "train-95939",
+      "source_id": 95939,
+      "split": "train",
+      "domain": "ethical fashion",
+      "source_schema_group": "sql-family-95939",
+      "question": "What is the average water usage in the 'cotton_farming' sector in 'Africa'?",
+      "answerable": false,
+      "negative_type": "different_domain_schema",
+      "missing_tables": [
+        "cotton_farming"
+      ],
+      "schema": "CREATE TABLE African_Plate (trench_name TEXT, location TEXT, max_depth FLOAT);",
+      "schema_hash": "38e97d48b8541d6bbdc29200987000c06d02cb56116c2fefbb7dc58fcf998f04",
+      "provided_schema_source_id": 91334,
+      "provided_schema_domain": "oceanography",
+      "provided_schema_group": "sql-family-91334",
+      "variant_id": "train-95939-medium",
+      "budget": "medium",
+      "reasoning": "I checked the supplied table definitions against the request. They define `african_plate`, not the requested `cotton_farming`. Visible definitions include `african_plate` (columns shown: `location`, `max_depth`, `trench_name`). I cannot infer the structure of `cotton_farming` from the listed columns. Using a similarly named concept as a substitute would require information that is not supplied. This is missing context, not evidence that the real database lacks the table or that the answer is empty. The appropriate next step is to request the missing table definitions.",
+      "clarification": "I cannot resolve the requested table `cotton_farming` from these definitions. Could you supply the missing schema?",
+      "template_id": "opening-1/evidence-2/conclusion-2/final-7",
+      "reasoning_token_limit": 450,
+      "reasoning_source": "visible-schema-explanations-v1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE African_Plate (trench_name TEXT, location TEXT, max_depth FLOAT);\n\nQuestion:\nWhat is the average water usage in the 'cotton_farming' sector in 'Africa'?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\nI checked the supplied table definitions against the request. They define `african_plate`, not the requested `cotton_farming`. Visible definitions include `african_plate` (columns shown: `location`, `max_depth`, `trench_name`). I cannot infer the structure of `cotton_farming` from the listed columns. Using a similarly named concept as a substitute would require information that is not supplied. This is missing context, not evidence that the real database lacks the table or that the answer is empty. The appropriate next step is to request the missing table definitions.\n</think>\nI cannot resolve the requested table `cotton_farming` from these definitions. Could you supply the missing schema?"
+        }
+      ],
+      "reasoning_tokens": 125,
+      "assistant_tokens": 163,
+      "conversation_tokens": 234
+    },
+    {
+      "pair_id": "train-12324",
+      "source_id": 12324,
+      "split": "train",
+      "domain": "artificial intelligence",
+      "source_schema_group": "sql-family-12324",
+      "question": "What is the average explainability score for AI models 'InterpretML' and 'SHAP' in the 'model_performance' table?",
+      "answerable": false,
+      "negative_type": "same_domain_wrong_schema",
+      "missing_tables": [
+        "model_performance"
+      ],
+      "schema": "CREATE TABLE institution (name VARCHAR(255), country VARCHAR(255), papers INT);",
+      "schema_hash": "ca8a55fce068b64505102878880baf01d89d82dc59a725e5256dc2a9ebf0721e",
+      "provided_schema_source_id": 29845,
+      "provided_schema_domain": "artificial intelligence",
+      "provided_schema_group": "sql-family-29845",
+      "variant_id": "train-12324-medium",
+      "budget": "medium",
+      "reasoning": "I checked the supplied table definitions against the request. They define `institution`, not the requested `model_performance`. Visible definitions include `institution` (columns shown: `country`, `name`, `papers`). The absence of a definition for `model_performance` leaves its structure unverified. Other available tables do not establish a replacement or a valid join to it. This is missing context, not evidence that the real database lacks the table or that the answer is empty. I need the missing definitions before generating SQL grounded in this context.",
+      "clarification": "The definitions provided cover `institution`, but `model_performance` is missing. Please share the relevant schema.",
+      "template_id": "opening-1/evidence-1/conclusion-0/final-4",
+      "reasoning_token_limit": 450,
+      "reasoning_source": "visible-schema-explanations-v1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE institution (name VARCHAR(255), country VARCHAR(255), papers INT);\n\nQuestion:\nWhat is the average explainability score for AI models 'InterpretML' and 'SHAP' in the 'model_performance' table?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\nI checked the supplied table definitions against the request. They define `institution`, not the requested `model_performance`. Visible definitions include `institution` (columns shown: `country`, `name`, `papers`). The absence of a definition for `model_performance` leaves its structure unverified. Other available tables do not establish a replacement or a valid join to it. This is missing context, not evidence that the real database lacks the table or that the answer is empty. I need the missing definitions before generating SQL grounded in this context.\n</think>\nThe definitions provided cover `institution`, but `model_performance` is missing. Please share the relevant schema."
+        }
+      ],
+      "reasoning_tokens": 111,
+      "assistant_tokens": 147,
+      "conversation_tokens": 224
+    },
+    {
+      "pair_id": "train-35343",
+      "source_id": 35343,
+      "split": "train",
+      "domain": "wildlife conservation",
+      "source_schema_group": "sql-family-81",
+      "question": "List all penguins in the 'animal_population' table along with their habitat information from the 'habitat_info' table.",
+      "answerable": false,
+      "negative_type": "missing_required_table",
+      "missing_tables": [
+        "animal_population"
+      ],
+      "schema": "CREATE TABLE habitat_info (habitat_id INT, animal_type VARCHAR(10), location VARCHAR(20));",
+      "schema_hash": "3afa9a6e3f01be7a91c66b360af895d27442ac965fd263aee4b6ffcfdc457a4b",
+      "provided_schema_source_id": 35343,
+      "provided_schema_domain": "wildlife conservation",
+      "provided_schema_group": "sql-family-81",
+      "variant_id": "train-35343-medium",
+      "budget": "medium",
+      "reasoning": "I checked the supplied table definitions against the request. They define `habitat_info`, not the requested `animal_population`. Visible definitions include `habitat_info` (columns shown: `animal_type`, `habitat_id`, `location`). None of the supplied definitions identifies the columns or types of `animal_population`. No mapping from the requested table names to the available tables is provided. This is missing context, not evidence that the real database lacks the table or that the answer is empty. The appropriate next step is to request the missing table definitions.",
+      "clarification": "Could you provide the table definition for `animal_population`? I cannot ground the requested query in the current schema.",
+      "template_id": "opening-1/evidence-0/conclusion-2/final-3",
+      "reasoning_token_limit": 450,
+      "reasoning_source": "visible-schema-explanations-v1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE habitat_info (habitat_id INT, animal_type VARCHAR(10), location VARCHAR(20));\n\nQuestion:\nList all penguins in the 'animal_population' table along with their habitat information from the 'habitat_info' table."
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\nI checked the supplied table definitions against the request. They define `habitat_info`, not the requested `animal_population`. Visible definitions include `habitat_info` (columns shown: `animal_type`, `habitat_id`, `location`). None of the supplied definitions identifies the columns or types of `animal_population`. No mapping from the requested table names to the available tables is provided. This is missing context, not evidence that the real database lacks the table or that the answer is empty. The appropriate next step is to request the missing table definitions.\n</think>\nCould you provide the table definition for `animal_population`? I cannot ground the requested query in the current schema."
+        }
+      ],
+      "reasoning_tokens": 119,
+      "assistant_tokens": 157,
+      "conversation_tokens": 239
+    }
+  ],
+  "val": [
+    {
+      "pair_id": "val-75096",
+      "source_id": 75096,
+      "split": "val",
+      "domain": "arctic research",
+      "source_schema_group": "sql-family-15014",
+      "question": "Calculate the average temperature for each month across all regions in the 'arctic_weather' table.",
+      "answerable": false,
+      "negative_type": "different_domain_schema",
+      "missing_tables": [
+        "arctic_weather"
+      ],
+      "schema": "CREATE TABLE language_preservation (id INT, country VARCHAR(50), program VARCHAR(50), region VARCHAR(50));",
+      "schema_hash": "d9ab3a5cfa073f0a90c9a830e80c32849c05dc989ecb71f73c368c7ec2b2395c",
+      "provided_schema_source_id": 21524,
+      "provided_schema_domain": "cultural preservation",
+      "provided_schema_group": "sql-family-21524",
+      "variant_id": "val-75096-medium",
+      "budget": "medium",
+      "reasoning": "I checked the supplied table definitions against the request. They define `language_preservation`, not the requested `arctic_weather`. Visible definitions include `language_preservation` (columns shown: `country`, `id`, `program`). The absence of a definition for `arctic_weather` leaves its structure unverified. Other available tables do not establish a replacement or a valid join to it. This is missing context, not evidence that the real database lacks the table or that the answer is empty. I cannot verify the requested query from these definitions, so clarification is needed.",
+      "clarification": "The definitions provided cover `language_preservation`, but `arctic_weather` is missing. Please share the relevant schema.",
+      "template_id": "opening-1/evidence-1/conclusion-3/final-4",
+      "reasoning_token_limit": 450,
+      "reasoning_source": "visible-schema-explanations-v1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE language_preservation (id INT, country VARCHAR(50), program VARCHAR(50), region VARCHAR(50));\n\nQuestion:\nCalculate the average temperature for each month across all regions in the 'arctic_weather' table."
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\nI checked the supplied table definitions against the request. They define `language_preservation`, not the requested `arctic_weather`. Visible definitions include `language_preservation` (columns shown: `country`, `id`, `program`). The absence of a definition for `arctic_weather` leaves its structure unverified. Other available tables do not establish a replacement or a valid join to it. This is missing context, not evidence that the real database lacks the table or that the answer is empty. I cannot verify the requested query from these definitions, so clarification is needed.\n</think>\nThe definitions provided cover `language_preservation`, but `arctic_weather` is missing. Please share the relevant schema."
+        }
+      ],
+      "reasoning_tokens": 121,
+      "assistant_tokens": 161,
+      "conversation_tokens": 238
+    },
+    {
+      "pair_id": "val-28562",
+      "source_id": 28562,
+      "split": "val",
+      "domain": "human resources",
+      "source_schema_group": "sql-family-28562",
+      "question": "Get the number of employees who have not received diversity and inclusion training from the 'training' and 'employee' tables",
+      "answerable": false,
+      "negative_type": "same_domain_wrong_schema",
+      "missing_tables": [
+        "employee",
+        "training"
+      ],
+      "schema": "CREATE TABLE Job_Applications (Application_ID INT, Applicant_Name VARCHAR(50), Job_Title VARCHAR(50), Application_Date DATE, Interview_Date DATE, Hired BOOLEAN);\nCREATE TABLE Jobs (Job_ID INT, Job_Title VARCHAR(50), Department VARCHAR(50), Location VARCHAR(50), Salary DECIMAL(10, 2));",
+      "schema_hash": "4abe4b849665413376919060111999c46665844eb247280f728591d891ab0f99",
+      "provided_schema_source_id": 79243,
+      "provided_schema_domain": "human resources",
+      "provided_schema_group": "sql-family-79243",
+      "variant_id": "val-28562-medium",
+      "budget": "medium",
+      "reasoning": "The question explicitly names `employee`, `training`, but the supplied schema defines `job_applications`, `jobs`. Visible definitions include `job_applications` (columns shown: `Applicant_Name`, `Application_ID`, `Job_Title`); `jobs` (columns shown: `Department`, `Job_ID`, `Job_Title`). The absence of a definition for `employee`, `training` leaves its structure unverified. Other available tables do not establish a replacement or a valid join to it. This is missing context, not evidence that the real database lacks the table or that the answer is empty. I should ask for the required schema rather than assume undeclared tables or columns.",
+      "clarification": "I cannot resolve the requested tables `employee`, `training` from these definitions. Could you supply the missing schema?",
+      "template_id": "opening-0/evidence-1/conclusion-1/final-7",
+      "reasoning_token_limit": 450,
+      "reasoning_source": "visible-schema-explanations-v1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE Job_Applications (Application_ID INT, Applicant_Name VARCHAR(50), Job_Title VARCHAR(50), Application_Date DATE, Interview_Date DATE, Hired BOOLEAN);\nCREATE TABLE Jobs (Job_ID INT, Job_Title VARCHAR(50), Department VARCHAR(50), Location VARCHAR(50), Salary DECIMAL(10, 2));\n\nQuestion:\nGet the number of employees who have not received diversity and inclusion training from the 'training' and 'employee' tables"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\nThe question explicitly names `employee`, `training`, but the supplied schema defines `job_applications`, `jobs`. Visible definitions include `job_applications` (columns shown: `Applicant_Name`, `Application_ID`, `Job_Title`); `jobs` (columns shown: `Department`, `Job_ID`, `Job_Title`). The absence of a definition for `employee`, `training` leaves its structure unverified. Other available tables do not establish a replacement or a valid join to it. This is missing context, not evidence that the real database lacks the table or that the answer is empty. I should ask for the required schema rather than assume undeclared tables or columns.\n</think>\nI cannot resolve the requested tables `employee`, `training` from these definitions. Could you supply the missing schema?"
+        }
+      ],
+      "reasoning_tokens": 152,
+      "assistant_tokens": 190,
+      "conversation_tokens": 326
+    },
+    {
+      "pair_id": "val-76031",
+      "source_id": 76031,
+      "split": "val",
+      "domain": "sustainable infrastructure",
+      "source_schema_group": "sql-family-18804",
+      "question": "What is the average carbon offset (in metric tons) achieved per green building in the green_buildings and carbon_offset_initiatives tables, grouped by building type?",
+      "answerable": false,
+      "negative_type": "missing_required_table",
+      "missing_tables": [
+        "green_buildings"
+      ],
+      "schema": "CREATE TABLE carbon_offset_initiatives (initiative_id INT, name VARCHAR(100), location VARCHAR(50), carbon_offset FLOAT);",
+      "schema_hash": "971929e7c901aae9459817f234f1bf0177bcf3fb512145b3f831ce812cb1938d",
+      "provided_schema_source_id": 76031,
+      "provided_schema_domain": "sustainable infrastructure",
+      "provided_schema_group": "sql-family-18804",
+      "variant_id": "val-76031-medium",
+      "budget": "medium",
+      "reasoning": "The schema includes `carbon_offset_initiatives`; it does not include the requested table `green_buildings`. Visible definitions include `carbon_offset_initiatives` (columns shown: `initiative_id`, `location`, `name`). The absence of a definition for `green_buildings` leaves its structure unverified. Other available tables do not establish a replacement or a valid join to it. This is missing context, not evidence that the real database lacks the table or that the answer is empty. I cannot verify the requested query from these definitions, so clarification is needed.",
+      "clarification": "The supplied schema does not define `green_buildings`. Please include its column names and types so I can answer.",
+      "template_id": "opening-3/evidence-1/conclusion-3/final-2",
+      "reasoning_token_limit": 450,
+      "reasoning_source": "visible-schema-explanations-v1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: medium (at most 450 reasoning tokens).\n\nSchema:\nCREATE TABLE carbon_offset_initiatives (initiative_id INT, name VARCHAR(100), location VARCHAR(50), carbon_offset FLOAT);\n\nQuestion:\nWhat is the average carbon offset (in metric tons) achieved per green building in the green_buildings and carbon_offset_initiatives tables, grouped by building type?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>medium</budget>\n<think>\nThe schema includes `carbon_offset_initiatives`; it does not include the requested table `green_buildings`. Visible definitions include `carbon_offset_initiatives` (columns shown: `initiative_id`, `location`, `name`). The absence of a definition for `green_buildings` leaves its structure unverified. Other available tables do not establish a replacement or a valid join to it. This is missing context, not evidence that the real database lacks the table or that the answer is empty. I cannot verify the requested query from these definitions, so clarification is needed.\n</think>\nThe supplied schema does not define `green_buildings`. Please include its column names and types so I can answer."
+        }
+      ],
+      "reasoning_tokens": 126,
+      "assistant_tokens": 163,
+      "conversation_tokens": 263
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "format_version": 2,
+  "workspace": "ansh251",
+  "environment": "main",
+  "volume": "sqlgen-sft-data",
+  "bundle": "sft-prep-20261206-v1",
+  "output": "splits-domain-v2",
+  "base_split": "splits-v1",
+  "seed": 42,
+  "validation_domain_fraction": 0.1,
+  "thresholds": {
+    "low_max": 400,
+    "medium_max": 450,
+    "high_max": 1024
+  },
+  "thresholds_finalized": true,
+  "tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1",
+  "sql_input_files_verified": 10,
+  "base_manifest_sha256": "1279c281d2cf3436cc433b8135b9c90cb18c26041c505f466da647389bd67dd7",
+  "path_policy": "Every files entry path is relative to the preparation bundle, not this split directory",
+  "format": "Example-level Parquet; final formatting and assistant masks still required",
+  "sql": {
+    "tasks": 45000,
+    "task_counts": {
+      "train": 39759,
+      "excluded": 703,
+      "val": 4538
+    },
+    "supplied_traces": 44985,
+    "trace_counts": {
+      "train": 39749,
+      "excluded": 701,
+      "val": 4535
+    },
+    "domain_lists": {
+      "train": [
+        "aerospace",
+        "agriculture",
+        "aquaculture",
+        "archeology",
+        "artificial intelligence",
+        "arts and culture",
+        "arts operations and management",
+        "automotive",
+        "beauty industry",
+        "biotechnology",
+        "blockchain",
+        "cannabis industry",
+        "charitable organizations",
+        "chemicals",
+        "civil engineering",
+        "climate change",
+        "construction",
+        "cosmetics",
+        "cybersecurity",
+        "defense contractors",
+        "defense industry",
+        "defense operations",
+        "defense security",
+        "disability services",
+        "education",
+        "energy",
+        "entertainment industry",
+        "ethical fashion",
+        "fashion",
+        "finance",
+        "financial services",
+        "fine arts",
+        "fitness industry",
+        "food industry",
+        "food services",
+        "forestry",
+        "gaming industry",
+        "gaming technology",
+        "government policy",
+        "healthcare",
+        "higher education",
+        "hospitality",
+        "hospitality technology",
+        "humanitarian aid",
+        "insurance",
+        "journalism",
+        "legal services",
+        "logistics",
+        "manufacturing",
+        "marine biology",
+        "media",
+        "mental health",
+        "mining industry",
+        "mining operations",
+        "museums",
+        "music",
+        "music industry",
+        "nonprofit",
+        "ocean shipping",
+        "oceanography",
+        "oceans",
+        "pharmaceuticals",
+        "philanthropy",
+        "precision agriculture",
+        "public health",
+        "public safety",
+        "public transportation",
+        "rare earth elements",
+        "real estate",
+        "restaurant operations",
+        "retail",
+        "rural development",
+        "rural health",
+        "social impact investing",
+        "social media",
+        "space",
+        "space exploration",
+        "sports",
+        "sports entertainment",
+        "startups",
+        "sustainable energy",
+        "technology",
+        "telecommunications",
+        "tourism",
+        "trade unions",
+        "transportation",
+        "venture capital",
+        "waste management",
+        "water resources",
+        "wildlife conservation"
+      ],
+      "val": [
+        "arctic research",
+        "cultural preservation",
+        "fashion retail",
+        "government services",
+        "human resources",
+        "justice",
+        "maritime",
+        "nonprofit operations",
+        "oil and gas",
+        "sustainable infrastructure"
+      ]
+    },
+    "domain_overlap": 0,
+    "family_overlap": 0,
+    "complexity_counts": {
+      "train": {
+        "subqueries": 2036,
+        "aggregation": 10330,
+        "basic SQL": 19464,
+        "single join": 5719,
+        "window functions": 903,
+        "multiple_joins": 852,
+        "set operations": 445
+      },
+      "excluded": {
+        "single join": 374,
+        "subqueries": 56,
+        "multiple_joins": 93,
+        "aggregation": 77,
+        "window functions": 5,
+        "basic SQL": 95,
+        "set operations": 1
+      },
+      "val": {
+        "aggregation": 1454,
+        "single join": 480,
+        "basic SQL": 2121,
+        "window functions": 131,
+        "multiple_joins": 62,
+        "subqueries": 247,
+        "set operations": 40
+      }
+    },
+    "selection": "First 10% of source domain labels ordered by SHA256([seed, sql-heldout-domain, label])",
+    "purge": "Exclude training-domain tasks whose saved family occurs in a validation domain"
+  },
+  "chat": {
+    "excluded": {
+      "test/over_context": 200,
+      "test/duplicate": 1,
+      "train/published_test_prompt": 15123,
+      "train/over_context": 4175,
+      "train/duplicate": 56
+    },
+    "prompt_group_overlap": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    },
+    "group_counts": {
+      "train": 392242,
+      "val": 43589,
+      "test": 23278
+    },
+    "deduplication": "Exact complete role/content conversation; first eligible source occurrence retained",
+    "grouping": "Normalized first user message, irrespective of assistant answer or source",
+    "test_policy": "Published test reserved; all its prompts excluded from train/val; raw sources unchanged",
+    "context_policy": "Exclude whole conversations over 4096 under audited provisional template; final template must be rechecked"
+  },
+  "main_counts": {
+    "train": 436639,
+    "val": 48632
+  },
+  "chat_test": 24028,
+  "files": {
+    "sql/task-assignments.parquet": {
+      "rows": 45000,
+      "bytes": 374622,
+      "sha256": "0ace47976a51a0ec3ac5bf17addb84d1a3c2e9a6a4aea23d9dc3ae119f1d2cac",
+      "path": "splits-domain-v2/sql/task-assignments.parquet"
+    },
+    "sql/train/high.parquet": {
+      "rows": 14196,
+      "bytes": 13061407,
+      "sha256": "5b993de20dbb618dfab83857f7dbf7094c599eab3f64a88e6fecbdfe85303c92",
+      "path": "splits-domain-v2/sql/train/high.parquet"
+    },
+    "sql/train/low.parquet": {
+      "rows": 14454,
+      "bytes": 9652246,
+      "sha256": "0ec9fd96a5afdba3615769474cc18e8302100c0641bab3cec6e487e71a450b85",
+      "path": "splits-domain-v2/sql/train/low.parquet"
+    },
+    "sql/train/medium.parquet": {
+      "rows": 11099,
+      "bytes": 8557849,
+      "sha256": "beb9c6f6c5e48bce4f10216c807dd784aad95935f38b4906628d5c97fb58b0f1",
+      "path": "splits-domain-v2/sql/train/medium.parquet"
+    },
+    "sql/val/high.parquet": {
+      "rows": 1480,
+      "bytes": 3051035,
+      "sha256": "0a1c6d8731df7ea109def108df9f7e5748d202865ad2d0d5548d3936ee6730ff",
+      "path": "splits-domain-v2/sql/val/high.parquet"
+    },
+    "sql/val/low.parquet": {
+      "rows": 1778,
+      "bytes": 2558690,
+      "sha256": "ec86582c7e03a772778d79ef714121771f496e295147e46a3f32ea5be3a0ed39",
+      "path": "splits-domain-v2/sql/val/low.parquet"
+    },
+    "sql/val/medium.parquet": {
+      "rows": 1277,
+      "bytes": 2161901,
+      "sha256": "6c5d42feb221c96bb4d9e9c16289cd8b4cb0e3bfd57a00401f164a51d4e2f9cb",
+      "path": "splits-domain-v2/sql/val/medium.parquet"
+    },
+    "sql_optional_zero/train.parquet": {
+      "rows": 39759,
+      "bytes": 6849424,
+      "sha256": "0aa42dc211692c02c596a5fab4a1dcaaa14ddb39b1cac203f27b19213b5334ae",
+      "path": "splits-domain-v2/sql_optional_zero/train.parquet"
+    },
+    "sql_optional_zero/val.parquet": {
+      "rows": 4538,
+      "bytes": 2242141,
+      "sha256": "0589836828121ff4869da56af84b9b1d6e5366be7a214810a44513efd7d0930c",
+      "path": "splits-domain-v2/sql_optional_zero/val.parquet"
+    },
+    "smoltalk/assignments.parquet": {
+      "rows": 484570,
+      "bytes": 35854324,
+      "sha256": "b77f2ee599ea41d224709f0ce62a275ebcb3c78429afe40669e1c393a1190b1d",
+      "path": "splits-v1/smoltalk/assignments.parquet",
+      "inherited": true
+    },
+    "smoltalk/test.parquet": {
+      "rows": 24028,
+      "bytes": 32602764,
+      "sha256": "9f71ae5ceabc48e60fb3a39739bb583d7c54ac195abad302c5581cc4868dbc7a",
+      "path": "splits-v1/smoltalk/test.parquet",
+      "inherited": true
+    },
+    "smoltalk/train.parquet": {
+      "rows": 396890,
+      "bytes": 545037627,
+      "sha256": "dc7b9164948f03079b8e42045c954798dd67b7a57214f7a17f9501d73e63eb81",
+      "path": "splits-v1/smoltalk/train.parquet",
+      "inherited": true
+    },
+    "smoltalk/val.parquet": {
+      "rows": 44097,
+      "bytes": 63157734,
+      "sha256": "b3308f816b13b46b0d5e68a4ae562215f182b54fa8f731475c1883cb385c04c7",
+      "path": "splits-v1/smoltalk/val.parquet",
+      "inherited": true
+    }
+  },
+  "training_submitted": false,
+  "limitations": [
+    "Domain separation applies to exact SQL source labels, not semantic aliases.",
+    "Chat/pretraining may contain the reserved subjects.",
+    "Schema grouping does not catch every renamed schema or paraphrase."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "app_url": "https://modal.com/apps/ansh251/main/ap-bzgBvymE2Faq1sja49wdCD",
+  "function_call": "fc-01M93WKCZQYCHDB8BMP5APHCJG",
+  "manifest_read_back_matches": true,
+  "manifest_sha256": "602dec64405fd6e08f0a23fe619eb1e97b5d6444fa0069c1489a8b1816793f52",
+  "assignment_file_sha256_verified": true,
+  "domain_counts": {
+    "train": 90,
+    "val": 10
+  },
+  "domain_overlap": 0,
+  "family_overlap": 0,
+  "training_submitted": false
+}

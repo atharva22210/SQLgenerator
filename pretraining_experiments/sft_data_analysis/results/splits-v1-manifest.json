@@ -1,0 +1,130 @@
+{
+  "format_version": 1,
+  "workspace": "ansh251",
+  "environment": "main",
+  "volume": "sqlgen-sft-data",
+  "bundle": "sft-prep-20261206-v1",
+  "output": "splits-v1",
+  "seed": 42,
+  "validation_fraction_target": 0.1,
+  "thresholds": {
+    "low_max": 400,
+    "medium_max": 450,
+    "high_max": 1024
+  },
+  "thresholds_finalized": true,
+  "tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1",
+  "input_files_verified": 18,
+  "format": "Example-level Parquet text and labels; not packed/masked trainer binaries",
+  "sql": {
+    "tasks": 45000,
+    "distinct_question_texts": 45000,
+    "supplied_traces": 44985,
+    "missing_traces": 15,
+    "task_counts": {
+      "train": 40487,
+      "val": 4513
+    },
+    "families": 33580,
+    "family_overlap": 0,
+    "largest_family": 119,
+    "family_policy": "Connected shared normalized CREATE definitions, lexical SQL answers, or normalized questions; fixtures excluded",
+    "zero_policy": "Optional paired SQL-only responses; excluded from main reasoning counts"
+  },
+  "chat": {
+    "excluded": {
+      "test/over_context": 200,
+      "test/duplicate": 1,
+      "train/published_test_prompt": 15123,
+      "train/over_context": 4175,
+      "train/duplicate": 56
+    },
+    "prompt_group_overlap": {
+      "train/val": 0,
+      "train/test": 0,
+      "val/test": 0
+    },
+    "group_counts": {
+      "train": 392242,
+      "val": 43589,
+      "test": 23278
+    },
+    "deduplication": "Exact complete role/content conversation; first eligible source occurrence retained",
+    "grouping": "Normalized first user message, irrespective of assistant answer or source",
+    "test_policy": "Published test reserved; all its prompts excluded from train/val; raw sources unchanged",
+    "context_policy": "Exclude whole conversations over 4096 under audited provisional template; final template must be rechecked"
+  },
+  "files": {
+    "smoltalk/assignments.parquet": {
+      "rows": 484570,
+      "bytes": 35854324,
+      "sha256": "b77f2ee599ea41d224709f0ce62a275ebcb3c78429afe40669e1c393a1190b1d"
+    },
+    "smoltalk/test.parquet": {
+      "rows": 24028,
+      "bytes": 32602764,
+      "sha256": "9f71ae5ceabc48e60fb3a39739bb583d7c54ac195abad302c5581cc4868dbc7a"
+    },
+    "smoltalk/train.parquet": {
+      "rows": 396890,
+      "bytes": 545037627,
+      "sha256": "dc7b9164948f03079b8e42045c954798dd67b7a57214f7a17f9501d73e63eb81"
+    },
+    "smoltalk/val.parquet": {
+      "rows": 44097,
+      "bytes": 63157734,
+      "sha256": "b3308f816b13b46b0d5e68a4ae562215f182b54fa8f731475c1883cb385c04c7"
+    },
+    "sql/task-assignments.parquet": {
+      "rows": 45000,
+      "bytes": 316471,
+      "sha256": "5db6441321feb9ae7af858fa20c14068a66e1eaaa11592d415988f3419f1e1be"
+    },
+    "sql/train/high.parquet": {
+      "rows": 14448,
+      "bytes": 13937252,
+      "sha256": "5368cb1b3be25ce18b648ee89e71b3614ecbd4a5665f86a2be0678957bba07e9"
+    },
+    "sql/train/low.parquet": {
+      "rows": 14727,
+      "bytes": 10330447,
+      "sha256": "ee0eb9925f91a1d9ce1c2336172c4c3305e5e41a70d5c72c8527d7ab63014dd5"
+    },
+    "sql/train/medium.parquet": {
+      "rows": 11298,
+      "bytes": 9803433,
+      "sha256": "08b3879132c26e343ac5af64ba6b608d75c37604118f49ccf43f59c418256a3c"
+    },
+    "sql/val/high.parquet": {
+      "rows": 1607,
+      "bytes": 3772808,
+      "sha256": "926a69edba5ecd28180bda988b4817a18abcbce4cdb4e1fb2d7fc00fb0cafaea"
+    },
+    "sql/val/low.parquet": {
+      "rows": 1650,
+      "bytes": 2911010,
+      "sha256": "c1569cdd72582620bd94c39fd82c2ff64bcb9d64e8dd6878e2efd255869be3c1"
+    },
+    "sql/val/medium.parquet": {
+      "rows": 1255,
+      "bytes": 3000589,
+      "sha256": "eaa5af2a581149dba6addc6cefd51685f671cb8aabe003cb248ce1855d0e551a"
+    },
+    "sql_optional_zero/train.parquet": {
+      "rows": 40487,
+      "bytes": 5582888,
+      "sha256": "8b7920a0dcc78515e479136b3efe6357d8ce3d78b2efe9179b8164fafe00ea3a"
+    },
+    "sql_optional_zero/val.parquet": {
+      "rows": 4513,
+      "bytes": 1338813,
+      "sha256": "401b3694993bd89d4619ea8480d3044d8f023c39eede0f5fcc3f0c2f763a3754"
+    }
+  },
+  "training_submitted": false,
+  "limitations": [
+    "Grouping does not detect every semantic paraphrase or renamed schema.",
+    "Holdout is relative to this SFT split, not proof of absence from pretraining.",
+    "Final formatting and assistant loss masks require a fresh context-fit check."
+  ]
+}

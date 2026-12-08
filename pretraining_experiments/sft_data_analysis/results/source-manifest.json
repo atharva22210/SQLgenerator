@@ -1,0 +1,60 @@
+{
+  "bundle": "sft-prep-20261206-v1",
+  "workspace": "ansh251",
+  "environment": "main",
+  "volume": "sqlgen-sft-data",
+  "tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1",
+  "sources": {
+    "gretel_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+    "synthetic_reasoning_revision": "c4c4aa00587c7476e27316dd3f0c507747138240",
+    "smol_smoltalk_revision": "f73fe857d519ff6ac5af2ea67c4d3834da7b8bcc"
+  },
+  "threshold_status": "pending user decision",
+  "training_submitted": false,
+  "files": {
+    "sources/gretel/train.parquet": {
+      "bytes": 32363736,
+      "sha256": "2bee9ac07cf5057d36b5ea30fb47d948697e882f42bd1cc661185396287c0180"
+    },
+    "sources/gretel/test.parquet": {
+      "bytes": 1901018,
+      "sha256": "f2056edcd897db59c89d12bde149a36d4e242ac0d2c6d4d42b1f2bc764318993"
+    },
+    "sources/synthetic_reasoning/train.parquet": {
+      "bytes": 77537745,
+      "sha256": "c0a1f1f790b5e1b50620e14a7cba873cc53f7a736b1d87f4c457e7935626b5ed"
+    },
+    "prepared/mysql-candidates.parquet": {
+      "bytes": 35400744,
+      "sha256": "03007475d3c51687f926e816e71f2e34722f5c2041aa9a69a3a66da3659b9f57"
+    },
+    "provenance/join-audit.json": {
+      "bytes": 2367,
+      "sha256": "ddac1083e3e2150b0d0ad178769711d0599e0255d8faea95500a80f0d9e465d5"
+    },
+    "provenance/mysql-compatibility-audit.json": {
+      "bytes": 1032,
+      "sha256": "6ebabf416d7fd68adb27ffd5c16f0541e1d8e82cfccf5ea2d8e08d175ada0c95"
+    },
+    "provenance/mysql-execution-manifest.json": {
+      "bytes": 2271,
+      "sha256": "7f93e6c6a728653cacee6b89d6da4c30d7519c059d6bae52b4d300a34ab6b96c"
+    },
+    "provenance/smol-smoltalk-metadata.json": {
+      "bytes": 759,
+      "sha256": "0d31c4fa1ada2017781386fc88e6aedd75d0f9b88f6250ea9444b7306fac7dba"
+    },
+    "tokenizer/tokenizer_config.json": {
+      "bytes": 1380,
+      "sha256": "4031c50c27a26ac06ba34aa511cb2765abb8797d22eb843fd3b7a078fcbf4141"
+    },
+    "tokenizer/special_tokens_map.json": {
+      "bytes": 156,
+      "sha256": "e9a144a4ca3f551cf296c1ab855bcf88eff7604f6c276f9eae15614351a1a252"
+    },
+    "tokenizer/tokenizer.json": {
+      "bytes": 2296273,
+      "sha256": "a8e9d129401a14e2a62b9f325619474f52a0969a9e80c61d48333185eb056d67"
+    }
+  }
+}

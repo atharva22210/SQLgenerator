@@ -1,0 +1,175 @@
+{
+  "budget": "low",
+  "preview_only": true,
+  "note": "messages shows the shared user/assistant format; content is the text of that role. Other fields are source metadata. Training Parquets unchanged; sql_explanation excluded.",
+  "source_files": {
+    "train": {
+      "path": "splits-domain-v2/sql/train/low.parquet",
+      "sha256": "0ec9fd96a5afdba3615769474cc18e8302100c0641bab3cec6e487e71a450b85"
+    },
+    "val": {
+      "path": "splits-domain-v2/sql/val/low.parquet",
+      "sha256": "ec86582c7e03a772778d79ef714121771f496e295147e46a3f32ea5be3a0ed39"
+    }
+  },
+  "train": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: low (at most 400 reasoning tokens).\n\nSchema:\nCREATE TABLE marine_species (name VARCHAR(50), common_name VARCHAR(50), location VARCHAR(50));\n\nQuestion:\nHow many marine species are found in the Southern Ocean?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>low</budget>\n<think>\nRead the natural language request carefully: it asks for the number of marine species that are found in the Southern Ocean. Identify the key intent (count) and the filter condition (location = 'Southern Ocean').\nExamine the provided database schema. The table marine_species contains columns name, common_name, and location. Determine which column stores the geographic information needed for the filter.\nMatch the request elements to schema elements: the count operation maps to an aggregation (COUNT), and the location filter maps to the column 'location' in the marine_species table.\nDecide whether any joins are required. Since all needed information resides in a single table (marine_species) and no relationships are described, no joins are necessary.\nChoose the appropriate SQL clause for each requirement: SELECT COUNT(*) for the aggregation, FROM marine_species for the data source, and WHERE location = 'Southern Ocean' for the filter condition.\nConstruct the query incrementally: start with the FROM clause (FROM marine_species), add the WHERE clause to limit rows, and finally add the SELECT clause with the COUNT aggregate.\nWrite the full SQL statement: SELECT COUNT(*) FROM marine_species WHERE location = 'Southern Ocean';\nValidate the query against the original request: it returns a single numeric value representing how many rows (species) have the specified location, which satisfies the request for a count of marine species in the Southern Ocean.\nReview for syntax correctness and adherence to best practices: use COUNT(*) for counting rows, ensure the string literal matches the exact location value, and confirm no unnecessary columns or tables are included.\n</think>\n<sql>\nSELECT COUNT(*) FROM marine_species WHERE location = 'Southern Ocean';\n</sql>"
+        }
+      ],
+      "source_id": 5099,
+      "schema_group": "sql-family-4",
+      "split": "train",
+      "question": "How many marine species are found in the Southern Ocean?",
+      "schema": "CREATE TABLE marine_species (name VARCHAR(50), common_name VARCHAR(50), location VARCHAR(50));",
+      "sql": "SELECT COUNT(*) FROM marine_species WHERE location = 'Southern Ocean';",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 2,
+      "budget": "low",
+      "reasoning": "Read the natural language request carefully: it asks for the number of marine species that are found in the Southern Ocean. Identify the key intent (count) and the filter condition (location = 'Southern Ocean').\nExamine the provided database schema. The table marine_species contains columns name, common_name, and location. Determine which column stores the geographic information needed for the filter.\nMatch the request elements to schema elements: the count operation maps to an aggregation (COUNT), and the location filter maps to the column 'location' in the marine_species table.\nDecide whether any joins are required. Since all needed information resides in a single table (marine_species) and no relationships are described, no joins are necessary.\nChoose the appropriate SQL clause for each requirement: SELECT COUNT(*) for the aggregation, FROM marine_species for the data source, and WHERE location = 'Southern Ocean' for the filter condition.\nConstruct the query incrementally: start with the FROM clause (FROM marine_species), add the WHERE clause to limit rows, and finally add the SELECT clause with the COUNT aggregate.\nWrite the full SQL statement: SELECT COUNT(*) FROM marine_species WHERE location = 'Southern Ocean';\nValidate the query against the original request: it returns a single numeric value representing how many rows (species) have the specified location, which satisfies the request for a count of marine species in the Southern Ocean.\nReview for syntax correctness and adherence to best practices: use COUNT(*) for counting rows, ensure the string literal matches the exact location value, and confirm no unnecessary columns or tables are included.",
+      "reasoning_tokens": 344,
+      "domain": "marine biology",
+      "sql_complexity": "basic SQL"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: low (at most 400 reasoning tokens).\n\nSchema:\nCREATE TABLE trade_history (id INT, trader_id INT, stock VARCHAR(255), price DECIMAL(5, 2), quantity INT, trade_time TIMESTAMP);\n\nQuestion:\nWhat is the total trade value and average price for each trader and stock in the trade_history table?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>low</budget>\n<think>\n1. Read the natural language request carefully: it asks for the total trade value and the average price, broken down by each trader and each stock.\n2. Identify the metric definitions: total trade value = sum of (price * quantity) for each group, and average price = average of the price column.\n3. Examine the provided schema: the table trade_history contains columns id, trader_id, stock, price, quantity, and trade_time. The columns needed for the calculations (price, quantity) and grouping (trader_id, stock) are all present in this single table.\n4. Determine that no joins are required because all required data resides in one table; therefore the query will be built from trade_history alone.\n5. Translate the grouping requirement into an SQL GROUP BY clause using the columns trader_id and stock, because the results must be per trader per stock.\n6. Map the aggregation needs to SQL aggregate functions: use SUM(price * quantity) for total trade value and AVG(price) for average price, assigning clear aliases (total_trade_value, avg_price).\n7. Assemble the SELECT list in the order: grouping columns first (trader_id, stock) followed by the computed aggregates with their aliases.\n8. Combine the SELECT list, FROM clause (trade_history), and GROUP BY clause into a complete query skeleton.\n9. Review the constructed query against the original request to ensure it returns exactly the total trade value and average price for each trader\u2011stock combination, with correct column names and no missing filters.\n10. Final SQL statement: SELECT trader_id, stock, SUM(price * quantity) AS total_trade_value, AVG(price) AS avg_price FROM trade_history GROUP BY trader_id, stock;\n</think>\n<sql>\nSELECT trader_id, stock, SUM(price * quantity) as total_trade_value, AVG(price) as avg_price FROM trade_history GROUP BY trader_id, stock;\n</sql>"
+        }
+      ],
+      "source_id": 5100,
+      "schema_group": "sql-family-5100",
+      "split": "train",
+      "question": "What is the total trade value and average price for each trader and stock in the trade_history table?",
+      "schema": "CREATE TABLE trade_history (id INT, trader_id INT, stock VARCHAR(255), price DECIMAL(5, 2), quantity INT, trade_time TIMESTAMP);",
+      "sql": "SELECT trader_id, stock, SUM(price * quantity) as total_trade_value, AVG(price) as avg_price FROM trade_history GROUP BY trader_id, stock;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 3,
+      "budget": "low",
+      "reasoning": "1. Read the natural language request carefully: it asks for the total trade value and the average price, broken down by each trader and each stock.\n2. Identify the metric definitions: total trade value = sum of (price * quantity) for each group, and average price = average of the price column.\n3. Examine the provided schema: the table trade_history contains columns id, trader_id, stock, price, quantity, and trade_time. The columns needed for the calculations (price, quantity) and grouping (trader_id, stock) are all present in this single table.\n4. Determine that no joins are required because all required data resides in one table; therefore the query will be built from trade_history alone.\n5. Translate the grouping requirement into an SQL GROUP BY clause using the columns trader_id and stock, because the results must be per trader per stock.\n6. Map the aggregation needs to SQL aggregate functions: use SUM(price * quantity) for total trade value and AVG(price) for average price, assigning clear aliases (total_trade_value, avg_price).\n7. Assemble the SELECT list in the order: grouping columns first (trader_id, stock) followed by the computed aggregates with their aliases.\n8. Combine the SELECT list, FROM clause (trade_history), and GROUP BY clause into a complete query skeleton.\n9. Review the constructed query against the original request to ensure it returns exactly the total trade value and average price for each trader\u2011stock combination, with correct column names and no missing filters.\n10. Final SQL statement: SELECT trader_id, stock, SUM(price * quantity) AS total_trade_value, AVG(price) AS avg_price FROM trade_history GROUP BY trader_id, stock;",
+      "reasoning_tokens": 390,
+      "domain": "financial services",
+      "sql_complexity": "aggregation"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: low (at most 400 reasoning tokens).\n\nSchema:\nCREATE TABLE PolicyAnalysis (id INT, policy VARCHAR(100), department VARCHAR(50));\n\nQuestion:\nWhat are the common cybersecurity policies across all departments, according to our Policy Analysis database?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>low</budget>\n<think>\n1. Parse the request: Identify the goal \u2013 list the policy names that appear in every department. The key phrase \"common ... across all departments\" implies a universal condition over the set of departments.\n2. Extract required output: The user wants only the policy column, so the SELECT list will contain the column `policy`.\n3. Examine the schema: The table `PolicyAnalysis` has three columns \u2013 `id`, `policy`, and `department`. No other tables are mentioned, so all needed information resides in this single table.\n4. Determine the logical condition: A policy is common to all departments if the number of distinct departments that have that policy equals the total number of distinct departments present in the table.\n5. Choose aggregation strategy: Use GROUP BY `policy` to aggregate rows per policy, and COUNT(DISTINCT department) to count how many unique departments each policy appears in.\n6. Compute the total department count: Create a sub\u2011query that selects COUNT(DISTINCT department) from the whole table; this value will be used in the HAVING clause.\n7. Formulate the HAVING clause: Compare the per\u2011policy department count to the total department count using `HAVING COUNT(DISTINCT department) = (sub\u2011query)` to enforce the \"all departments\" condition.\n8. Assemble the full query incrementally: Start with `SELECT policy FROM PolicyAnalysis`, add `GROUP BY policy`, then append the HAVING clause with the sub\u2011query.\n9. Validate against requirements: Verify that the SELECT list matches the desired output, that the grouping and HAVING correctly enforce the universal condition, and that no unnecessary columns or joins are included.\n10. Review edge cases: Consider scenarios where a department has no policies or where duplicate rows exist; the use of DISTINCT in both counts handles these cases, ensuring accurate results.\n</think>\n<sql>\nSELECT policy FROM PolicyAnalysis GROUP BY policy HAVING COUNT(DISTINCT department) = (SELECT COUNT(DISTINCT department) FROM PolicyAnalysis);\n</sql>"
+        }
+      ],
+      "source_id": 5125,
+      "schema_group": "sql-family-5125",
+      "split": "train",
+      "question": "What are the common cybersecurity policies across all departments, according to our Policy Analysis database?",
+      "schema": "CREATE TABLE PolicyAnalysis (id INT, policy VARCHAR(100), department VARCHAR(50));",
+      "sql": "SELECT policy FROM PolicyAnalysis GROUP BY policy HAVING COUNT(DISTINCT department) = (SELECT COUNT(DISTINCT department) FROM PolicyAnalysis);",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 28,
+      "budget": "low",
+      "reasoning": "1. Parse the request: Identify the goal \u2013 list the policy names that appear in every department. The key phrase \"common ... across all departments\" implies a universal condition over the set of departments.\n2. Extract required output: The user wants only the policy column, so the SELECT list will contain the column `policy`.\n3. Examine the schema: The table `PolicyAnalysis` has three columns \u2013 `id`, `policy`, and `department`. No other tables are mentioned, so all needed information resides in this single table.\n4. Determine the logical condition: A policy is common to all departments if the number of distinct departments that have that policy equals the total number of distinct departments present in the table.\n5. Choose aggregation strategy: Use GROUP BY `policy` to aggregate rows per policy, and COUNT(DISTINCT department) to count how many unique departments each policy appears in.\n6. Compute the total department count: Create a sub\u2011query that selects COUNT(DISTINCT department) from the whole table; this value will be used in the HAVING clause.\n7. Formulate the HAVING clause: Compare the per\u2011policy department count to the total department count using `HAVING COUNT(DISTINCT department) = (sub\u2011query)` to enforce the \"all departments\" condition.\n8. Assemble the full query incrementally: Start with `SELECT policy FROM PolicyAnalysis`, add `GROUP BY policy`, then append the HAVING clause with the sub\u2011query.\n9. Validate against requirements: Verify that the SELECT list matches the desired output, that the grouping and HAVING correctly enforce the universal condition, and that no unnecessary columns or joins are included.\n10. Review edge cases: Consider scenarios where a department has no policies or where duplicate rows exist; the use of DISTINCT in both counts handles these cases, ensuring accurate results.",
+      "reasoning_tokens": 393,
+      "domain": "cybersecurity",
+      "sql_complexity": "subqueries"
+    }
+  ],
+  "val": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: low (at most 400 reasoning tokens).\n\nSchema:\nCREATE TABLE prison (id INT, name TEXT, security_level TEXT, age INT);\n\nQuestion:\nWhat is the name and age of the youngest inmate in the prison table?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>low</budget>\n<think>\n1. Read the natural language request carefully: it asks for the *name* and *age* of the *youngest inmate* in the prison table. Identify the key entities (inmate records), the attributes to return (name, age), and the condition (minimum age).\n2. Examine the provided database schema. The table `prison` has columns: id (INT), name (TEXT), security_level (TEXT), and age (INT). The needed columns (name, age) are present, and there are no foreign keys or joins required.\n3. Translate the requirement \"youngest inmate\" into a SQL concept: we need the row with the smallest value in the `age` column. This can be achieved by ordering by `age` ascending and selecting the first row, or by using a subquery with MIN(age). Both are valid, but ordering with LIMIT is simpler for a single table.\n4. Decide on the SELECT clause: list the exact columns requested, i.e., `SELECT name, age`.\n5. Determine the FROM clause: the data resides solely in the `prison` table, so use `FROM prison`.\n6. Add the ordering requirement: to get the youngest inmate, append `ORDER BY age ASC`. The default ASC can be omitted, but stating it clarifies intent.\n7. Limit the result to a single record because only the youngest inmate is needed. Use `LIMIT 1` after the ORDER BY clause.\n8. Assemble the query step\u2011by\u2011step, ensuring each clause follows logically: SELECT \u2192 FROM \u2192 ORDER BY \u2192 LIMIT.\n9. Review the final query against the original request: it returns exactly the name and age of the inmate with the minimum age, satisfying the requirement without unnecessary complexity.\n</think>\n<sql>\nSELECT name, age FROM prison ORDER BY age LIMIT 1;\n</sql>"
+        }
+      ],
+      "source_id": 5135,
+      "schema_group": "sql-family-5135",
+      "split": "val",
+      "question": "What is the name and age of the youngest inmate in the prison table?",
+      "schema": "CREATE TABLE prison (id INT, name TEXT, security_level TEXT, age INT);",
+      "sql": "SELECT name, age FROM prison ORDER BY age LIMIT 1;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 38,
+      "budget": "low",
+      "reasoning": "1. Read the natural language request carefully: it asks for the *name* and *age* of the *youngest inmate* in the prison table. Identify the key entities (inmate records), the attributes to return (name, age), and the condition (minimum age).\n2. Examine the provided database schema. The table `prison` has columns: id (INT), name (TEXT), security_level (TEXT), and age (INT). The needed columns (name, age) are present, and there are no foreign keys or joins required.\n3. Translate the requirement \"youngest inmate\" into a SQL concept: we need the row with the smallest value in the `age` column. This can be achieved by ordering by `age` ascending and selecting the first row, or by using a subquery with MIN(age). Both are valid, but ordering with LIMIT is simpler for a single table.\n4. Decide on the SELECT clause: list the exact columns requested, i.e., `SELECT name, age`.\n5. Determine the FROM clause: the data resides solely in the `prison` table, so use `FROM prison`.\n6. Add the ordering requirement: to get the youngest inmate, append `ORDER BY age ASC`. The default ASC can be omitted, but stating it clarifies intent.\n7. Limit the result to a single record because only the youngest inmate is needed. Use `LIMIT 1` after the ORDER BY clause.\n8. Assemble the query step\u2011by\u2011step, ensuring each clause follows logically: SELECT \u2192 FROM \u2192 ORDER BY \u2192 LIMIT.\n9. Review the final query against the original request: it returns exactly the name and age of the inmate with the minimum age, satisfying the requirement without unnecessary complexity.",
+      "reasoning_tokens": 395,
+      "domain": "justice",
+      "sql_complexity": "basic SQL"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: low (at most 400 reasoning tokens).\n\nSchema:\nCREATE TABLE renewable_energy_projects (project_id INT, project_name VARCHAR(50), city VARCHAR(50), installed_capacity FLOAT);\n\nQuestion:\nWhat is the total installed capacity of renewable energy projects by city?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>low</budget>\n<think>\n1. Read the natural language request carefully: it asks for the total installed capacity of renewable energy projects, broken down by city. Identify the key nouns (\"installed capacity\", \"city\") and the required operation (\"total\" = aggregation).\n2. Examine the provided schema. The table `renewable_energy_projects` contains columns `project_id`, `project_name`, `city`, and `installed_capacity`. Confirm that the needed data (city and installed_capacity) are present in this single table, so no joins are required.\n3. Translate the request into SQL concepts: we need to GROUP BY the `city` column and compute the SUM of `installed_capacity` for each group. No WHERE clause is needed because the request does not filter any subset of rows.\n4. Sketch the skeleton of the query: SELECT <grouping columns>, <aggregate function> FROM <table> GROUP BY <grouping columns>.\n5. Fill in the placeholders from step 4 using the identified columns: SELECT city, SUM(installed_capacity) FROM renewable_energy_projects GROUP BY city.\n6. Verify that the SELECT list matches the GROUP BY clause: the non\u2011aggregated column `city` appears in GROUP BY, satisfying SQL syntax rules.\n7. Check data types: `installed_capacity` is FLOAT, which is appropriate for SUM aggregation; `city` is VARCHAR, suitable for grouping.\n8. Consider edge cases: if a city has no projects, it will not appear in the result, which aligns with the request for \"total installed capacity by city\" of existing projects.\n9. Review the final query against the original request to ensure it returns each city with the total installed capacity of its renewable energy projects.\n10. Conclude that the constructed query meets all requirements and is ready for execution.\n</think>\n<sql>\nSELECT city, SUM(installed_capacity) FROM renewable_energy_projects GROUP BY city;\n</sql>"
+        }
+      ],
+      "source_id": 5349,
+      "schema_group": "sql-family-5349",
+      "split": "val",
+      "question": "What is the total installed capacity of renewable energy projects by city?",
+      "schema": "CREATE TABLE renewable_energy_projects (project_id INT, project_name VARCHAR(50), city VARCHAR(50), installed_capacity FLOAT);",
+      "sql": "SELECT city, SUM(installed_capacity) FROM renewable_energy_projects GROUP BY city;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 252,
+      "budget": "low",
+      "reasoning": "1. Read the natural language request carefully: it asks for the total installed capacity of renewable energy projects, broken down by city. Identify the key nouns (\"installed capacity\", \"city\") and the required operation (\"total\" = aggregation).\n2. Examine the provided schema. The table `renewable_energy_projects` contains columns `project_id`, `project_name`, `city`, and `installed_capacity`. Confirm that the needed data (city and installed_capacity) are present in this single table, so no joins are required.\n3. Translate the request into SQL concepts: we need to GROUP BY the `city` column and compute the SUM of `installed_capacity` for each group. No WHERE clause is needed because the request does not filter any subset of rows.\n4. Sketch the skeleton of the query: SELECT <grouping columns>, <aggregate function> FROM <table> GROUP BY <grouping columns>.\n5. Fill in the placeholders from step 4 using the identified columns: SELECT city, SUM(installed_capacity) FROM renewable_energy_projects GROUP BY city.\n6. Verify that the SELECT list matches the GROUP BY clause: the non\u2011aggregated column `city` appears in GROUP BY, satisfying SQL syntax rules.\n7. Check data types: `installed_capacity` is FLOAT, which is appropriate for SUM aggregation; `city` is VARCHAR, suitable for grouping.\n8. Consider edge cases: if a city has no projects, it will not appear in the result, which aligns with the request for \"total installed capacity by city\" of existing projects.\n9. Review the final query against the original request to ensure it returns each city with the total installed capacity of its renewable energy projects.\n10. Conclude that the constructed query meets all requirements and is ready for execution.",
+      "reasoning_tokens": 400,
+      "domain": "sustainable infrastructure",
+      "sql_complexity": "aggregation"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: low (at most 400 reasoning tokens).\n\nSchema:\nCREATE TABLE orders (order_id INT PRIMARY KEY, product_id INT, customer_id INT);\nCREATE TABLE products (product_id INT PRIMARY KEY, size VARCHAR(10));\n\nQuestion:\nHow many unique customers have purchased products in each size category?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>low</budget>\n<think>\n1. Read the natural language request carefully: it asks for the count of unique customers (distinct customer_id) for each product size category. The key verbs are 'how many' (aggregation) and 'in each size category' (grouping by size).\n2. Identify the entities involved: customers, products, and the relationship that a purchase links a customer to a product. This implies we need data from both the orders table (customer_id, product_id) and the products table (size).\n3. Examine the schema definitions. The orders table provides order_id, product_id, and customer_id. The products table provides product_id and size. The common column between the two tables is product_id, which will be used to join them.\n4. Translate the requirement into SQL concepts: we need a JOIN between orders and products, then GROUP BY the size column, and finally COUNT(DISTINCT customer_id) to get the number of unique customers per size.\n5. Sketch the high\u2011level query structure: SELECT size, COUNT(DISTINCT customer_id) FROM <join> GROUP BY size. Decide to use an INNER JOIN because we only care about orders that have a matching product entry.\n6. Write the JOIN clause explicitly: FROM orders o INNER JOIN products p ON o.product_id = p.product_id. Alias tables for readability.\n7. Add the SELECT list: SELECT p.size, COUNT(DISTINCT o.customer_id). Use the table aliases to avoid ambiguity.\n8. Append the GROUP BY clause: GROUP BY p.size to aggregate results per size category.\n9. Review the assembled query against the original request: it returns each size and the count of distinct customers who purchased a product of that size, satisfying both the aggregation and grouping requirements.\n</think>\n<sql>\nSELECT size, COUNT(DISTINCT customer_id) FROM orders o INNER JOIN products p ON o.product_id = p.product_id GROUP BY size;\n</sql>"
+        }
+      ],
+      "source_id": 6117,
+      "schema_group": "sql-family-6117",
+      "split": "val",
+      "question": "How many unique customers have purchased products in each size category?",
+      "schema": "CREATE TABLE orders (order_id INT PRIMARY KEY, product_id INT, customer_id INT);\nCREATE TABLE products (product_id INT PRIMARY KEY, size VARCHAR(10));",
+      "sql": "SELECT size, COUNT(DISTINCT customer_id) FROM orders o INNER JOIN products p ON o.product_id = p.product_id GROUP BY size;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 1020,
+      "budget": "low",
+      "reasoning": "1. Read the natural language request carefully: it asks for the count of unique customers (distinct customer_id) for each product size category. The key verbs are 'how many' (aggregation) and 'in each size category' (grouping by size).\n2. Identify the entities involved: customers, products, and the relationship that a purchase links a customer to a product. This implies we need data from both the orders table (customer_id, product_id) and the products table (size).\n3. Examine the schema definitions. The orders table provides order_id, product_id, and customer_id. The products table provides product_id and size. The common column between the two tables is product_id, which will be used to join them.\n4. Translate the requirement into SQL concepts: we need a JOIN between orders and products, then GROUP BY the size column, and finally COUNT(DISTINCT customer_id) to get the number of unique customers per size.\n5. Sketch the high\u2011level query structure: SELECT size, COUNT(DISTINCT customer_id) FROM <join> GROUP BY size. Decide to use an INNER JOIN because we only care about orders that have a matching product entry.\n6. Write the JOIN clause explicitly: FROM orders o INNER JOIN products p ON o.product_id = p.product_id. Alias tables for readability.\n7. Add the SELECT list: SELECT p.size, COUNT(DISTINCT o.customer_id). Use the table aliases to avoid ambiguity.\n8. Append the GROUP BY clause: GROUP BY p.size to aggregate results per size category.\n9. Review the assembled query against the original request: it returns each size and the count of distinct customers who purchased a product of that size, satisfying both the aggregation and grouping requirements.",
+      "reasoning_tokens": 391,
+      "domain": "fashion retail",
+      "sql_complexity": "single join"
+    }
+  ]
+}

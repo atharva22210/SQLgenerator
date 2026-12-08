@@ -1,0 +1,175 @@
+{
+  "budget": "zero",
+  "preview_only": true,
+  "note": "messages shows the shared user/assistant format; content is the text of that role. Other fields are source metadata. Training Parquets unchanged; sql_explanation excluded.",
+  "source_files": {
+    "train": {
+      "path": "splits-domain-v2/sql_optional_zero/train.parquet",
+      "sha256": "0aa42dc211692c02c596a5fab4a1dcaaa14ddb39b1cac203f27b19213b5334ae"
+    },
+    "val": {
+      "path": "splits-domain-v2/sql_optional_zero/val.parquet",
+      "sha256": "0589836828121ff4869da56af84b9b1d6e5366be7a214810a44513efd7d0930c"
+    }
+  },
+  "train": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: zero (no thinking block).\n\nSchema:\nCREATE TABLE equipment_maintenance (equipment_type VARCHAR(255), maintenance_frequency INT);\n\nQuestion:\nList all the unique equipment types and their corresponding total maintenance frequency from the equipment_maintenance table."
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>zero</budget>\n<sql>\nSELECT equipment_type, SUM(maintenance_frequency) AS total_maintenance_frequency FROM equipment_maintenance GROUP BY equipment_type;\n</sql>"
+        }
+      ],
+      "source_id": 5098,
+      "schema_group": "sql-family-5098",
+      "split": "train",
+      "question": "List all the unique equipment types and their corresponding total maintenance frequency from the equipment_maintenance table.",
+      "schema": "CREATE TABLE equipment_maintenance (equipment_type VARCHAR(255), maintenance_frequency INT);",
+      "sql": "SELECT equipment_type, SUM(maintenance_frequency) AS total_maintenance_frequency FROM equipment_maintenance GROUP BY equipment_type;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 1,
+      "budget": "zero",
+      "reasoning": "",
+      "reasoning_tokens": 0,
+      "domain": "defense industry",
+      "sql_complexity": "aggregation"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: zero (no thinking block).\n\nSchema:\nCREATE TABLE marine_species (name VARCHAR(50), common_name VARCHAR(50), location VARCHAR(50));\n\nQuestion:\nHow many marine species are found in the Southern Ocean?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>zero</budget>\n<sql>\nSELECT COUNT(*) FROM marine_species WHERE location = 'Southern Ocean';\n</sql>"
+        }
+      ],
+      "source_id": 5099,
+      "schema_group": "sql-family-4",
+      "split": "train",
+      "question": "How many marine species are found in the Southern Ocean?",
+      "schema": "CREATE TABLE marine_species (name VARCHAR(50), common_name VARCHAR(50), location VARCHAR(50));",
+      "sql": "SELECT COUNT(*) FROM marine_species WHERE location = 'Southern Ocean';",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 2,
+      "budget": "zero",
+      "reasoning": "",
+      "reasoning_tokens": 0,
+      "domain": "marine biology",
+      "sql_complexity": "basic SQL"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: zero (no thinking block).\n\nSchema:\nCREATE TABLE upgrades (id INT, cost FLOAT, type TEXT);\n\nQuestion:\nFind the energy efficiency upgrades with the highest cost and their types."
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>zero</budget>\n<sql>\nSELECT type, cost FROM (SELECT type, cost, ROW_NUMBER() OVER (ORDER BY cost DESC) as rn FROM upgrades) sub WHERE rn = 1;\n</sql>"
+        }
+      ],
+      "source_id": 5101,
+      "schema_group": "sql-family-5101",
+      "split": "train",
+      "question": "Find the energy efficiency upgrades with the highest cost and their types.",
+      "schema": "CREATE TABLE upgrades (id INT, cost FLOAT, type TEXT);",
+      "sql": "SELECT type, cost FROM (SELECT type, cost, ROW_NUMBER() OVER (ORDER BY cost DESC) as rn FROM upgrades) sub WHERE rn = 1;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 4,
+      "budget": "zero",
+      "reasoning": "",
+      "reasoning_tokens": 0,
+      "domain": "energy",
+      "sql_complexity": "window functions"
+    }
+  ],
+  "val": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: zero (no thinking block).\n\nSchema:\nCREATE TABLE vessels (id INT, name TEXT, max_cargo_weight INT);\n\nQuestion:\nWhat is the maximum cargo weight for VesselC?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>zero</budget>\n<sql>\nSELECT max_cargo_weight FROM vessels WHERE name = 'VesselC';\n</sql>"
+        }
+      ],
+      "source_id": 5130,
+      "schema_group": "sql-family-5130",
+      "split": "val",
+      "question": "What is the maximum cargo weight for VesselC?",
+      "schema": "CREATE TABLE vessels (id INT, name TEXT, max_cargo_weight INT);",
+      "sql": "SELECT max_cargo_weight FROM vessels WHERE name = 'VesselC';",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 33,
+      "budget": "zero",
+      "reasoning": "",
+      "reasoning_tokens": 0,
+      "domain": "maritime",
+      "sql_complexity": "basic SQL"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: zero (no thinking block).\n\nSchema:\nCREATE TABLE production (well_id INT, type VARCHAR(10), region VARCHAR(50), quantity INT);\n\nQuestion:\nCalculate the total production in the Southern region by oil and gas type"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>zero</budget>\n<sql>\nSELECT type, SUM(quantity) as total_production FROM production WHERE region = 'Southern' GROUP BY type;\n</sql>"
+        }
+      ],
+      "source_id": 5195,
+      "schema_group": "sql-family-2610",
+      "split": "val",
+      "question": "Calculate the total production in the Southern region by oil and gas type",
+      "schema": "CREATE TABLE production (well_id INT, type VARCHAR(10), region VARCHAR(50), quantity INT);",
+      "sql": "SELECT type, SUM(quantity) as total_production FROM production WHERE region = 'Southern' GROUP BY type;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 98,
+      "budget": "zero",
+      "reasoning": "",
+      "reasoning_tokens": 0,
+      "domain": "oil and gas",
+      "sql_complexity": "aggregation"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Thinking budget: zero (no thinking block).\n\nSchema:\nCREATE TABLE Areas (id INT, type VARCHAR(50));\nCREATE TABLE Transportation_Trips (area_id INT, year INT, trips INT);\n\nQuestion:\nHow many public transportation trips were taken in urban areas compared to rural areas in 2020?"
+        },
+        {
+          "role": "assistant",
+          "content": "<budget>zero</budget>\n<sql>\nSELECT A.type, SUM(TT.trips) as Total_Trips FROM Transportation_Trips TT JOIN Areas A ON TT.area_id = A.id WHERE TT.year = 2020 GROUP BY A.type;\n</sql>"
+        }
+      ],
+      "source_id": 5279,
+      "schema_group": "sql-family-5279",
+      "split": "val",
+      "question": "How many public transportation trips were taken in urban areas compared to rural areas in 2020?",
+      "schema": "CREATE TABLE Areas (id INT, type VARCHAR(50));\nCREATE TABLE Transportation_Trips (area_id INT, year INT, trips INT);",
+      "sql": "SELECT A.type, SUM(TT.trips) as Total_Trips FROM Transportation_Trips TT JOIN Areas A ON TT.area_id = A.id WHERE TT.year = 2020 GROUP BY A.type;",
+      "dataset_revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "source_split": "train",
+      "source_index": 182,
+      "budget": "zero",
+      "reasoning": "",
+      "reasoning_tokens": 0,
+      "domain": "government services",
+      "sql_complexity": "single join"
+    }
+  ]
+}
