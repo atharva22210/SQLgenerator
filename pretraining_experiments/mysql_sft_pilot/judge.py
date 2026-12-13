@@ -24,7 +24,16 @@ def execute(conn, query):
 
 def judge(panel, predictions):
     """Score each candidate against its reference on one isolated fixture at a time."""
-    lookup = {r["index"]: r for split in ("dev", "debug") for r in panel[split]}
+    return judge_rows((row for split in ("dev", "debug") for row in panel[split]), predictions)
+
+
+def judge_rows(fixtures, predictions):
+    """Score fixtures keyed by index, with populated context and reference SQL.
+
+    Predictions contain index and generated_sql. Return per-prediction
+    execution outcomes using the same isolated, read-only scoring as the pilot.
+    """
+    lookup = {row["index"]: row for row in fixtures}
     worker = Worker("dbpt" + secrets.token_hex(6) + "x", 0, False)
     scored = []
     try:
@@ -39,20 +48,21 @@ def judge(panel, predictions):
             gold = execute(worker.eval, row["reference"])
             ordered = bool(sqlglot.parse_one(row["reference"], read="mysql").args.get("order"))
             sql = pred["generated_sql"].strip()
-            correct = runnable = False
+            correct = runnable = same_rows = False
             error = None
             try:
                 validate_sql(row["context"], sql)
                 got = execute(worker.eval, sql)
                 runnable = True
-                correct = got == gold if ordered else Counter(got) == Counter(gold)
+                same_rows = Counter(got) == Counter(gold)
+                correct = got == gold if ordered else same_rows
             except Rejected as exc:
                 error = str(exc)
             except pymysql.MySQLError as exc:
                 if exc.args[0] >= 2000 and exc.args[0] < 3000:
                     raise
                 error = str(exc.args[0])
-            scored.append(dict(**pred, group=row["group"], correct=correct, runnable=runnable,
+            scored.append(dict(**pred, group=row["group"], correct=correct, runnable=runnable, same_rows=same_rows,
                                error=error, gold_only_null=all(all(v is None for v in item) for item in gold)))
     finally:
         worker.close()
