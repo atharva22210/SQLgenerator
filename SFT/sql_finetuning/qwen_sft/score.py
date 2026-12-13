@@ -7,7 +7,7 @@ app=modal.App('sqlgen-qwen-val-local-mysql')
 volume=modal.Volume.from_name('sqlgen-sft-data')
 image=(modal.Image.from_registry('mysql:8.4',add_python='3.13').entrypoint([])
        .pip_install('pymysql==1.1.2','sqlglot==29.0.1','datasets','tokenizers','DBUtils','python-dotenv')
-       .add_local_python_source('pretraining_experiments', 'infra', 'data'))
+       .add_local_python_source("SFT.sql_finetuning.qwen_sft", 'pretraining_experiments', 'infra', 'data'))
 
 @app.function(image=image,memory=4096,cpu=2,timeout=10800,volumes={'/vol':volume})
 def judge(attempt: str):
@@ -19,7 +19,7 @@ def judge(attempt: str):
     from tokenizers import Tokenizer
     import pymysql
     from pretraining_experiments.mysql_sft_pilot.judge import judge_rows
-    from pretraining_experiments.qwen_sft.completion import score_completion
+    from SFT.sql_finetuning.qwen_sft.completion import score_completion
     db='/tmp/val-mysql'
     socket='/tmp/val.sock'
     subprocess.run(['mysqld','--initialize-insecure','--user=root','--datadir='+db],check=True)

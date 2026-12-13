@@ -33,7 +33,7 @@ with the same name under `sft/evaluations`.
 
 ```sh
 uv run --locked modal run --detach --profile ansh251 --env main \
-  -m pretraining_experiments.qwen_sft.run::run --run-label repeat-01 --arms AC
+  -m SFT.sql_finetuning.qwen_sft.run::run --run-label repeat-01 --arms AC
 ```
 
 The data generator and publisher record the settings used for the zero-thinking

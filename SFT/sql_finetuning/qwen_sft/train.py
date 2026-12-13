@@ -9,7 +9,9 @@ import time
 
 import modal
 
-from training.config import image
+from training.config import image as training_image
+
+image = training_image.add_local_python_source("SFT.sql_finetuning.qwen_sft")
 
 volume = modal.Volume.from_name("sqlgen-sft-data")
 ROOT = Path("/vol/sft/sft-prep-20261206-v1/tokenized")

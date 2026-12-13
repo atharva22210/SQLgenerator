@@ -3,15 +3,14 @@ import math
 
 import modal
 
-from training.config import image
-from pretraining_experiments.qwen_sft import train, export, generate, score
+from SFT.sql_finetuning.qwen_sft import train, export, generate, score
 
 app = modal.App('sqlgen-qwen-mixtures-a-c')
 for stage in (train, export, generate, score):
     app.include(stage.app)
 
 
-@app.function(image=image, cpu=.125, timeout=21600)
+@app.function(image=train.image, cpu=.125, timeout=21600)
 def run_arm(arm: str, run_label: str):
     """Train one mixture and evaluate after the 8M checkpoint is committed."""
     attempt = f'qwen-mixture-{arm}-zero-8m-{run_label}'
@@ -24,7 +23,7 @@ def run_arm(arm: str, run_label: str):
     return scores
 
 
-@app.function(image=image, cpu=.125, timeout=21600)
+@app.function(image=train.image, cpu=.125, timeout=21600)
 def run(run_label: str, arms: str = "AC"):
     """Run both arms in one detached app with independent checkpoints."""
     import re

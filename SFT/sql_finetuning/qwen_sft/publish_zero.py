@@ -5,14 +5,14 @@ from collections import Counter
 from pathlib import Path
 
 import modal
-from pretraining_experiments.qwen_sft.qwen_zero import out, source, bundle, data, digest
+from SFT.sql_finetuning.qwen_sft.qwen_zero import out, source, bundle, data, digest
 
 app = modal.App("sqlgen-publish-qwen-zero")
 image = (modal.Image.debian_slim(python_version="3.13")
          .uv_pip_install("transformers==4.56.2","pyarrow","sqlglot==29.0.1")
          .add_local_file("pyproject.toml","/root/pyproject.toml")
          .add_local_file("uv.lock","/root/uv.lock")
-         .add_local_python_source("data", "pretraining_experiments"))
+         .add_local_python_source("SFT.sql_finetuning.qwen_sft", "data", "pretraining_experiments"))
 
 
 @app.function(image=image,volumes={"/vol":data},timeout=10800,memory=6144)
