@@ -41,7 +41,15 @@ evaluation.
 The matched baseline uses the exact initializer at
 `/vol/pretrained/final-1fa2fb849cc2/raw_init.pt`, before any SFT updates.
 It uses the same 3,637 prompt token sequences, greedy decoding limit, and
-MySQL fixtures as A/B/C. Scores are pending.
+MySQL fixtures as A/B/C. vLLM failed during the parity check, and the
+baseline ran with the same cached Transformers 4.55.4 decoder as A/B/C.
+
+All 3,637 responses reached the 1,536-token output limit. The shared grader
+extracted no SQL from 3,632 responses. It rejected four extracted candidates
+during SQL parsing and one because it failed the single-query check. No
+candidate reached MySQL execution. The result measures end-to-end behavior
+under the same SFT prompt and grading format, including the ability to
+produce an extractable query.
 [Pretrained evaluation](https://modal.com/apps/ansh251/main/ap-wZZ5acpnSDGGx8WMIwgEIM)
 
 ## Measured results
@@ -52,6 +60,7 @@ have different denominators. The matching-original column uses the exact
 
 | Run | Low / 1,343 | Medium / 973 | High / 745 | Original panel / 3,061 | Zero panel / 576 | Matching original / 576 |
 |---|---:|---:|---:|---:|---:|---:|
+| Pretrained initializer | 0 | 0 | 0 | 0 (0.00%) | 0 (0.00%) | 0 (0.00%) |
 | B, trace-only pilot | 942 | 556 | 334 | 1,832 (59.85%) | — | — |
 | **B, reference** | **958** | **583** | **348** | **1,889 (61.71%)** | **343 (59.55%)** | **335 (58.16%)** |
 | A | 958 | 570 | 350 | 1,878 (61.35%) | 333 (57.81%) | 332 (57.64%) |
