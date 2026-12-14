@@ -1,43 +1,41 @@
-# Qwen SQL post-training experiments
+# SQL fine-tuning experiments
 
-The 8M-input-token mixture B checkpoint is the reference for subsequent SQL
-experiments. On the frozen MySQL panel it matched 1,889 of 3,061 original
-prompts (61.71%) and 343 of 576 zero-thinking prompts (59.55%). A and C used
-the same model initializer, schedule and evaluation inputs.
-
-| Experiment | Record |
+| Folder | What it covers |
 |---|---|
-| Qwen zero-thinking backfill and release verification | [Dataset takeaways](zero_data/takeaways.md) |
-| Initial trace-only SQL and abstention run | [Training takeaways](full/takeaways.md) |
-| Full validation evaluation and complexity check | [Execution takeaways](execution/takeaways.md) |
-| Same-question comparison of low, medium and high prompts | [Paired takeaways](paired/takeaways.md) |
-| Mixture B rerun with direct-answer SQL | [Zero-thinking takeaways](zero_8m/takeaways.md) |
-| Mixtures A, B and C | [Mixture takeaways](abc/takeaways.md) |
+| [Mixture comparison](mixture_comparison/takeaways.md) | A/B/C recipes, validation accuracy, zero-thinking evaluation, and training curves |
+| [Data preparation](data_preparation/takeaways.md) | Qwen rewrites, zero-thinking targets, and the frozen evaluation panel |
+| [Hyperparameter search](hyperparameter_search/takeaways.md) | The 13 optimizer candidates, the selected recipe, and the 8M versus 16M check |
+
+The reference checkpoint is **mixture B at 8M input tokens**. Its MySQL
+execution accuracy was **61.71%** on 3,061 original prompts and **59.55%**
+on 576 zero-thinking prompts. Each report includes measured results and
+source links. The figures and CSVs can be read directly from this repository.
 
 ## Reproduce the mixture comparison
 
-Use the repository's locked Python 3.13 environment. The trainer runs on one
-A10 per arm and saves JSONL history to Modal volume `sqlgen-sft-data`. The
-evaluation uses the frozen prompt IDs and fixture records from
-`sft/evaluations/qwen-c200-zero-8m-val-576-v2` on that volume. The frozen
-panel has 3,061 original Qwen validation prompts plus 576 zero-thinking
-prompts tied to existing fixtures. No gold queries or inserted values appear
-in the prompts. Batched Transformers 4.55.4 uses KV caching with greedy
-decoding and at most 1,536 new tokens. Judgment runs on isolated MySQL 8.4,
-which compares row multiplicities and preserves order for top-level
-`ORDER BY`.
-
-Use a new run label for independent repeats. The launcher saves checkpoints in
-`sft/runs/qwen-mixture-<arm>-zero-8m-<label>` and scores in the directory
-with the same name under `sft/evaluations`.
+Use the repository's locked Python 3.13 environment. Training saves JSONL and
+checkpoints under `sft/runs/qwen-mixture-<arm>-zero-8m-<label>` on
+`sqlgen-sft-data`. Evaluation reads the frozen panel at
+`sft/evaluations/qwen-c200-zero-8m-val-576-v2` and writes scores to the
+corresponding run name under `sft/evaluations`.
 
 ```sh
 uv run --locked modal run --detach --profile ansh251 --env main \
   -m SFT.sql_finetuning.qwen_sft.run::run --run-label repeat-01 --arms AC
 ```
 
-The data generator and publisher record the settings used for the zero-thinking
-backfill. Existing published releases can be consumed directly through the
-training launcher. For the next phase, test forgetting with the same held-out
-questions before and after a switch to high-only SQL. The planned LIMA data
-quantity runs were dropped.
+Use a new run label for independent repeats.
+
+## Reproduce the pretrained evaluation
+
+Use the same Modal profile to evaluate the initializer on the frozen panel.
+The launcher checks native-token parity before using vLLM. Cached
+Transformers is the fallback and is also the decoder used for A, B, and C.
+
+```sh
+uv run --locked modal run --detach --profile ansh251 --env main \
+  -m SFT.sql_finetuning.qwen_sft.run::pretrained
+```
+
+To regenerate the static report figures from the checked-in CSV files, run
+`uv run --no-project --with matplotlib==3.11.2 python SFT/sql_finetuning/qwen_sft/plot_results.py`.

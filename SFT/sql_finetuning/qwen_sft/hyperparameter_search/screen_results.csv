@@ -1,0 +1,14 @@
+sweep,candidate,optimizer,target_batch_tokens,peak_lr,companion_peak_lr,primary_weight_decay,validation_loss,modal_checkpoint_directory
+AdamW LR,H1,AdamW,16384,2e-05,,0.01,1.06809,adamw-2e-05-e11955ca
+AdamW LR,H2,AdamW,16384,5e-05,,0.01,0.86505,adamw-screen-20261209-h2
+AdamW LR,H3,AdamW,16384,0.0001,,0.01,0.76697,adamw-screen-20261209-h3
+AdamW LR,H4,AdamW,16384,0.0003,,0.01,0.66927,adamw-screen-20261209-h4
+Muon LR,H5,Muon,16384,0.0003,0.0003,0.01,0.85753,muon-screen-20261209-h5
+Muon LR,H6,Muon,16384,0.001,0.0003,0.01,0.71152,muon-screen-20261209-h6
+Muon LR,H7,Muon,16384,0.003,0.0003,0.01,0.6507,muon-screen-20261209-h7
+Batch size,H8,AdamW,8192,0.00021213203435596425,,0.01,0.66603,batch-screen-20261210-adamw-8192
+Batch size,H9,AdamW,32768,0.0004242640687119285,,0.01,0.68591,batch-screen-20261210-adamw-32768
+Batch size,H10,Muon,8192,0.002121320343559643,0.00021213203435596425,0.01,0.66582,batch-screen-20261210-muon-8192
+Batch size,H11,Muon,32768,0.004242640687119286,0.0004242640687119285,0.01,0.6481,batch-screen-20261210-muon-32768
+Weight decay,H12,AdamW,32768,0.0004242640687119285,,0.0,0.68557,decay-screen-20261210-adamw-32768-wd0
+Weight decay,H13,Muon,32768,0.004242640687119286,0.0004242640687119285,0.0,0.64756,decay-screen-20261210-muon-32768-wd0

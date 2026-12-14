@@ -8,12 +8,13 @@ from training.config import image
 volume = modal.Volume.from_name("sqlgen-sft-data")
 
 app = modal.App('sqlgen-qwen-val-execution')
+pretrained_checkpoint = Path("/vol/pretrained/final-1fa2fb849cc2/raw_init.pt")
 frozen = Path('/vol/sft/evaluations/qwen-c200-zero-8m-val-576-v2')
 
 
 @app.function(image=image, volumes={'/vol': volume}, timeout=1800)
-def prepare(attempt: str):
-    """Extract prompts at the loss-mask boundary and export weights for cached decoding."""
+def prepare(attempt: str, pretrained: bool = False):
+    """Export the requested checkpoint and copy the frozen prompt and fixture files."""
     import torch
     from safetensors.torch import save_file
     from model.transformer_35m import Transformer, TransformerConfig
@@ -21,8 +22,11 @@ def prepare(attempt: str):
     out = frozen.parent / attempt
     export = out / 'model'
     checkpoint = Path('/vol/sft/runs') / attempt / 'latest.pt'
+    if pretrained:
+        checkpoint = pretrained_checkpoint
     state = torch.load(checkpoint, weights_only=True, map_location='cpu', mmap=True)
-    assert state['run_id'] == attempt and state['tokens'] >= 8000000
+    if not pretrained:
+        assert state['run_id'] == attempt and state['tokens'] >= 8000000
     c = TransformerConfig(**state['model_config'])
     weights = state['model']
     export.mkdir(exist_ok=True, parents=True)

@@ -33,3 +33,16 @@ def run(run_label: str, arms: str = "AC"):
     if not arms or len(set(arms)) != len(arms) or set(arms) - set("ABC"):
         raise ValueError("Select each of A, B and C at most once")
     return dict(zip(arms, run_arm.starmap((arm, run_label) for arm in arms), strict=True))
+
+
+@app.function(image=train.image, cpu=.125, timeout=21600)
+def pretrained():
+    """Score the original initializer with the same prompts and MySQL judge."""
+    attempt = "qwen-pretrained-val-576-v1"
+    export.prepare.remote(attempt, pretrained=True)
+    try:
+        generate.generate_vllm.remote(attempt)
+    except Exception as exc:
+        print(f"vLLM failed, using cached Transformers: {exc}", flush=True)
+        generate.generate.remote(attempt)
+    return score.judge.remote(attempt)
