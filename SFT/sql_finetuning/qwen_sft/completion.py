@@ -10,7 +10,7 @@ SQL = re.compile(r'<sql>(.*?)</sql>', re.DOTALL)
 BARE_SQL = re.compile(r'(?:SELECT|WITH)\b', re.IGNORECASE)
 
 
-def score_completion(text, budget, kind, stop_reason, tokenizer):
+def score_completion(text, budget, kind, stop_reason, tokenizer, *, budget_caps=None):
     """Score one decoded assistant completion with its requested budget and kind.
 
     kind is sql or abstention. stop_reason is eos or a generation limit reason.
@@ -18,7 +18,7 @@ def score_completion(text, budget, kind, stop_reason, tokenizer):
     violation can coexist with valid response structure. Extract SQL separately
     so a missing budget tag alone cannot turn a correct query into a SQL error.
     """
-    cap = BUDGET_CAPS[budget]
+    cap = (BUDGET_CAPS if budget_caps is None else budget_caps)[budget]
     if kind not in ('sql', 'abstention'):
         raise ValueError('Expected sql or abstention')
     body = text.strip()

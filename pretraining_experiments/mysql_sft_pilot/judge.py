@@ -58,6 +58,11 @@ def judge_rows(fixtures, predictions):
                 correct = got == gold if ordered else same_rows
             except Rejected as exc:
                 error = str(exc)
+            except RecursionError:
+                # A model can emit deeply nested or repetitive expressions.
+                # A parser resource failure is an invalid prediction, not a
+                # reason to discard the remaining evaluation questions.
+                error = 'prediction_parser_recursion_limit'
             except pymysql.MySQLError as exc:
                 if exc.args[0] >= 2000 and exc.args[0] < 3000:
                     raise

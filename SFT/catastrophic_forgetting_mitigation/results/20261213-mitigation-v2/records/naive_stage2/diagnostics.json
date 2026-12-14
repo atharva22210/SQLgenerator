@@ -1,0 +1,135 @@
+{
+  "checkpoint": "/vol/sft/runs/sequential-forgetting-20261213-no-low-to-high-01-stage2_high_thinking/latest.pt",
+  "component_nll": {
+    "all/sql/zero": {
+      "format": 1.319216095513418,
+      "sql": 0.2751483179919705
+    },
+    "baseline_correct_adherent/sql/zero": {
+      "format": 1.3047115125267372,
+      "sql": 0.1980541156829031
+    },
+    "all/sql/low": {
+      "format": 2.6482550058516616,
+      "reasoning": 0.4948321629567091,
+      "sql": 0.14725980688636947
+    },
+    "baseline_correct_adherent/sql/low": {
+      "format": 2.617054278794604,
+      "reasoning": 0.46745233082378357,
+      "sql": 0.09436068235903793
+    },
+    "all/sql/high": {
+      "format": 2.788954062184677,
+      "reasoning": 0.5023704099261481,
+      "sql": 0.16185733704446228
+    },
+    "baseline_correct_adherent/sql/high": {
+      "format": 2.748827677009332,
+      "reasoning": 0.4453074729455162,
+      "sql": 0.12704835727211575
+    },
+    "all/abstention/zero": {
+      "format": 1.118135311220572,
+      "sql": 0.19221374416119452
+    },
+    "baseline_correct_adherent/abstention/zero": {
+      "format": 1.1126231451974622
+    },
+    "all/abstention/low": {
+      "format": 1.7084091929040557,
+      "reasoning": 1.120120350363401
+    },
+    "baseline_correct_adherent/abstention/low": {
+      "format": 1.7084091929040557,
+      "reasoning": 1.120120350363401
+    }
+  },
+  "relative_weight_drift": {
+    "token_embedding": 0.2828198215775742,
+    "blocks.0": 0.17212904707113907,
+    "blocks.1": 0.18445086503428443,
+    "blocks.2": 0.18861586680120737,
+    "blocks.3": 0.18707768012663886,
+    "blocks.4": 0.18838061288697677,
+    "blocks.5": 0.18946095004145694,
+    "blocks.6": 0.1812194119670639,
+    "blocks.7": 0.1816489106514431,
+    "blocks.8": 0.180651938819485,
+    "blocks.9": 0.1783789543292878,
+    "blocks.10": 0.18009368801966197,
+    "blocks.11": 0.17602347130582968,
+    "blocks.12": 0.1769612370665729,
+    "blocks.13": 0.1801265845195501,
+    "blocks.14": 0.18822333020566517,
+    "final_norm": 0.005001220443881976
+  },
+  "mean_budget_marker_js_nats": 1.9629841545391627e-06,
+  "gradient_cosines": {
+    "sql/zero": {
+      "token_embedding": 0.007843199032341229,
+      "global": 0.01019894950030186,
+      "blocks.0": 0.011896934214231682,
+      "blocks.1": 0.02798669379328279,
+      "blocks.2": 0.03262763357115595,
+      "blocks.3": 0.021451777700542036,
+      "blocks.4": 0.00265353909518579,
+      "blocks.5": 0.007290605381241301,
+      "blocks.6": 0.018422821851230946,
+      "blocks.7": 0.0014855307388692758,
+      "blocks.8": 0.01939587788528374,
+      "blocks.9": 0.004597423745034535,
+      "blocks.10": -0.0023606278119215176,
+      "blocks.11": 0.006313564306464642,
+      "blocks.12": 6.734663710107299e-05,
+      "blocks.13": 0.006460130472738151,
+      "blocks.14": 0.02376503063226051,
+      "final_norm": -0.053920740794808325
+    },
+    "sql/low": {
+      "token_embedding": 0.005339065215516593,
+      "global": -0.012232640790718398,
+      "blocks.0": -0.06968852605630016,
+      "blocks.1": -0.04542991301510418,
+      "blocks.2": -0.0344049322051876,
+      "blocks.3": -0.05439894665488176,
+      "blocks.4": -0.05806495456713583,
+      "blocks.5": -0.021640416046618347,
+      "blocks.6": -0.03809680677328192,
+      "blocks.7": 0.002506433962901557,
+      "blocks.8": -0.0043600880561069965,
+      "blocks.9": -0.018067038570354355,
+      "blocks.10": -0.004791114077596357,
+      "blocks.11": -0.0036427383569500593,
+      "blocks.12": -0.013801645138110018,
+      "blocks.13": -0.00024818984652611077,
+      "blocks.14": 0.07630199605982893,
+      "final_norm": -0.08536410045719782
+    },
+    "abstention/low": {
+      "token_embedding": -0.001484365400973064,
+      "global": 0.008280553531442653,
+      "blocks.0": 0.03790567877295732,
+      "blocks.1": -0.016627354274584814,
+      "blocks.2": -0.014834582476875021,
+      "blocks.3": -0.01913413838766261,
+      "blocks.4": -0.03896808791403897,
+      "blocks.5": 0.020222691566711883,
+      "blocks.6": 0.033686390988875034,
+      "blocks.7": 0.018943444152993438,
+      "blocks.8": 0.004556522260530564,
+      "blocks.9": 0.02400877799237278,
+      "blocks.10": 0.004059155163916993,
+      "blocks.11": -0.005968756382562684,
+      "blocks.12": -0.013501113825239868,
+      "blocks.13": -0.003389776934367309,
+      "blocks.14": 0.0601215051048721,
+      "final_norm": 0.12054538714089535
+    }
+  },
+  "interpretations": {
+    "nll": "Fixed Stage 1 imitation targets; subset flags retained.",
+    "js": "Budget-marker sensitivity only; not a measure of all prompt understanding.",
+    "gradients": "Local native gradient cosine, not exact Muon update or causal proof."
+  }
+}

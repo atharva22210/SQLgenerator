@@ -1,0 +1,4045 @@
+{
+  "ready": true,
+  "format": "sqlgen-sft-role-content-budget-assistant-eos",
+  "labels_shifted": false,
+  "tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1",
+  "eos_token_id": 0,
+  "thresholds": {
+    "low": 55,
+    "medium": 79,
+    "high": 512
+  },
+  "buckets": {
+    "sql/train/high": {
+      "files": [
+        "sql/train/high/part-000000.parquet",
+        "sql/train/high/part-000001.parquet",
+        "sql/train/high/part-000002.parquet",
+        "sql/train/high/part-000003.parquet",
+        "sql/train/high/part-000004.parquet",
+        "sql/train/high/part-000005.parquet",
+        "sql/train/high/part-000006.parquet",
+        "sql/train/high/part-000007.parquet",
+        "sql/train/high/part-000008.parquet",
+        "sql/train/high/part-000009.parquet",
+        "sql/train/high/part-000010.parquet",
+        "sql/train/high/part-000011.parquet",
+        "sql/train/high/part-000012.parquet",
+        "sql/train/high/part-000013.parquet",
+        "sql/train/high/part-000014.parquet",
+        "sql/train/high/part-000015.parquet",
+        "sql/train/high/part-000016.parquet",
+        "sql/train/high/part-000017.parquet",
+        "sql/train/high/part-000018.parquet",
+        "sql/train/high/part-000019.parquet",
+        "sql/train/high/part-000020.parquet",
+        "sql/train/high/part-000021.parquet",
+        "sql/train/high/part-000022.parquet",
+        "sql/train/high/part-000023.parquet",
+        "sql/train/high/part-000024.parquet",
+        "sql/train/high/part-000025.parquet",
+        "sql/train/high/part-000026.parquet",
+        "sql/train/high/part-000027.parquet",
+        "sql/train/high/part-000028.parquet",
+        "sql/train/high/part-000029.parquet",
+        "sql/train/high/part-000030.parquet",
+        "sql/train/high/part-000031.parquet",
+        "sql/train/high/part-000032.parquet",
+        "sql/train/high/part-000033.parquet",
+        "sql/train/high/part-000034.parquet",
+        "sql/train/high/part-000035.parquet",
+        "sql/train/high/part-000036.parquet",
+        "sql/train/high/part-000037.parquet",
+        "sql/train/high/part-000038.parquet",
+        "sql/train/high/part-000039.parquet",
+        "sql/train/high/part-000040.parquet",
+        "sql/train/high/part-000041.parquet",
+        "sql/train/high/part-000042.parquet",
+        "sql/train/high/part-000043.parquet",
+        "sql/train/high/part-000044.parquet",
+        "sql/train/high/part-000045.parquet",
+        "sql/train/high/part-000046.parquet",
+        "sql/train/high/part-000047.parquet",
+        "sql/train/high/part-000048.parquet",
+        "sql/train/high/part-000049.parquet",
+        "sql/train/high/part-000050.parquet",
+        "sql/train/high/part-000051.parquet",
+        "sql/train/high/part-000052.parquet",
+        "sql/train/high/part-000053.parquet",
+        "sql/train/high/part-000054.parquet",
+        "sql/train/high/part-000055.parquet",
+        "sql/train/high/part-000056.parquet",
+        "sql/train/high/part-000057.parquet",
+        "sql/train/high/part-000058.parquet",
+        "sql/train/high/part-000059.parquet",
+        "sql/train/high/part-000060.parquet",
+        "sql/train/high/part-000061.parquet",
+        "sql/train/high/part-000062.parquet",
+        "sql/train/high/part-000063.parquet",
+        "sql/train/high/part-000064.parquet",
+        "sql/train/high/part-000065.parquet",
+        "sql/train/high/part-000066.parquet",
+        "sql/train/high/part-000067.parquet",
+        "sql/train/high/part-000068.parquet",
+        "sql/train/high/part-000069.parquet",
+        "sql/train/high/part-000070.parquet",
+        "sql/train/high/part-000071.parquet",
+        "sql/train/high/part-000072.parquet",
+        "sql/train/high/part-000073.parquet",
+        "sql/train/high/part-000074.parquet",
+        "sql/train/high/part-000075.parquet",
+        "sql/train/high/part-000076.parquet",
+        "sql/train/high/part-000077.parquet",
+        "sql/train/high/part-000078.parquet",
+        "sql/train/high/part-000079.parquet",
+        "sql/train/high/part-000080.parquet",
+        "sql/train/high/part-000081.parquet",
+        "sql/train/high/part-000082.parquet",
+        "sql/train/high/part-000083.parquet",
+        "sql/train/high/part-000084.parquet",
+        "sql/train/high/part-000085.parquet",
+        "sql/train/high/part-000086.parquet",
+        "sql/train/high/part-000087.parquet",
+        "sql/train/high/part-000088.parquet",
+        "sql/train/high/part-000089.parquet",
+        "sql/train/high/part-000090.parquet",
+        "sql/train/high/part-000091.parquet",
+        "sql/train/high/part-000092.parquet",
+        "sql/train/high/part-000093.parquet",
+        "sql/train/high/part-000094.parquet",
+        "sql/train/high/part-000095.parquet",
+        "sql/train/high/part-000096.parquet",
+        "sql/train/high/part-000097.parquet",
+        "sql/train/high/part-000098.parquet",
+        "sql/train/high/part-000099.parquet",
+        "sql/train/high/part-000100.parquet",
+        "sql/train/high/part-000101.parquet",
+        "sql/train/high/part-000102.parquet",
+        "sql/train/high/part-000103.parquet",
+        "sql/train/high/part-000104.parquet",
+        "sql/train/high/part-000105.parquet",
+        "sql/train/high/part-000106.parquet",
+        "sql/train/high/part-000107.parquet",
+        "sql/train/high/part-000108.parquet",
+        "sql/train/high/part-000109.parquet",
+        "sql/train/high/part-000110.parquet"
+      ],
+      "rows": 13110
+    },
+    "sql/val/medium": {
+      "files": [
+        "sql/val/medium/part-000000.parquet",
+        "sql/val/medium/part-000001.parquet",
+        "sql/val/medium/part-000002.parquet",
+        "sql/val/medium/part-000003.parquet",
+        "sql/val/medium/part-000004.parquet",
+        "sql/val/medium/part-000005.parquet",
+        "sql/val/medium/part-000006.parquet",
+        "sql/val/medium/part-000007.parquet",
+        "sql/val/medium/part-000008.parquet",
+        "sql/val/medium/part-000009.parquet",
+        "sql/val/medium/part-000010.parquet",
+        "sql/val/medium/part-000011.parquet",
+        "sql/val/medium/part-000012.parquet",
+        "sql/val/medium/part-000013.parquet",
+        "sql/val/medium/part-000014.parquet",
+        "sql/val/medium/part-000015.parquet",
+        "sql/val/medium/part-000016.parquet",
+        "sql/val/medium/part-000017.parquet",
+        "sql/val/medium/part-000018.parquet",
+        "sql/val/medium/part-000019.parquet",
+        "sql/val/medium/part-000020.parquet",
+        "sql/val/medium/part-000021.parquet",
+        "sql/val/medium/part-000022.parquet",
+        "sql/val/medium/part-000023.parquet",
+        "sql/val/medium/part-000024.parquet",
+        "sql/val/medium/part-000025.parquet",
+        "sql/val/medium/part-000026.parquet",
+        "sql/val/medium/part-000027.parquet",
+        "sql/val/medium/part-000028.parquet",
+        "sql/val/medium/part-000029.parquet",
+        "sql/val/medium/part-000030.parquet",
+        "sql/val/medium/part-000031.parquet",
+        "sql/val/medium/part-000032.parquet",
+        "sql/val/medium/part-000033.parquet",
+        "sql/val/medium/part-000034.parquet",
+        "sql/val/medium/part-000035.parquet",
+        "sql/val/medium/part-000036.parquet",
+        "sql/val/medium/part-000037.parquet",
+        "sql/val/medium/part-000038.parquet",
+        "sql/val/medium/part-000039.parquet",
+        "sql/val/medium/part-000040.parquet",
+        "sql/val/medium/part-000041.parquet",
+        "sql/val/medium/part-000042.parquet",
+        "sql/val/medium/part-000043.parquet",
+        "sql/val/medium/part-000044.parquet",
+        "sql/val/medium/part-000045.parquet",
+        "sql/val/medium/part-000046.parquet",
+        "sql/val/medium/part-000047.parquet",
+        "sql/val/medium/part-000048.parquet",
+        "sql/val/medium/part-000049.parquet",
+        "sql/val/medium/part-000050.parquet",
+        "sql/val/medium/part-000051.parquet",
+        "sql/val/medium/part-000052.parquet",
+        "sql/val/medium/part-000053.parquet",
+        "sql/val/medium/part-000054.parquet",
+        "sql/val/medium/part-000055.parquet",
+        "sql/val/medium/part-000056.parquet",
+        "sql/val/medium/part-000057.parquet",
+        "sql/val/medium/part-000058.parquet",
+        "sql/val/medium/part-000059.parquet",
+        "sql/val/medium/part-000060.parquet",
+        "sql/val/medium/part-000061.parquet",
+        "sql/val/medium/part-000062.parquet",
+        "sql/val/medium/part-000063.parquet",
+        "sql/val/medium/part-000064.parquet",
+        "sql/val/medium/part-000065.parquet",
+        "sql/val/medium/part-000066.parquet",
+        "sql/val/medium/part-000067.parquet",
+        "sql/val/medium/part-000068.parquet",
+        "sql/val/medium/part-000069.parquet",
+        "sql/val/medium/part-000070.parquet",
+        "sql/val/medium/part-000071.parquet",
+        "sql/val/medium/part-000072.parquet",
+        "sql/val/medium/part-000073.parquet",
+        "sql/val/medium/part-000074.parquet",
+        "sql/val/medium/part-000075.parquet",
+        "sql/val/medium/part-000076.parquet",
+        "sql/val/medium/part-000077.parquet",
+        "sql/val/medium/part-000078.parquet",
+        "sql/val/medium/part-000079.parquet",
+        "sql/val/medium/part-000080.parquet",
+        "sql/val/medium/part-000081.parquet",
+        "sql/val/medium/part-000082.parquet",
+        "sql/val/medium/part-000083.parquet",
+        "sql/val/medium/part-000084.parquet",
+        "sql/val/medium/part-000085.parquet",
+        "sql/val/medium/part-000086.parquet",
+        "sql/val/medium/part-000087.parquet",
+        "sql/val/medium/part-000088.parquet",
+        "sql/val/medium/part-000089.parquet",
+        "sql/val/medium/part-000090.parquet",
+        "sql/val/medium/part-000091.parquet",
+        "sql/val/medium/part-000092.parquet",
+        "sql/val/medium/part-000093.parquet",
+        "sql/val/medium/part-000094.parquet",
+        "sql/val/medium/part-000095.parquet",
+        "sql/val/medium/part-000096.parquet",
+        "sql/val/medium/part-000097.parquet",
+        "sql/val/medium/part-000098.parquet",
+        "sql/val/medium/part-000099.parquet",
+        "sql/val/medium/part-000100.parquet",
+        "sql/val/medium/part-000101.parquet",
+        "sql/val/medium/part-000102.parquet",
+        "sql/val/medium/part-000103.parquet",
+        "sql/val/medium/part-000104.parquet",
+        "sql/val/medium/part-000105.parquet",
+        "sql/val/medium/part-000106.parquet",
+        "sql/val/medium/part-000107.parquet",
+        "sql/val/medium/part-000108.parquet",
+        "sql/val/medium/part-000109.parquet",
+        "sql/val/medium/part-000110.parquet"
+      ],
+      "rows": 973
+    },
+    "sql/train/low": {
+      "files": [
+        "sql/train/low/part-000000.parquet",
+        "sql/train/low/part-000001.parquet",
+        "sql/train/low/part-000002.parquet",
+        "sql/train/low/part-000003.parquet",
+        "sql/train/low/part-000004.parquet",
+        "sql/train/low/part-000005.parquet",
+        "sql/train/low/part-000006.parquet",
+        "sql/train/low/part-000007.parquet",
+        "sql/train/low/part-000008.parquet",
+        "sql/train/low/part-000009.parquet",
+        "sql/train/low/part-000010.parquet",
+        "sql/train/low/part-000011.parquet",
+        "sql/train/low/part-000012.parquet",
+        "sql/train/low/part-000013.parquet",
+        "sql/train/low/part-000014.parquet",
+        "sql/train/low/part-000015.parquet",
+        "sql/train/low/part-000016.parquet",
+        "sql/train/low/part-000017.parquet",
+        "sql/train/low/part-000018.parquet",
+        "sql/train/low/part-000019.parquet",
+        "sql/train/low/part-000020.parquet",
+        "sql/train/low/part-000021.parquet",
+        "sql/train/low/part-000022.parquet",
+        "sql/train/low/part-000023.parquet",
+        "sql/train/low/part-000024.parquet",
+        "sql/train/low/part-000025.parquet",
+        "sql/train/low/part-000026.parquet",
+        "sql/train/low/part-000027.parquet",
+        "sql/train/low/part-000028.parquet",
+        "sql/train/low/part-000029.parquet",
+        "sql/train/low/part-000030.parquet",
+        "sql/train/low/part-000031.parquet",
+        "sql/train/low/part-000032.parquet",
+        "sql/train/low/part-000033.parquet",
+        "sql/train/low/part-000034.parquet",
+        "sql/train/low/part-000035.parquet",
+        "sql/train/low/part-000036.parquet",
+        "sql/train/low/part-000037.parquet",
+        "sql/train/low/part-000038.parquet",
+        "sql/train/low/part-000039.parquet",
+        "sql/train/low/part-000040.parquet",
+        "sql/train/low/part-000041.parquet",
+        "sql/train/low/part-000042.parquet",
+        "sql/train/low/part-000043.parquet",
+        "sql/train/low/part-000044.parquet",
+        "sql/train/low/part-000045.parquet",
+        "sql/train/low/part-000046.parquet",
+        "sql/train/low/part-000047.parquet",
+        "sql/train/low/part-000048.parquet",
+        "sql/train/low/part-000049.parquet",
+        "sql/train/low/part-000050.parquet",
+        "sql/train/low/part-000051.parquet",
+        "sql/train/low/part-000052.parquet",
+        "sql/train/low/part-000053.parquet",
+        "sql/train/low/part-000054.parquet",
+        "sql/train/low/part-000055.parquet",
+        "sql/train/low/part-000056.parquet",
+        "sql/train/low/part-000057.parquet",
+        "sql/train/low/part-000058.parquet",
+        "sql/train/low/part-000059.parquet",
+        "sql/train/low/part-000060.parquet",
+        "sql/train/low/part-000061.parquet",
+        "sql/train/low/part-000062.parquet",
+        "sql/train/low/part-000063.parquet",
+        "sql/train/low/part-000064.parquet",
+        "sql/train/low/part-000065.parquet",
+        "sql/train/low/part-000066.parquet",
+        "sql/train/low/part-000067.parquet",
+        "sql/train/low/part-000068.parquet",
+        "sql/train/low/part-000069.parquet",
+        "sql/train/low/part-000070.parquet",
+        "sql/train/low/part-000071.parquet",
+        "sql/train/low/part-000072.parquet",
+        "sql/train/low/part-000073.parquet",
+        "sql/train/low/part-000074.parquet",
+        "sql/train/low/part-000075.parquet",
+        "sql/train/low/part-000076.parquet",
+        "sql/train/low/part-000077.parquet",
+        "sql/train/low/part-000078.parquet",
+        "sql/train/low/part-000079.parquet",
+        "sql/train/low/part-000080.parquet",
+        "sql/train/low/part-000081.parquet",
+        "sql/train/low/part-000082.parquet",
+        "sql/train/low/part-000083.parquet",
+        "sql/train/low/part-000084.parquet",
+        "sql/train/low/part-000085.parquet",
+        "sql/train/low/part-000086.parquet",
+        "sql/train/low/part-000087.parquet",
+        "sql/train/low/part-000088.parquet",
+        "sql/train/low/part-000089.parquet",
+        "sql/train/low/part-000090.parquet",
+        "sql/train/low/part-000091.parquet",
+        "sql/train/low/part-000092.parquet",
+        "sql/train/low/part-000093.parquet",
+        "sql/train/low/part-000094.parquet",
+        "sql/train/low/part-000095.parquet",
+        "sql/train/low/part-000096.parquet",
+        "sql/train/low/part-000097.parquet",
+        "sql/train/low/part-000098.parquet",
+        "sql/train/low/part-000099.parquet",
+        "sql/train/low/part-000100.parquet",
+        "sql/train/low/part-000101.parquet",
+        "sql/train/low/part-000102.parquet",
+        "sql/train/low/part-000103.parquet",
+        "sql/train/low/part-000104.parquet",
+        "sql/train/low/part-000105.parquet",
+        "sql/train/low/part-000106.parquet",
+        "sql/train/low/part-000107.parquet",
+        "sql/train/low/part-000108.parquet",
+        "sql/train/low/part-000109.parquet",
+        "sql/train/low/part-000110.parquet"
+      ],
+      "rows": 13341
+    },
+    "sql/train/medium": {
+      "files": [
+        "sql/train/medium/part-000000.parquet",
+        "sql/train/medium/part-000001.parquet",
+        "sql/train/medium/part-000002.parquet",
+        "sql/train/medium/part-000003.parquet",
+        "sql/train/medium/part-000004.parquet",
+        "sql/train/medium/part-000005.parquet",
+        "sql/train/medium/part-000006.parquet",
+        "sql/train/medium/part-000007.parquet",
+        "sql/train/medium/part-000008.parquet",
+        "sql/train/medium/part-000009.parquet",
+        "sql/train/medium/part-000010.parquet",
+        "sql/train/medium/part-000011.parquet",
+        "sql/train/medium/part-000012.parquet",
+        "sql/train/medium/part-000013.parquet",
+        "sql/train/medium/part-000014.parquet",
+        "sql/train/medium/part-000015.parquet",
+        "sql/train/medium/part-000016.parquet",
+        "sql/train/medium/part-000017.parquet",
+        "sql/train/medium/part-000018.parquet",
+        "sql/train/medium/part-000019.parquet",
+        "sql/train/medium/part-000020.parquet",
+        "sql/train/medium/part-000021.parquet",
+        "sql/train/medium/part-000022.parquet",
+        "sql/train/medium/part-000023.parquet",
+        "sql/train/medium/part-000024.parquet",
+        "sql/train/medium/part-000025.parquet",
+        "sql/train/medium/part-000026.parquet",
+        "sql/train/medium/part-000027.parquet",
+        "sql/train/medium/part-000028.parquet",
+        "sql/train/medium/part-000029.parquet",
+        "sql/train/medium/part-000030.parquet",
+        "sql/train/medium/part-000031.parquet",
+        "sql/train/medium/part-000032.parquet",
+        "sql/train/medium/part-000033.parquet",
+        "sql/train/medium/part-000034.parquet",
+        "sql/train/medium/part-000035.parquet",
+        "sql/train/medium/part-000036.parquet",
+        "sql/train/medium/part-000037.parquet",
+        "sql/train/medium/part-000038.parquet",
+        "sql/train/medium/part-000039.parquet",
+        "sql/train/medium/part-000040.parquet",
+        "sql/train/medium/part-000041.parquet",
+        "sql/train/medium/part-000042.parquet",
+        "sql/train/medium/part-000043.parquet",
+        "sql/train/medium/part-000044.parquet",
+        "sql/train/medium/part-000045.parquet",
+        "sql/train/medium/part-000046.parquet",
+        "sql/train/medium/part-000047.parquet",
+        "sql/train/medium/part-000048.parquet",
+        "sql/train/medium/part-000049.parquet",
+        "sql/train/medium/part-000050.parquet",
+        "sql/train/medium/part-000051.parquet",
+        "sql/train/medium/part-000052.parquet",
+        "sql/train/medium/part-000053.parquet",
+        "sql/train/medium/part-000054.parquet",
+        "sql/train/medium/part-000055.parquet",
+        "sql/train/medium/part-000056.parquet",
+        "sql/train/medium/part-000057.parquet",
+        "sql/train/medium/part-000058.parquet",
+        "sql/train/medium/part-000059.parquet",
+        "sql/train/medium/part-000060.parquet",
+        "sql/train/medium/part-000061.parquet",
+        "sql/train/medium/part-000062.parquet",
+        "sql/train/medium/part-000063.parquet",
+        "sql/train/medium/part-000064.parquet",
+        "sql/train/medium/part-000065.parquet",
+        "sql/train/medium/part-000066.parquet",
+        "sql/train/medium/part-000067.parquet",
+        "sql/train/medium/part-000068.parquet",
+        "sql/train/medium/part-000069.parquet",
+        "sql/train/medium/part-000070.parquet",
+        "sql/train/medium/part-000071.parquet",
+        "sql/train/medium/part-000072.parquet",
+        "sql/train/medium/part-000073.parquet",
+        "sql/train/medium/part-000074.parquet",
+        "sql/train/medium/part-000075.parquet",
+        "sql/train/medium/part-000076.parquet",
+        "sql/train/medium/part-000077.parquet",
+        "sql/train/medium/part-000078.parquet",
+        "sql/train/medium/part-000079.parquet",
+        "sql/train/medium/part-000080.parquet",
+        "sql/train/medium/part-000081.parquet",
+        "sql/train/medium/part-000082.parquet",
+        "sql/train/medium/part-000083.parquet",
+        "sql/train/medium/part-000084.parquet",
+        "sql/train/medium/part-000085.parquet",
+        "sql/train/medium/part-000086.parquet",
+        "sql/train/medium/part-000087.parquet",
+        "sql/train/medium/part-000088.parquet",
+        "sql/train/medium/part-000089.parquet",
+        "sql/train/medium/part-000090.parquet",
+        "sql/train/medium/part-000091.parquet",
+        "sql/train/medium/part-000092.parquet",
+        "sql/train/medium/part-000093.parquet",
+        "sql/train/medium/part-000094.parquet",
+        "sql/train/medium/part-000095.parquet",
+        "sql/train/medium/part-000096.parquet",
+        "sql/train/medium/part-000097.parquet",
+        "sql/train/medium/part-000098.parquet",
+        "sql/train/medium/part-000099.parquet",
+        "sql/train/medium/part-000100.parquet",
+        "sql/train/medium/part-000101.parquet",
+        "sql/train/medium/part-000102.parquet",
+        "sql/train/medium/part-000103.parquet",
+        "sql/train/medium/part-000104.parquet",
+        "sql/train/medium/part-000105.parquet",
+        "sql/train/medium/part-000106.parquet",
+        "sql/train/medium/part-000107.parquet",
+        "sql/train/medium/part-000108.parquet",
+        "sql/train/medium/part-000109.parquet",
+        "sql/train/medium/part-000110.parquet"
+      ],
+      "rows": 13208
+    },
+    "sql/val/low": {
+      "files": [
+        "sql/val/low/part-000000.parquet",
+        "sql/val/low/part-000001.parquet",
+        "sql/val/low/part-000002.parquet",
+        "sql/val/low/part-000003.parquet",
+        "sql/val/low/part-000004.parquet",
+        "sql/val/low/part-000005.parquet",
+        "sql/val/low/part-000006.parquet",
+        "sql/val/low/part-000007.parquet",
+        "sql/val/low/part-000008.parquet",
+        "sql/val/low/part-000009.parquet",
+        "sql/val/low/part-000010.parquet",
+        "sql/val/low/part-000011.parquet",
+        "sql/val/low/part-000012.parquet",
+        "sql/val/low/part-000013.parquet",
+        "sql/val/low/part-000014.parquet",
+        "sql/val/low/part-000015.parquet",
+        "sql/val/low/part-000016.parquet",
+        "sql/val/low/part-000017.parquet",
+        "sql/val/low/part-000018.parquet",
+        "sql/val/low/part-000019.parquet",
+        "sql/val/low/part-000020.parquet",
+        "sql/val/low/part-000021.parquet",
+        "sql/val/low/part-000022.parquet",
+        "sql/val/low/part-000023.parquet",
+        "sql/val/low/part-000024.parquet",
+        "sql/val/low/part-000025.parquet",
+        "sql/val/low/part-000026.parquet",
+        "sql/val/low/part-000027.parquet",
+        "sql/val/low/part-000028.parquet",
+        "sql/val/low/part-000029.parquet",
+        "sql/val/low/part-000030.parquet",
+        "sql/val/low/part-000031.parquet",
+        "sql/val/low/part-000032.parquet",
+        "sql/val/low/part-000033.parquet",
+        "sql/val/low/part-000034.parquet",
+        "sql/val/low/part-000035.parquet",
+        "sql/val/low/part-000036.parquet",
+        "sql/val/low/part-000037.parquet",
+        "sql/val/low/part-000038.parquet",
+        "sql/val/low/part-000039.parquet",
+        "sql/val/low/part-000040.parquet",
+        "sql/val/low/part-000041.parquet",
+        "sql/val/low/part-000042.parquet",
+        "sql/val/low/part-000043.parquet",
+        "sql/val/low/part-000044.parquet",
+        "sql/val/low/part-000045.parquet",
+        "sql/val/low/part-000046.parquet",
+        "sql/val/low/part-000047.parquet",
+        "sql/val/low/part-000048.parquet",
+        "sql/val/low/part-000049.parquet",
+        "sql/val/low/part-000050.parquet",
+        "sql/val/low/part-000051.parquet",
+        "sql/val/low/part-000052.parquet",
+        "sql/val/low/part-000053.parquet",
+        "sql/val/low/part-000054.parquet",
+        "sql/val/low/part-000055.parquet",
+        "sql/val/low/part-000056.parquet",
+        "sql/val/low/part-000057.parquet",
+        "sql/val/low/part-000058.parquet",
+        "sql/val/low/part-000059.parquet",
+        "sql/val/low/part-000060.parquet",
+        "sql/val/low/part-000061.parquet",
+        "sql/val/low/part-000062.parquet",
+        "sql/val/low/part-000063.parquet",
+        "sql/val/low/part-000064.parquet",
+        "sql/val/low/part-000065.parquet",
+        "sql/val/low/part-000066.parquet",
+        "sql/val/low/part-000067.parquet",
+        "sql/val/low/part-000068.parquet",
+        "sql/val/low/part-000069.parquet",
+        "sql/val/low/part-000070.parquet",
+        "sql/val/low/part-000071.parquet",
+        "sql/val/low/part-000072.parquet",
+        "sql/val/low/part-000073.parquet",
+        "sql/val/low/part-000074.parquet",
+        "sql/val/low/part-000075.parquet",
+        "sql/val/low/part-000076.parquet",
+        "sql/val/low/part-000077.parquet",
+        "sql/val/low/part-000078.parquet",
+        "sql/val/low/part-000079.parquet",
+        "sql/val/low/part-000080.parquet",
+        "sql/val/low/part-000081.parquet",
+        "sql/val/low/part-000082.parquet",
+        "sql/val/low/part-000083.parquet",
+        "sql/val/low/part-000084.parquet",
+        "sql/val/low/part-000085.parquet",
+        "sql/val/low/part-000086.parquet",
+        "sql/val/low/part-000087.parquet",
+        "sql/val/low/part-000088.parquet",
+        "sql/val/low/part-000089.parquet",
+        "sql/val/low/part-000090.parquet",
+        "sql/val/low/part-000091.parquet",
+        "sql/val/low/part-000092.parquet",
+        "sql/val/low/part-000093.parquet",
+        "sql/val/low/part-000094.parquet",
+        "sql/val/low/part-000095.parquet",
+        "sql/val/low/part-000096.parquet",
+        "sql/val/low/part-000097.parquet",
+        "sql/val/low/part-000098.parquet",
+        "sql/val/low/part-000099.parquet",
+        "sql/val/low/part-000100.parquet",
+        "sql/val/low/part-000101.parquet",
+        "sql/val/low/part-000102.parquet",
+        "sql/val/low/part-000103.parquet",
+        "sql/val/low/part-000104.parquet",
+        "sql/val/low/part-000105.parquet",
+        "sql/val/low/part-000106.parquet",
+        "sql/val/low/part-000107.parquet",
+        "sql/val/low/part-000108.parquet",
+        "sql/val/low/part-000109.parquet",
+        "sql/val/low/part-000110.parquet"
+      ],
+      "rows": 1343
+    },
+    "sql/val/high": {
+      "files": [
+        "sql/val/high/part-000000.parquet",
+        "sql/val/high/part-000001.parquet",
+        "sql/val/high/part-000002.parquet",
+        "sql/val/high/part-000003.parquet",
+        "sql/val/high/part-000004.parquet",
+        "sql/val/high/part-000005.parquet",
+        "sql/val/high/part-000006.parquet",
+        "sql/val/high/part-000007.parquet",
+        "sql/val/high/part-000008.parquet",
+        "sql/val/high/part-000009.parquet",
+        "sql/val/high/part-000010.parquet",
+        "sql/val/high/part-000011.parquet",
+        "sql/val/high/part-000012.parquet",
+        "sql/val/high/part-000013.parquet",
+        "sql/val/high/part-000014.parquet",
+        "sql/val/high/part-000015.parquet",
+        "sql/val/high/part-000016.parquet",
+        "sql/val/high/part-000017.parquet",
+        "sql/val/high/part-000018.parquet",
+        "sql/val/high/part-000019.parquet",
+        "sql/val/high/part-000020.parquet",
+        "sql/val/high/part-000021.parquet",
+        "sql/val/high/part-000022.parquet",
+        "sql/val/high/part-000023.parquet",
+        "sql/val/high/part-000024.parquet",
+        "sql/val/high/part-000025.parquet",
+        "sql/val/high/part-000026.parquet",
+        "sql/val/high/part-000027.parquet",
+        "sql/val/high/part-000028.parquet",
+        "sql/val/high/part-000029.parquet",
+        "sql/val/high/part-000030.parquet",
+        "sql/val/high/part-000031.parquet",
+        "sql/val/high/part-000032.parquet",
+        "sql/val/high/part-000033.parquet",
+        "sql/val/high/part-000034.parquet",
+        "sql/val/high/part-000035.parquet",
+        "sql/val/high/part-000036.parquet",
+        "sql/val/high/part-000037.parquet",
+        "sql/val/high/part-000038.parquet",
+        "sql/val/high/part-000039.parquet",
+        "sql/val/high/part-000040.parquet",
+        "sql/val/high/part-000041.parquet",
+        "sql/val/high/part-000042.parquet",
+        "sql/val/high/part-000043.parquet",
+        "sql/val/high/part-000044.parquet",
+        "sql/val/high/part-000045.parquet",
+        "sql/val/high/part-000046.parquet",
+        "sql/val/high/part-000047.parquet",
+        "sql/val/high/part-000048.parquet",
+        "sql/val/high/part-000049.parquet",
+        "sql/val/high/part-000050.parquet",
+        "sql/val/high/part-000051.parquet",
+        "sql/val/high/part-000052.parquet",
+        "sql/val/high/part-000053.parquet",
+        "sql/val/high/part-000054.parquet",
+        "sql/val/high/part-000055.parquet",
+        "sql/val/high/part-000056.parquet",
+        "sql/val/high/part-000057.parquet",
+        "sql/val/high/part-000058.parquet",
+        "sql/val/high/part-000059.parquet",
+        "sql/val/high/part-000060.parquet",
+        "sql/val/high/part-000061.parquet",
+        "sql/val/high/part-000062.parquet",
+        "sql/val/high/part-000063.parquet",
+        "sql/val/high/part-000064.parquet",
+        "sql/val/high/part-000065.parquet",
+        "sql/val/high/part-000066.parquet",
+        "sql/val/high/part-000067.parquet",
+        "sql/val/high/part-000068.parquet",
+        "sql/val/high/part-000069.parquet",
+        "sql/val/high/part-000070.parquet",
+        "sql/val/high/part-000071.parquet",
+        "sql/val/high/part-000072.parquet",
+        "sql/val/high/part-000073.parquet",
+        "sql/val/high/part-000074.parquet",
+        "sql/val/high/part-000075.parquet",
+        "sql/val/high/part-000076.parquet",
+        "sql/val/high/part-000077.parquet",
+        "sql/val/high/part-000078.parquet",
+        "sql/val/high/part-000079.parquet",
+        "sql/val/high/part-000080.parquet",
+        "sql/val/high/part-000081.parquet",
+        "sql/val/high/part-000082.parquet",
+        "sql/val/high/part-000083.parquet",
+        "sql/val/high/part-000084.parquet",
+        "sql/val/high/part-000085.parquet",
+        "sql/val/high/part-000086.parquet",
+        "sql/val/high/part-000087.parquet",
+        "sql/val/high/part-000088.parquet",
+        "sql/val/high/part-000089.parquet",
+        "sql/val/high/part-000090.parquet",
+        "sql/val/high/part-000091.parquet",
+        "sql/val/high/part-000092.parquet",
+        "sql/val/high/part-000093.parquet",
+        "sql/val/high/part-000094.parquet",
+        "sql/val/high/part-000095.parquet",
+        "sql/val/high/part-000096.parquet",
+        "sql/val/high/part-000097.parquet",
+        "sql/val/high/part-000098.parquet",
+        "sql/val/high/part-000099.parquet",
+        "sql/val/high/part-000100.parquet",
+        "sql/val/high/part-000101.parquet",
+        "sql/val/high/part-000102.parquet",
+        "sql/val/high/part-000103.parquet",
+        "sql/val/high/part-000104.parquet",
+        "sql/val/high/part-000105.parquet",
+        "sql/val/high/part-000106.parquet",
+        "sql/val/high/part-000107.parquet",
+        "sql/val/high/part-000108.parquet",
+        "sql/val/high/part-000109.parquet",
+        "sql/val/high/part-000110.parquet"
+      ],
+      "rows": 745
+    }
+  },
+  "files": {
+    "sql/train/high/part-000000.parquet": {
+      "bytes": 71880,
+      "sha256": "fd488e46513a86683b350b674eef99d3889f61bf5530d346348b22e83e1b3529",
+      "rows": 112
+    },
+    "sql/val/medium/part-000000.parquet": {
+      "bytes": 9875,
+      "sha256": "b748baca6b652fb889d98263e28afb7eaad56ec36f698292decb34ad036e5ca0",
+      "rows": 9
+    },
+    "sql/train/low/part-000000.parquet": {
+      "bytes": 44238,
+      "sha256": "5c44ee4f04c86531a70f6ebb65ccddb0729b636f59635c56a59efc051b2ff38d",
+      "rows": 119
+    },
+    "sql/train/medium/part-000000.parquet": {
+      "bytes": 62456,
+      "sha256": "ce3fbff1726f3d28c33395bceaf5f68925e070a4ef42b50551f6a75ef5099aa3",
+      "rows": 126
+    },
+    "sql/val/low/part-000000.parquet": {
+      "bytes": 10576,
+      "sha256": "a0b717ddcf40979c78d1b56108a3891db00e47666f1400f8fb48dbcf169080ed",
+      "rows": 15
+    },
+    "sql/val/high/part-000000.parquet": {
+      "bytes": 8958,
+      "sha256": "ee7fa1926fa7979af74bed164591212d4a36c93c202e0299cf48a12926a429dd",
+      "rows": 6
+    },
+    "sql/train/low/part-000001.parquet": {
+      "bytes": 39822,
+      "sha256": "8422f59c242a05e329dd2b4d6b3bca291dddd1c56fcb25d0a2bfe02d201a8f0a",
+      "rows": 104
+    },
+    "sql/train/medium/part-000001.parquet": {
+      "bytes": 60924,
+      "sha256": "33b49283231072365887247e79639e5f4eef3eb533bc9f95ec6e53597695fcdd",
+      "rows": 131
+    },
+    "sql/val/high/part-000001.parquet": {
+      "bytes": 7674,
+      "sha256": "0e4283a06b2eba6777f1456344072e906bb7d54bb385ea6eb9b0091f0f70eadd",
+      "rows": 4
+    },
+    "sql/train/high/part-000001.parquet": {
+      "bytes": 69067,
+      "sha256": "4d8ba815f79d8ed52c4ea3d4d08f96f69a1fdac64074e406d6100e4917058b23",
+      "rows": 110
+    },
+    "sql/val/low/part-000001.parquet": {
+      "bytes": 11756,
+      "sha256": "b69e99abdafd8d337df6cc3575ae27132a208ba996a00e2c13258b712563f947",
+      "rows": 18
+    },
+    "sql/val/medium/part-000001.parquet": {
+      "bytes": 11175,
+      "sha256": "4f24a4f04905bef1e6f95066f5be34749b0cc20741a461d7e527e8fe20141032",
+      "rows": 11
+    },
+    "sql/train/low/part-000002.parquet": {
+      "bytes": 44251,
+      "sha256": "d3972ec04eb7a3d60050675e73cf995b48323827961d14d4dc8908dc2f7b2c46",
+      "rows": 119
+    },
+    "sql/train/high/part-000002.parquet": {
+      "bytes": 74673,
+      "sha256": "a0f356c92da40a2aac625381efd3ab2aed53bc01a353af63aa63ca794991482e",
+      "rows": 126
+    },
+    "sql/val/low/part-000002.parquet": {
+      "bytes": 10011,
+      "sha256": "17af77c40a3d6719df9354bc4307127cdb256803f1721db1f7d6a1f1d23beb13",
+      "rows": 14
+    },
+    "sql/train/medium/part-000002.parquet": {
+      "bytes": 60040,
+      "sha256": "3cee6d31f0001bf3734db076b8249a40bc1e6fd478b5fdff6006c9391c5c30d5",
+      "rows": 120
+    },
+    "sql/val/medium/part-000002.parquet": {
+      "bytes": 7026,
+      "sha256": "28613b3a50de88cbd16f08e20e10b89eda3965d7f2e129b8e0415f9f122817ff",
+      "rows": 5
+    },
+    "sql/val/high/part-000002.parquet": {
+      "bytes": 5495,
+      "sha256": "ee9651527b5f36ca59b750848f5445250e264ad9c615f7c2489414f5df9f2c49",
+      "rows": 1
+    },
+    "sql/train/medium/part-000003.parquet": {
+      "bytes": 54741,
+      "sha256": "b9a0cb162526c69af137ac6183c0bf5c6b1cacba7498cf98b6a8d853761d811e",
+      "rows": 113
+    },
+    "sql/train/low/part-000003.parquet": {
+      "bytes": 44138,
+      "sha256": "fd9e88d1c6469a19579aabfb4f76e0a2fa28832adb09a55d8b95ca9e63391dc8",
+      "rows": 115
+    },
+    "sql/train/high/part-000003.parquet": {
+      "bytes": 77747,
+      "sha256": "a73990448ca2b38aa952b18450768b45a4eb9a7ee082468c2cdf67d718ad7241",
+      "rows": 124
+    },
+    "sql/val/low/part-000003.parquet": {
+      "bytes": 10988,
+      "sha256": "a739050332cf13e213214165944608c2d5858a5b00bf4d89cd0cd68a9b18a631",
+      "rows": 15
+    },
+    "sql/val/medium/part-000003.parquet": {
+      "bytes": 12917,
+      "sha256": "3887ccd82e4ef7ced8c27f3d2759631f31444964dc5e3d3e3f6e7354053bfe9c",
+      "rows": 15
+    },
+    "sql/val/high/part-000003.parquet": {
+      "bytes": 7765,
+      "sha256": "88c9bd07483b321b2b0869d51bf11c35dbb17b206e12aef77b17c7bebdaefd1d",
+      "rows": 4
+    },
+    "sql/train/medium/part-000004.parquet": {
+      "bytes": 60082,
+      "sha256": "1b49ce935cc97044881f73b52403f69868f8b2d1abd44bd34830c4b64a8039b0",
+      "rows": 127
+    },
+    "sql/train/low/part-000004.parquet": {
+      "bytes": 40204,
+      "sha256": "cad1fab7c994b8c3c851729aa15c3f2b54518a693eddd0c7594b7c5de083fc23",
+      "rows": 108
+    },
+    "sql/train/high/part-000004.parquet": {
+      "bytes": 78780,
+      "sha256": "948dfd80f52985367ec42177126a0e913b2ea42bf596fec04875aa4b207aecf2",
+      "rows": 126
+    },
+    "sql/val/medium/part-000004.parquet": {
+      "bytes": 10436,
+      "sha256": "5e1d5dcc8b93d20f182c57213ef763804a375f5e3d6c7dfd8faec239179b5328",
+      "rows": 10
+    },
+    "sql/val/low/part-000004.parquet": {
+      "bytes": 10818,
+      "sha256": "16ff045915a9e3ed71d79f8fead32e3ebbd34d410abffc58e0040fefafc3a1a8",
+      "rows": 14
+    },
+    "sql/val/high/part-000004.parquet": {
+      "bytes": 8703,
+      "sha256": "dfcd1fdaaaf4e5b6aeb8c8975b3bd32f3314f3b48db7293497c2671f6090f917",
+      "rows": 5
+    },
+    "sql/train/medium/part-000005.parquet": {
+      "bytes": 62399,
+      "sha256": "91a863f0ed9ee00d68ee5c2297a633286e3d2361f85175ba2b5489a5ab5fb700",
+      "rows": 129
+    },
+    "sql/train/high/part-000005.parquet": {
+      "bytes": 66567,
+      "sha256": "15278b453f17db802bfeda707c92dd948dfef635034bff36886dd76a47421c19",
+      "rows": 103
+    },
+    "sql/train/low/part-000005.parquet": {
+      "bytes": 46811,
+      "sha256": "a1ea6051c5ef785bc3334597c6ac33f7ba33c539e2830b14bf26856cb8c87c98",
+      "rows": 127
+    },
+    "sql/val/medium/part-000005.parquet": {
+      "bytes": 12372,
+      "sha256": "0440d1135a8355799ea8759fe7ffd1f717a57e85a9540049e9ac38bda2581bc9",
+      "rows": 13
+    },
+    "sql/val/low/part-000005.parquet": {
+      "bytes": 9679,
+      "sha256": "a08c22524b57160f8640365885cd8ea77ae3249c1686152dd20ea4f694f06d66",
+      "rows": 12
+    },
+    "sql/val/high/part-000005.parquet": {
+      "bytes": 8358,
+      "sha256": "e0a4bb716b154b226aa1d5725db02897c977ea137d07e0c5f4bf87437042fa6d",
+      "rows": 5
+    },
+    "sql/train/high/part-000006.parquet": {
+      "bytes": 72987,
+      "sha256": "41879ab1de4a1e93539614811a78c14213b88f50e1e825747eda13149c16f2f8",
+      "rows": 111
+    },
+    "sql/val/medium/part-000006.parquet": {
+      "bytes": 8616,
+      "sha256": "51399217864212326f575980ac70eb9aa4b7118ed50bdb895d53ecb1019af44f",
+      "rows": 7
+    },
+    "sql/train/low/part-000006.parquet": {
+      "bytes": 47937,
+      "sha256": "150f82a59d6c8b8e08856515c3bf23f1f6ead402638dcd7bdf56383a4ae6b886",
+      "rows": 128
+    },
+    "sql/train/medium/part-000006.parquet": {
+      "bytes": 59754,
+      "sha256": "9fa4c2c791dbf162274df1703373dc4637d6bbcb1cf1c2aab628f7df3d4fe00d",
+      "rows": 115
+    },
+    "sql/val/low/part-000006.parquet": {
+      "bytes": 10382,
+      "sha256": "d5aa122ceedd13369cbecd00732382e36d17fe53828f9c2bbaa3d9f20e7ccb37",
+      "rows": 15
+    },
+    "sql/val/high/part-000006.parquet": {
+      "bytes": 9671,
+      "sha256": "66b49a547a83e93984a121a0251041fef249f71e97b6e8bce6f8496e0b8d9b53",
+      "rows": 7
+    },
+    "sql/train/medium/part-000007.parquet": {
+      "bytes": 58729,
+      "sha256": "ba36556ee97f379b099569a405e98b75a1f88bda40dc48e32043660d21443ed8",
+      "rows": 118
+    },
+    "sql/train/high/part-000007.parquet": {
+      "bytes": 77787,
+      "sha256": "89c743a8ab0bd56f1a911513adc75edb411496029ea0fb3ac758776a8874973b",
+      "rows": 122
+    },
+    "sql/train/low/part-000007.parquet": {
+      "bytes": 43514,
+      "sha256": "fe142093da51b5f07b9040f61eb20c8bb927548323f47dd33238365d01ce70cb",
+      "rows": 118
+    },
+    "sql/val/low/part-000007.parquet": {
+      "bytes": 8987,
+      "sha256": "db591a258d617d5ee7c2ef28b5b7f009ad0a494f9e6e01ee443301ce06de65e8",
+      "rows": 10
+    },
+    "sql/val/medium/part-000007.parquet": {
+      "bytes": 10155,
+      "sha256": "f8fc975deea5bea6bfa58af9f94341cbf0ef4a535095e11f248530be023b0b47",
+      "rows": 9
+    },
+    "sql/val/high/part-000007.parquet": {
+      "bytes": 11867,
+      "sha256": "ad1f8be81fa0943af6c0519982be9d0f7d209cdd8905c0819645f6df37835284",
+      "rows": 11
+    },
+    "sql/train/high/part-000008.parquet": {
+      "bytes": 73323,
+      "sha256": "e6a19336ed7d97c22ef2a77160251e0c51ed7cda4dc512761e48a04b2b3549a1",
+      "rows": 123
+    },
+    "sql/train/medium/part-000008.parquet": {
+      "bytes": 54668,
+      "sha256": "f23248b77793fe9d01ea6ca2dabfe9269061afcd59b89c2a58d14f94bf0b8216",
+      "rows": 111
+    },
+    "sql/train/low/part-000008.parquet": {
+      "bytes": 47039,
+      "sha256": "08581f5e606f4f7315b4ae5dc92095348e7c518300ec32fa5f390e8646c0df1f",
+      "rows": 128
+    },
+    "sql/val/low/part-000008.parquet": {
+      "bytes": 10795,
+      "sha256": "a9119bb6275e6e53dc1eba4905d40c83e44b8a03a3dba71e44a8ba6c4de9b7bc",
+      "rows": 15
+    },
+    "sql/val/high/part-000008.parquet": {
+      "bytes": 9501,
+      "sha256": "a4613f046b0720ec8b002c0a00fc2a3942bbaeba6c0b771e8c2eca0391c6f5d4",
+      "rows": 6
+    },
+    "sql/val/medium/part-000008.parquet": {
+      "bytes": 8144,
+      "sha256": "ae2acb6e689d62f83b2a6e387d5c16f791f5eb88515e9817999cccccf152e2ad",
+      "rows": 6
+    },
+    "sql/train/high/part-000009.parquet": {
+      "bytes": 79056,
+      "sha256": "9c57e3eb3dde776f7310e5cec09a6dd6a184870c31a088aa86bfcf488c64703b",
+      "rows": 129
+    },
+    "sql/train/medium/part-000009.parquet": {
+      "bytes": 50694,
+      "sha256": "30ce97792d9f88429963bf831356605d6f0e62d21af6f040b1528cdb71c6f300",
+      "rows": 102
+    },
+    "sql/train/low/part-000009.parquet": {
+      "bytes": 48204,
+      "sha256": "70d9deb29a70c4069ca8581e7121873b55c4d280f90dc135cb50e689a52492cd",
+      "rows": 130
+    },
+    "sql/val/low/part-000009.parquet": {
+      "bytes": 10333,
+      "sha256": "f0934317bb4a0ce12535eadf47f7300493faf8687132e925639c29865332ab52",
+      "rows": 14
+    },
+    "sql/val/high/part-000009.parquet": {
+      "bytes": 6097,
+      "sha256": "3e3acea3fd00e72b12871ad0f9e393267e5b937bd50956ca470f878c1b51639e",
+      "rows": 2
+    },
+    "sql/val/medium/part-000009.parquet": {
+      "bytes": 9308,
+      "sha256": "90a07c0002912115f64268ac1ada155fde72843c5fb36babd660d0587c869347",
+      "rows": 8
+    },
+    "sql/train/medium/part-000010.parquet": {
+      "bytes": 66553,
+      "sha256": "23b5e16b0b39e496ffcd1b3ccdc7a9fc7399730c2145d3ada88ed20ea2a6a814",
+      "rows": 137
+    },
+    "sql/train/high/part-000010.parquet": {
+      "bytes": 67154,
+      "sha256": "cbaac587e81a4e58a41147dffd2f186da942f5d9094311255eafbaa64a47d734",
+      "rows": 100
+    },
+    "sql/train/low/part-000010.parquet": {
+      "bytes": 46295,
+      "sha256": "d4ee7bc4fef6c755ddbe553e6cab51eee715c12cd52f69c44ba91f772e224c5d",
+      "rows": 124
+    },
+    "sql/val/low/part-000010.parquet": {
+      "bytes": 9942,
+      "sha256": "68f9b445168d1362e9e999bf44739585399cb7a225911a0ec2b24080f10d3155",
+      "rows": 13
+    },
+    "sql/val/high/part-000010.parquet": {
+      "bytes": 9850,
+      "sha256": "1330d6ed1ef1043b74d944746ffc34ef47bc9f31219b0aeaf7b27c25c23a4c7e",
+      "rows": 6
+    },
+    "sql/val/medium/part-000010.parquet": {
+      "bytes": 9376,
+      "sha256": "765dff19e258d8378b7fbe396e0b3da770d402559aa437c448e9e4ca75883430",
+      "rows": 8
+    },
+    "sql/train/high/part-000011.parquet": {
+      "bytes": 71717,
+      "sha256": "7113337aeb7c6aecc78e96eacc1d1541af91fd1615c2724304aa579197358129",
+      "rows": 113
+    },
+    "sql/train/medium/part-000011.parquet": {
+      "bytes": 58065,
+      "sha256": "93ac319829672d3e1124ac01093eef4e1d3fb694b50709f42b576c8d5d9df0d0",
+      "rows": 120
+    },
+    "sql/train/low/part-000011.parquet": {
+      "bytes": 45117,
+      "sha256": "678613d811d378e35c9f6c1803e5f6e9437865dadee8d32f43bcc670c3cd53c7",
+      "rows": 119
+    },
+    "sql/val/low/part-000011.parquet": {
+      "bytes": 9532,
+      "sha256": "d0aea0d51b570b52773172da06b8cc2c47681a588bfec6a755936f3dafefeea3",
+      "rows": 11
+    },
+    "sql/val/high/part-000011.parquet": {
+      "bytes": 11295,
+      "sha256": "cb9939dc622c9f6588ea04504bd173bca826463497cb5234cc289ff0b42ad64a",
+      "rows": 9
+    },
+    "sql/val/medium/part-000011.parquet": {
+      "bytes": 10370,
+      "sha256": "9953c644bf23e670bdef6342b87185c01b6e3f0e5f737189dd8519f6a4fcb28d",
+      "rows": 11
+    },
+    "sql/val/low/part-000012.parquet": {
+      "bytes": 9666,
+      "sha256": "d9d552c80cc2bc2f8e004b0ecf25fd9d1fa65fbb0c0fce8252df9a7df7cbf718",
+      "rows": 11
+    },
+    "sql/train/low/part-000012.parquet": {
+      "bytes": 45493,
+      "sha256": "52847e6eaf327328ff7a24a6f72a6fa80d49481e9b3a3d2a711ed1081cc55798",
+      "rows": 122
+    },
+    "sql/train/medium/part-000012.parquet": {
+      "bytes": 61857,
+      "sha256": "be2ab944a01ad5761ae65ed1cebdb80489944e686021bea3a2d6608c36d60394",
+      "rows": 126
+    },
+    "sql/train/high/part-000012.parquet": {
+      "bytes": 69654,
+      "sha256": "51cf70e06af1edf25e20677e89f6fef2a52172f3639b0b254425f4e45cfa9285",
+      "rows": 108
+    },
+    "sql/val/high/part-000012.parquet": {
+      "bytes": 7978,
+      "sha256": "d6f0d3c467dd6583ae32931e7a453834e8fb79ee6185bf33e80e57cf015d4a80",
+      "rows": 5
+    },
+    "sql/val/medium/part-000012.parquet": {
+      "bytes": 10032,
+      "sha256": "f96312ad2e12e7505c278b5ca9c1b87651b4f846303e346f3830e234f04a8e4e",
+      "rows": 10
+    },
+    "sql/train/high/part-000013.parquet": {
+      "bytes": 75518,
+      "sha256": "8cae983332f00be6c78fac0974717be240f2efa5db78398f6199f1f1aadca3c5",
+      "rows": 127
+    },
+    "sql/train/medium/part-000013.parquet": {
+      "bytes": 55996,
+      "sha256": "af015c6b4711bd32dca0c365d5012ae4e9593cd99d9f2fa1bcdaa8dd96a5c389",
+      "rows": 116
+    },
+    "sql/train/low/part-000013.parquet": {
+      "bytes": 45261,
+      "sha256": "d73fc24ec2c3824f3af98f6588b7c9e4aa262cfc411115fcdabe42dc21ec37e2",
+      "rows": 117
+    },
+    "sql/val/high/part-000013.parquet": {
+      "bytes": 11077,
+      "sha256": "ce37bec45f6728f5a5b55d8b77a25b3ac0b1dcaaf6540ff5c11db85b01d8955c",
+      "rows": 9
+    },
+    "sql/val/medium/part-000013.parquet": {
+      "bytes": 11325,
+      "sha256": "ff9b6e5d82558fa195349f6bd43f0493d13161527e95e53c794a2c32648057aa",
+      "rows": 12
+    },
+    "sql/val/low/part-000013.parquet": {
+      "bytes": 7342,
+      "sha256": "c3a61a75106a8adee38a27e500a25f0b845cd39fffcf4d70fd1cdb9b1bfec931",
+      "rows": 8
+    },
+    "sql/train/medium/part-000014.parquet": {
+      "bytes": 60172,
+      "sha256": "0ccdcbe8887d063fb9cf414d89d1f455333b3317aea7d3a8b85f40d9063149d6",
+      "rows": 128
+    },
+    "sql/train/low/part-000014.parquet": {
+      "bytes": 46933,
+      "sha256": "b097772f066fd05c6064823b03150382e3619ac4a93d11a25cf99000929469d4",
+      "rows": 125
+    },
+    "sql/train/high/part-000014.parquet": {
+      "bytes": 71534,
+      "sha256": "d1f01e90fa380eb2619fd2437163ba68c8b1593a905ecd861348bcdb51bbaa1c",
+      "rows": 113
+    },
+    "sql/val/low/part-000014.parquet": {
+      "bytes": 8901,
+      "sha256": "115f956bef554d831b893536a04cd6d8fbd8ad9f0bd870b61560712a9f43ab7e",
+      "rows": 11
+    },
+    "sql/val/medium/part-000014.parquet": {
+      "bytes": 9347,
+      "sha256": "820e35d7ea151abb4366bc7d253be95ea63b99186fe932b4ff740cb356f94b70",
+      "rows": 9
+    },
+    "sql/val/high/part-000014.parquet": {
+      "bytes": 8009,
+      "sha256": "91c91d9dea04094dcdb64b93ddb104728d17a6fa0e90f9b5f466021450b9f066",
+      "rows": 4
+    },
+    "sql/train/high/part-000015.parquet": {
+      "bytes": 78242,
+      "sha256": "c8ce26a2c835b72e38060c1326a86e60324ff51b8dadb22eef5cde86db66ff08",
+      "rows": 135
+    },
+    "sql/train/low/part-000015.parquet": {
+      "bytes": 42773,
+      "sha256": "a3824bc53266511b459faefd93204e39ed09255fde74be4157de2ddc5b83b3a9",
+      "rows": 116
+    },
+    "sql/train/medium/part-000015.parquet": {
+      "bytes": 53592,
+      "sha256": "1edac8ec39b2b3ba867427b4ecabdf57ee3f03f774b28e5af23e8a559daf1646",
+      "rows": 107
+    },
+    "sql/val/medium/part-000015.parquet": {
+      "bytes": 9991,
+      "sha256": "38e975cbc2c0ea27c62279ee154957a3eb6ced28f50701db5dd88959c27ddc7c",
+      "rows": 9
+    },
+    "sql/val/low/part-000015.parquet": {
+      "bytes": 8941,
+      "sha256": "69bcada3d844bf7e8c5a63134cde5247171e591b6eec7342bf1ae7d7cb84ccb3",
+      "rows": 10
+    },
+    "sql/val/high/part-000015.parquet": {
+      "bytes": 9667,
+      "sha256": "36a6a03f637c0d13be9c8b72ddddf3ae5dac3ff4d106838e8503fed06ffb15aa",
+      "rows": 7
+    },
+    "sql/train/high/part-000016.parquet": {
+      "bytes": 74186,
+      "sha256": "06982c01d48ababea48b0bab89f5ddaf8c5748df3cfea80b9121bad22f0e82d9",
+      "rows": 117
+    },
+    "sql/train/low/part-000016.parquet": {
+      "bytes": 48627,
+      "sha256": "3769d2a764b077673d4e7dd81c6708144954b5c36c7da4795eec9a373f1c0aab",
+      "rows": 131
+    },
+    "sql/train/medium/part-000016.parquet": {
+      "bytes": 57214,
+      "sha256": "6d18a1b060bbcfe387ea7f27359ff98c3e9c47dc1750f3c089cf7c81c068ba36",
+      "rows": 116
+    },
+    "sql/val/high/part-000016.parquet": {
+      "bytes": 10475,
+      "sha256": "d24f6b045f1b3ac2893fa35638a0b4a5c32ae26f21bf47ba42a82f806ecf803c",
+      "rows": 8
+    },
+    "sql/val/medium/part-000016.parquet": {
+      "bytes": 9593,
+      "sha256": "acb6e08de44072cddeb41dddb0b9e40304f93ba54c824e2785320920a70f1dcc",
+      "rows": 9
+    },
+    "sql/val/low/part-000016.parquet": {
+      "bytes": 8324,
+      "sha256": "ee4867b5c78d8972612b70a65c481824c45e1b4e2660bd62d2339bbebb6a8a53",
+      "rows": 9
+    },
+    "sql/train/low/part-000017.parquet": {
+      "bytes": 48954,
+      "sha256": "2b4e2c09c6213cdd6f419b8fe02a959033ec9881284a276c83a9b6e91b793c7c",
+      "rows": 134
+    },
+    "sql/val/low/part-000017.parquet": {
+      "bytes": 8393,
+      "sha256": "e3402995b0330f5504c15291a62fcc5c253096a3c1e42c7dfaf84e873ed38c16",
+      "rows": 9
+    },
+    "sql/train/medium/part-000017.parquet": {
+      "bytes": 53700,
+      "sha256": "862a97e73b6479f4a2a691ad009ac0dd7848db5285fe931e5943f21b3815bcb7",
+      "rows": 109
+    },
+    "sql/train/high/part-000017.parquet": {
+      "bytes": 74012,
+      "sha256": "f0fc6bd8fcea01bb57dafdf5f132257c08dfb2be2c919e8934454be03b8d2c66",
+      "rows": 110
+    },
+    "sql/val/high/part-000017.parquet": {
+      "bytes": 10562,
+      "sha256": "9f54a01e4641244deb480dda088e466843ea6bcff9d8e361942491b415b81186",
+      "rows": 7
+    },
+    "sql/val/medium/part-000017.parquet": {
+      "bytes": 11051,
+      "sha256": "22755e37a308fe8ed518a972d75a0eb7b932be2085886bc6f6e858e853495640",
+      "rows": 11
+    },
+    "sql/train/low/part-000018.parquet": {
+      "bytes": 44681,
+      "sha256": "d2a2b49ba2816f1671a9e9751025af2811f367394ac1aca9b4d77d35e399d2c1",
+      "rows": 124
+    },
+    "sql/train/medium/part-000018.parquet": {
+      "bytes": 58215,
+      "sha256": "bfe455ac228e21c0cae64acd199be786c4c871b3bfb8cc5b00ac4699d84c2826",
+      "rows": 121
+    },
+    "sql/train/high/part-000018.parquet": {
+      "bytes": 68779,
+      "sha256": "f455a43cef495aea9b0c41df3eb2b816d77baafc6d3eab6ee257c825cecc5b21",
+      "rows": 112
+    },
+    "sql/val/high/part-000018.parquet": {
+      "bytes": 11179,
+      "sha256": "e8065b0ac8e0ebcd4cee2069c3da40a44c7977fef19a46aa0e0bb4b875df7d7a",
+      "rows": 9
+    },
+    "sql/val/medium/part-000018.parquet": {
+      "bytes": 10846,
+      "sha256": "d5d275fee85e875e42e17375ce1ba49d3850fc13d3cc5739fd6fee2045fa5f77",
+      "rows": 11
+    },
+    "sql/val/low/part-000018.parquet": {
+      "bytes": 9534,
+      "sha256": "da554bf63ff1e1416262da94df8cf0819593d12ebd097add4b43c5ff8b621c61",
+      "rows": 12
+    },
+    "sql/train/medium/part-000019.parquet": {
+      "bytes": 59400,
+      "sha256": "b17a26912cc1d4ee4008b8d13b1efc3b7b44b8c2fe7dab899f2a0444e9cde9ee",
+      "rows": 122
+    },
+    "sql/val/high/part-000019.parquet": {
+      "bytes": 9685,
+      "sha256": "ef480afb5be1d22eb6eb71b2491056288e9253289961def443ca489002c0f84d",
+      "rows": 7
+    },
+    "sql/train/low/part-000019.parquet": {
+      "bytes": 45833,
+      "sha256": "9461664477b09acfb1627c467a2716dbae99e47204c0a6d69711071e7e5be850",
+      "rows": 121
+    },
+    "sql/train/high/part-000019.parquet": {
+      "bytes": 74567,
+      "sha256": "2e468c4a4096803e05210f48e35471c6efeedbbe9c90dd4f79f0f69a9fb68a0b",
+      "rows": 120
+    },
+    "sql/val/low/part-000019.parquet": {
+      "bytes": 9305,
+      "sha256": "f843793f6cef90f2192f68f98c3cfd532d77109fb3fe11d332ce15bd4237c9c7",
+      "rows": 12
+    },
+    "sql/val/medium/part-000019.parquet": {
+      "bytes": 10015,
+      "sha256": "2e9eb080dd820451f25383b1a15ae6f496b25007719937393c07c32c87567b5c",
+      "rows": 9
+    },
+    "sql/train/medium/part-000020.parquet": {
+      "bytes": 61305,
+      "sha256": "2962bffdc3a22bc22bb10acab0f6b393b55992fe1f2a8b1d3ef75ecab1393dea",
+      "rows": 119
+    },
+    "sql/train/low/part-000020.parquet": {
+      "bytes": 46244,
+      "sha256": "0ead2622cf45d39a66ccd4f320657f83268697eb52d52435159204356d76b37c",
+      "rows": 123
+    },
+    "sql/train/high/part-000020.parquet": {
+      "bytes": 68061,
+      "sha256": "136ccd9a11fb2e8afbd23357debb41618b6c165d76fbb5a7dc15bc4c55de887f",
+      "rows": 110
+    },
+    "sql/val/high/part-000020.parquet": {
+      "bytes": 10604,
+      "sha256": "3ac9bc1c83be5545e9dc61bf0efbdb8618467d0253ec3111818012806c517783",
+      "rows": 9
+    },
+    "sql/val/low/part-000020.parquet": {
+      "bytes": 10116,
+      "sha256": "f21ee9aec5e722e33a91e2c15f82c33c2be7b47025a00dad3116c906d958cf5b",
+      "rows": 14
+    },
+    "sql/val/medium/part-000020.parquet": {
+      "bytes": 9204,
+      "sha256": "92d3c3264b27a0cf4b0dfb71424491fd03ebdb20c03d8fb2e6dbed2c7b95098b",
+      "rows": 9
+    },
+    "sql/train/low/part-000021.parquet": {
+      "bytes": 42564,
+      "sha256": "98383dc3f2f5e40248329f72351e88ddbb5602e39aba41047081ac754306d141",
+      "rows": 117
+    },
+    "sql/train/medium/part-000021.parquet": {
+      "bytes": 55948,
+      "sha256": "f55fca04367262014ee4f6041e2184215925374d300e61c8621ae14087a4e0b0",
+      "rows": 115
+    },
+    "sql/train/high/part-000021.parquet": {
+      "bytes": 73719,
+      "sha256": "6461106f07216ae35698190e1a4fc258361eb3c56bf1c4748c2e51616b4981b8",
+      "rows": 121
+    },
+    "sql/val/low/part-000021.parquet": {
+      "bytes": 7162,
+      "sha256": "160019b6b94c860f5b1fc085199ee6afc46e65a9ea75d5afd60819951086d44c",
+      "rows": 6
+    },
+    "sql/val/high/part-000021.parquet": {
+      "bytes": 10810,
+      "sha256": "57f5b81ab3eed2e0b71d089cd52a5cea82798905478671a8c99fb4d54109cfb7",
+      "rows": 8
+    },
+    "sql/val/medium/part-000021.parquet": {
+      "bytes": 12724,
+      "sha256": "30e31c4f46a03cce22c2b532a891e0213440f1ba60b3621b75676b42b5f84d39",
+      "rows": 16
+    },
+    "sql/train/high/part-000022.parquet": {
+      "bytes": 73357,
+      "sha256": "8182b6700e10fca90f3bc6fba617530456c83f72d8ae89eb6248d98e8ba9db2a",
+      "rows": 117
+    },
+    "sql/train/medium/part-000022.parquet": {
+      "bytes": 60340,
+      "sha256": "90d0f2f02908bd8da24a22bccc276127b4c3a33b3feee7233b5576aae988c3c4",
+      "rows": 125
+    },
+    "sql/train/low/part-000022.parquet": {
+      "bytes": 42701,
+      "sha256": "cf6afef6d541060fa4b2cde7c6f05c65df593cac82fd2b4b979558e77c1a9429",
+      "rows": 116
+    },
+    "sql/val/high/part-000022.parquet": {
+      "bytes": 9941,
+      "sha256": "2ea045028da50efa2d15ea094e56f0a7d847b7682946526399bfa000a304fa39",
+      "rows": 8
+    },
+    "sql/val/low/part-000022.parquet": {
+      "bytes": 10815,
+      "sha256": "67c5891b39c61f1e4245d694e49dc01654680328694477b1933fbb667989a022",
+      "rows": 15
+    },
+    "sql/val/medium/part-000022.parquet": {
+      "bytes": 7129,
+      "sha256": "e310406dd543aba81012c6ac29fed3c908a57f9c94c3fccfdbedf30920bb4eae",
+      "rows": 5
+    },
+    "sql/train/high/part-000023.parquet": {
+      "bytes": 62717,
+      "sha256": "a9bc942680dc2bc3f0e0f16ccca5273cec8a65273aafc9204b63eecc29747f0d",
+      "rows": 98
+    },
+    "sql/train/low/part-000023.parquet": {
+      "bytes": 51202,
+      "sha256": "215a4e1ec6371b8ba9c94aec70a4788741a89b1b2d70f3a48accdccabd1c45b2",
+      "rows": 142
+    },
+    "sql/train/medium/part-000023.parquet": {
+      "bytes": 58025,
+      "sha256": "8c5630274fad97412ed241bb4e8eb1f8e3f5b3100fac25a6d94879a71137cc1c",
+      "rows": 121
+    },
+    "sql/val/low/part-000023.parquet": {
+      "bytes": 11293,
+      "sha256": "af3e0ddd1563d50891c18e8c2284075fcc7e4be40b202e7943d51bdf334e3cb0",
+      "rows": 18
+    },
+    "sql/val/high/part-000023.parquet": {
+      "bytes": 8195,
+      "sha256": "0f8fa38b2fe3fa9f65ebdea358d511493447b495d0e09a631be2fee66ffecba0",
+      "rows": 5
+    },
+    "sql/val/medium/part-000023.parquet": {
+      "bytes": 6682,
+      "sha256": "146d4a819c3e9a7acd20961763559be9bbd5bc7d26fadc422b763d124fea2bc0",
+      "rows": 4
+    },
+    "sql/train/high/part-000024.parquet": {
+      "bytes": 77080,
+      "sha256": "6a074e6b48bf006f5e65116847f088242bc3ee3cb0f50478778ccac9aff48a61",
+      "rows": 127
+    },
+    "sql/train/medium/part-000024.parquet": {
+      "bytes": 60966,
+      "sha256": "febf8996e6ff6743dc1f861a042f464a3e97f67de2343b34c7a6e31d196067db",
+      "rows": 124
+    },
+    "sql/train/low/part-000024.parquet": {
+      "bytes": 46300,
+      "sha256": "3d1007f967d8cffae3358543aa8b430f6cfb92fc073f4b14c55f6814a1ebdf8d",
+      "rows": 121
+    },
+    "sql/val/high/part-000024.parquet": {
+      "bytes": 10221,
+      "sha256": "ab583f777159cc4af5191284bbb1505722bfe76e4bf137b50a0ee3e309da602a",
+      "rows": 8
+    },
+    "sql/val/low/part-000024.parquet": {
+      "bytes": 8330,
+      "sha256": "9cec4d6822dda2dd41e4acc775e8a6be3e6d0a3631a254ee28c4d15f75492ac4",
+      "rows": 8
+    },
+    "sql/val/medium/part-000024.parquet": {
+      "bytes": 7287,
+      "sha256": "65dc17da784fe351b41eed6aced36b2fb6796b525dfa8956377b434351e96b65",
+      "rows": 5
+    },
+    "sql/val/high/part-000025.parquet": {
+      "bytes": 7876,
+      "sha256": "7b7e2e355b34ccbafdcdf56b5e63be55a5d24752fb898860b82af64b51c08631",
+      "rows": 4
+    },
+    "sql/train/high/part-000025.parquet": {
+      "bytes": 73246,
+      "sha256": "ffc31c7358f77c6deaf2f20672689109b3f42b6613f87c154217a128d54297d3",
+      "rows": 124
+    },
+    "sql/train/low/part-000025.parquet": {
+      "bytes": 45337,
+      "sha256": "7fb6d05ce06ea850e58f97a11c98d0cc52073c5e93cad7505a217ef0eb56e790",
+      "rows": 125
+    },
+    "sql/train/medium/part-000025.parquet": {
+      "bytes": 59994,
+      "sha256": "1b20bf4b65614128d1c34fa73e20466010cae48b5281c294e63f84ebdc73f789",
+      "rows": 120
+    },
+    "sql/val/low/part-000025.parquet": {
+      "bytes": 7519,
+      "sha256": "2a4e05d78705f76549570a3c79452d0c28d5d5b90815c4a63e6e84e1cc706a53",
+      "rows": 8
+    },
+    "sql/val/medium/part-000025.parquet": {
+      "bytes": 9682,
+      "sha256": "1a05ff11db193098f54d51797c64bec87a7e0e48697850b4c54346336d438145",
+      "rows": 9
+    },
+    "sql/val/high/part-000026.parquet": {
+      "bytes": 14540,
+      "sha256": "1bbb272b1fd00373e1a81d85b09cd80bae25bd17e65b288b9f96eb68109419af",
+      "rows": 16
+    },
+    "sql/train/medium/part-000026.parquet": {
+      "bytes": 54117,
+      "sha256": "2161eefaf2882ff7816b25f3f99e6c35c521e63148b13ffde559c340455fefaa",
+      "rows": 109
+    },
+    "sql/train/low/part-000026.parquet": {
+      "bytes": 46804,
+      "sha256": "6cca19ab3a7d140932005e01a327e8c61b64d53fb5c62827558d06d20eb0d6ff",
+      "rows": 125
+    },
+    "sql/train/high/part-000026.parquet": {
+      "bytes": 75315,
+      "sha256": "40de474a4f2fe1cc1462d979d467fa10fac8c34eafe7e419fcde14a63d340e38",
+      "rows": 116
+    },
+    "sql/val/low/part-000026.parquet": {
+      "bytes": 10584,
+      "sha256": "1a395061ae8d0595deaf9faf1639c330f26ef412cb90b5eab8e767b9a45c0e76",
+      "rows": 16
+    },
+    "sql/val/medium/part-000026.parquet": {
+      "bytes": 6861,
+      "sha256": "9053fb9ffd81b5e9a09cc71aefe0584a50ae1c464ab3d044fd66454109276eb0",
+      "rows": 4
+    },
+    "sql/val/low/part-000027.parquet": {
+      "bytes": 9012,
+      "sha256": "1502cf79444ad80b89c0521e15cd2311803aaadf54bdd5db6e79ad2fac666f68",
+      "rows": 11
+    },
+    "sql/train/medium/part-000027.parquet": {
+      "bytes": 55046,
+      "sha256": "1b14249fb93f0795c4b8a2b78ce421f3497d726c386b5d86382676a8feff770b",
+      "rows": 112
+    },
+    "sql/train/high/part-000027.parquet": {
+      "bytes": 74659,
+      "sha256": "c1e41d3ab31b5d7e0e4a578ca7222aa0ffaf90a97cd6af7a1c18714aba93544d",
+      "rows": 127
+    },
+    "sql/train/low/part-000027.parquet": {
+      "bytes": 46385,
+      "sha256": "797122664ed659c7e1dbef8eec709e58293ec912f2f4cb8a32e97989e5eb2089",
+      "rows": 123
+    },
+    "sql/val/high/part-000027.parquet": {
+      "bytes": 8508,
+      "sha256": "ca1b3ffc109dcc5d9b6dd014e179260b0bda3aa5c8f501df748e2acba87cf150",
+      "rows": 6
+    },
+    "sql/val/medium/part-000027.parquet": {
+      "bytes": 10581,
+      "sha256": "34c4ada3fd985941daf31d87f9ae394380e0245886bfb0a2b82394c22f31b0cf",
+      "rows": 11
+    },
+    "sql/train/high/part-000028.parquet": {
+      "bytes": 71025,
+      "sha256": "55f4c85c3bec3a5a76c60950b3c1689bacb7dc753233c9203297b20a2ca20a0a",
+      "rows": 112
+    },
+    "sql/train/low/part-000028.parquet": {
+      "bytes": 43044,
+      "sha256": "36e42db7af26435b30c148906456f7cb0c04d54e2742216c2d44098a7ec424e9",
+      "rows": 115
+    },
+    "sql/val/medium/part-000028.parquet": {
+      "bytes": 9505,
+      "sha256": "b6bc25f653458005087dcadc6fecf98990c56c87e0c6ac2423b8d2d50b3c1281",
+      "rows": 8
+    },
+    "sql/train/medium/part-000028.parquet": {
+      "bytes": 61671,
+      "sha256": "d98e52a79426a5bcfe806d7d39108e1ca319d0c91f6bb3326a1c4ccc4032e082",
+      "rows": 131
+    },
+    "sql/val/high/part-000028.parquet": {
+      "bytes": 11469,
+      "sha256": "f8ab3eac31f61b2164700da20ba321f696f02c2b182e1651872342de659b72c0",
+      "rows": 10
+    },
+    "sql/val/low/part-000028.parquet": {
+      "bytes": 9903,
+      "sha256": "afbb2467716cae701108d20bda882f91662b9d406b444cf445fe474e7eaa0d18",
+      "rows": 12
+    },
+    "sql/train/high/part-000029.parquet": {
+      "bytes": 70444,
+      "sha256": "c6e909a87ee1329f87256d06b5c3cfda122df01b0f14527ae6acb997861baad9",
+      "rows": 109
+    },
+    "sql/train/medium/part-000029.parquet": {
+      "bytes": 62702,
+      "sha256": "4e8cdab491f15a653136e640b31586d2438a0d8498b7551483299acf2ea313f8",
+      "rows": 131
+    },
+    "sql/train/low/part-000029.parquet": {
+      "bytes": 44671,
+      "sha256": "ebabff412b2ad74024d1797d77f7799bcad2e739bda367f8a4b30726540e177a",
+      "rows": 115
+    },
+    "sql/val/low/part-000029.parquet": {
+      "bytes": 10661,
+      "sha256": "babccf8727470715cb2e4efc87cb53bd11aae3713e1a375fd8962ee1cdf6731b",
+      "rows": 15
+    },
+    "sql/val/high/part-000029.parquet": {
+      "bytes": 10542,
+      "sha256": "222fac3cee88c8808229f5599a18dab7468227a6484a954a17a882433d695ce2",
+      "rows": 9
+    },
+    "sql/val/medium/part-000029.parquet": {
+      "bytes": 9874,
+      "sha256": "f951960e12d4473c99b12f9262f948ef7ef3d0c242774a3205dd26a49840aff4",
+      "rows": 9
+    },
+    "sql/train/medium/part-000030.parquet": {
+      "bytes": 57879,
+      "sha256": "f220e93ab35b673f8d7af8fd14303116439c1ec4881a9f3882eda7b0b4eb38ce",
+      "rows": 115
+    },
+    "sql/train/high/part-000030.parquet": {
+      "bytes": 74802,
+      "sha256": "a708c4027e68c64514048e8d37b8de154d64f53a04c4edd64672d42d34e7f951",
+      "rows": 116
+    },
+    "sql/train/low/part-000030.parquet": {
+      "bytes": 47021,
+      "sha256": "719f9195b66075807fd30930368ed068e79afdc963b018e0e86275cb62980447",
+      "rows": 126
+    },
+    "sql/val/low/part-000030.parquet": {
+      "bytes": 8842,
+      "sha256": "d4acfa0c8b6c5c6f5c5f2c6d5281321e718d2324bf34fc8cfc2f6a392d576985",
+      "rows": 10
+    },
+    "sql/val/medium/part-000030.parquet": {
+      "bytes": 11409,
+      "sha256": "d8601a2bee7015862d1c719c6864d965bed4a1159427f4531d452e630eea29b7",
+      "rows": 12
+    },
+    "sql/val/high/part-000030.parquet": {
+      "bytes": 11827,
+      "sha256": "2eed04f1f81f495efc40db6f3bdbce80c0ffddb525a748da6806ca8460071df0",
+      "rows": 9
+    },
+    "sql/train/low/part-000031.parquet": {
+      "bytes": 42112,
+      "sha256": "de4815c796178fc9ad48d050299036e43e954a0847dbabc488f99eab42e2498a",
+      "rows": 108
+    },
+    "sql/train/high/part-000031.parquet": {
+      "bytes": 78531,
+      "sha256": "8832e19046124d27bba7282228d714fa62ed11c821b471faafd428df96297e84",
+      "rows": 138
+    },
+    "sql/train/medium/part-000031.parquet": {
+      "bytes": 56346,
+      "sha256": "e783028a16990e7079a87d5ce2b7d0290de654957ab60e201cf23d486ecaa1ee",
+      "rows": 115
+    },
+    "sql/val/low/part-000031.parquet": {
+      "bytes": 9984,
+      "sha256": "c0491f34650682b50d260e556509ab0d60df754946c13bd386fdaa7c5965a904",
+      "rows": 13
+    },
+    "sql/val/high/part-000031.parquet": {
+      "bytes": 10224,
+      "sha256": "de47cf19ed60eff0acc1cbf8af17500cd980dde0e65559d00e926c65976bb148",
+      "rows": 8
+    },
+    "sql/val/medium/part-000031.parquet": {
+      "bytes": 6554,
+      "sha256": "990e714e0978875fafb21978b71124729a02bd6a56a653d472ec05ce4d5e6b29",
+      "rows": 3
+    },
+    "sql/train/high/part-000032.parquet": {
+      "bytes": 70375,
+      "sha256": "26eb4262fc12ee290c3d15e2dd3caef0df958b70913e9a59f05ae3cdf370ec2c",
+      "rows": 112
+    },
+    "sql/val/low/part-000032.parquet": {
+      "bytes": 11915,
+      "sha256": "5dd61f0b517f3c7d308ca91f54ed9ef8dc071b8cf0ecae0383404d4c1306b8be",
+      "rows": 18
+    },
+    "sql/train/medium/part-000032.parquet": {
+      "bytes": 56542,
+      "sha256": "8fbc2a4069b6f051b1ae9f587134491a435e33101f5f523ac5fb0a5de8cbc469",
+      "rows": 112
+    },
+    "sql/train/low/part-000032.parquet": {
+      "bytes": 48181,
+      "sha256": "b086d4e834dfcf5ef34da1e0eb2c4b3fed2671d19875e8af7fc4717566927dff",
+      "rows": 133
+    },
+    "sql/val/high/part-000032.parquet": {
+      "bytes": 9782,
+      "sha256": "fd75c66859af3bf0136477334f1c52c0f6d18827d2fe2f646217faa458c81b3a",
+      "rows": 8
+    },
+    "sql/val/medium/part-000032.parquet": {
+      "bytes": 7177,
+      "sha256": "c6c43f7083961a5d6988a795523196b63841c25d16e10421e68804f34b1447b8",
+      "rows": 4
+    },
+    "sql/train/high/part-000033.parquet": {
+      "bytes": 72322,
+      "sha256": "d6c4fb5015e2c4b836a4572f30ad38fcecb60565674a7294443e54f2efa5277c",
+      "rows": 115
+    },
+    "sql/train/low/part-000033.parquet": {
+      "bytes": 43670,
+      "sha256": "cf31e7a3b27cc00bee206ae0ad85950d0a234b394dee8cbda567acea814f407a",
+      "rows": 116
+    },
+    "sql/train/medium/part-000033.parquet": {
+      "bytes": 60587,
+      "sha256": "3747b08c326e0e03c50bb13bb5e1264e337e65d480f61ffeee04872bab1d615e",
+      "rows": 130
+    },
+    "sql/val/high/part-000033.parquet": {
+      "bytes": 7254,
+      "sha256": "2d9618dab3d3a4936a145f2efefb39829151de70d5991a11c93a9dbb39faee53",
+      "rows": 4
+    },
+    "sql/val/low/part-000033.parquet": {
+      "bytes": 9907,
+      "sha256": "5e49c0670aad7090179a4eac241c885bf2079150a9c455cdc2d07e9c93fcaf2e",
+      "rows": 13
+    },
+    "sql/val/medium/part-000033.parquet": {
+      "bytes": 7289,
+      "sha256": "b58d65bb85ae60f94a82502891b013ff2bc89ab0260fa9f6fad313d408df2b9d",
+      "rows": 5
+    },
+    "sql/train/low/part-000034.parquet": {
+      "bytes": 44592,
+      "sha256": "3884d64c895db57cb2ed5a360241a83bf15d1068f08cabc75c540074eaddfd59",
+      "rows": 121
+    },
+    "sql/train/medium/part-000034.parquet": {
+      "bytes": 55618,
+      "sha256": "1e9bd11ca8c789d490723be0006b3c95efd97472376ee2f415ce9a4f6b2486e4",
+      "rows": 117
+    },
+    "sql/val/low/part-000034.parquet": {
+      "bytes": 8716,
+      "sha256": "3132be6fcdc4c11ffce6d498d4c1307f1ab722cf69d843a31ae8d7aa8cc6a80d",
+      "rows": 10
+    },
+    "sql/train/high/part-000034.parquet": {
+      "bytes": 75738,
+      "sha256": "04080d30072d48179ffb1466fbb25fc4a2b8bb7141ee6c093f243ccf4317f2a8",
+      "rows": 118
+    },
+    "sql/val/medium/part-000034.parquet": {
+      "bytes": 13151,
+      "sha256": "731308acd41d7895dd950e5230987f8749de989a480233de5e318de23b542fc2",
+      "rows": 14
+    },
+    "sql/val/high/part-000034.parquet": {
+      "bytes": 7236,
+      "sha256": "4ed8d987978667541fd8487c29a4d55db49c7de945a3d7c8b0f225bc8edd48b4",
+      "rows": 4
+    },
+    "sql/train/low/part-000035.parquet": {
+      "bytes": 43991,
+      "sha256": "62bffbe04e180418d4c5137a1c537597c54ad95c951571b3dfd8cdfff53311b4",
+      "rows": 117
+    },
+    "sql/val/low/part-000035.parquet": {
+      "bytes": 8949,
+      "sha256": "38473eb2049e7cb7096d39f077169cccaaf4b930aa110257c342e19a3ea6ccf9",
+      "rows": 11
+    },
+    "sql/train/medium/part-000035.parquet": {
+      "bytes": 52901,
+      "sha256": "7715dcf52e7f852b01ce856423f0a309a92ce9a8e32776fa04b016e48ae18bce",
+      "rows": 106
+    },
+    "sql/train/high/part-000035.parquet": {
+      "bytes": 78334,
+      "sha256": "0926fc3f2666df77087e532a960e796643c9ea2b763c08899f91dd3637302068",
+      "rows": 136
+    },
+    "sql/val/high/part-000035.parquet": {
+      "bytes": 9452,
+      "sha256": "bab84968c5f79da7acd3269317bd6bd11f34c2f0ccd5437570f745700f4f25a1",
+      "rows": 7
+    },
+    "sql/val/medium/part-000035.parquet": {
+      "bytes": 7276,
+      "sha256": "fd608b61ac27908724cb48b30ca0279cb4bfdf303ddf3e4c39a46cc2284dec4c",
+      "rows": 5
+    },
+    "sql/train/medium/part-000036.parquet": {
+      "bytes": 53916,
+      "sha256": "e3210ad000ae98f045dd7367259afe4f0f7642b08047a80fba0355e639e6ca7b",
+      "rows": 112
+    },
+    "sql/train/high/part-000036.parquet": {
+      "bytes": 73856,
+      "sha256": "b383b65d46605b9f0646717511d5ec278bdc910c6ff34fa237c65d7041866310",
+      "rows": 122
+    },
+    "sql/train/low/part-000036.parquet": {
+      "bytes": 46331,
+      "sha256": "dad2a401b2b05a6f49982e26c9073b1b647b47c3fa7c1d59aa2f739f8278de4f",
+      "rows": 122
+    },
+    "sql/val/high/part-000036.parquet": {
+      "bytes": 9142,
+      "sha256": "f7e40ad197156b0e910f34c1cc569dd54b3b63e87eb175816fad0a1afb42bfa3",
+      "rows": 6
+    },
+    "sql/val/low/part-000036.parquet": {
+      "bytes": 9285,
+      "sha256": "0f288b70a8ed3de139108eadbb9f8a26af9864aa263babe72650b8d1bec8b8e9",
+      "rows": 12
+    },
+    "sql/val/medium/part-000036.parquet": {
+      "bytes": 10282,
+      "sha256": "4ff196bc8fb090bb69c70e230202c860d2913545e1d80c760b96cae03f10d8eb",
+      "rows": 10
+    },
+    "sql/train/high/part-000037.parquet": {
+      "bytes": 76050,
+      "sha256": "01b81da0e66e270438e649418f28a6560b6c7a074de2aec613e0ad3769c22f93",
+      "rows": 130
+    },
+    "sql/train/low/part-000037.parquet": {
+      "bytes": 45957,
+      "sha256": "10057506ab1e40fb110829dc93eedcb60182b2309d38c49028ce1dd00b4f7006",
+      "rows": 128
+    },
+    "sql/train/medium/part-000037.parquet": {
+      "bytes": 55409,
+      "sha256": "5ad7aa081602632b7b72f100e4aaaab790681a6e6156f046bb896b082944dd44",
+      "rows": 112
+    },
+    "sql/val/high/part-000037.parquet": {
+      "bytes": 6482,
+      "sha256": "8c716671a001fd75dfc0298e5ac9582dfa6b7ee9f29df0832f5f21185df0a93e",
+      "rows": 3
+    },
+    "sql/val/low/part-000037.parquet": {
+      "bytes": 6594,
+      "sha256": "075e386610ea0260615ca6ec9307f02423225d75716c98c91a6495f985df437e",
+      "rows": 4
+    },
+    "sql/val/medium/part-000037.parquet": {
+      "bytes": 9363,
+      "sha256": "a6303a839a06934999d90269b0575a79c01da7e8dafd34e5f83e3590231913c9",
+      "rows": 8
+    },
+    "sql/train/medium/part-000038.parquet": {
+      "bytes": 55884,
+      "sha256": "9951dcc350656369d500456c4b0282f0ec36be310d31797367640257f5d4be0a",
+      "rows": 114
+    },
+    "sql/train/low/part-000038.parquet": {
+      "bytes": 45926,
+      "sha256": "258786e36a43fc839597747f5ff50f6f6890af703a7f003b5cff075bf6dc6e23",
+      "rows": 124
+    },
+    "sql/val/high/part-000038.parquet": {
+      "bytes": 11057,
+      "sha256": "dfbf46407306f5a10f3a9409e5c1b60e980dfad796f7c4ce9ddc03c96d451b62",
+      "rows": 9
+    },
+    "sql/train/high/part-000038.parquet": {
+      "bytes": 73430,
+      "sha256": "4f8df6b1ee78f0c6d18d52a7392a032adcbc53997f2bee5dac5c6eb910c26f1f",
+      "rows": 118
+    },
+    "sql/val/medium/part-000038.parquet": {
+      "bytes": 10958,
+      "sha256": "7145580c80d153bacc12c8e00c0c8b07f3080a3bea6f0d5a02d0ee4e7c270b5b",
+      "rows": 11
+    },
+    "sql/val/low/part-000038.parquet": {
+      "bytes": 10979,
+      "sha256": "d21a7dcd227edd09d43e78d6dd5c7d0be53ef3c4eb8723eb8ecccdfd01de91a7",
+      "rows": 15
+    },
+    "sql/train/medium/part-000039.parquet": {
+      "bytes": 59557,
+      "sha256": "72d8e3439827149035218fbbf6fb4776112344f790ca43bcc88a5d8a92f073cf",
+      "rows": 120
+    },
+    "sql/train/low/part-000039.parquet": {
+      "bytes": 48868,
+      "sha256": "6262f73172e67fd2e43b871526bc4d19ab83842f67e2abc2852b1eab5b6a3e13",
+      "rows": 134
+    },
+    "sql/train/high/part-000039.parquet": {
+      "bytes": 70949,
+      "sha256": "7668ac083ee9c28fd54b3d9fb24725ec3cc1c6419a77bf406d1ebcf2de013ff1",
+      "rows": 108
+    },
+    "sql/val/low/part-000039.parquet": {
+      "bytes": 9327,
+      "sha256": "f617a2bbeaeba59a4b4d829b0ea0d71f53033566ebd7398d4e98b790ce47909d",
+      "rows": 12
+    },
+    "sql/val/medium/part-000039.parquet": {
+      "bytes": 8094,
+      "sha256": "7ef7789cfe61b3b1bd3c2b5f384d560da49a7039347c2d9706e953643d8d75f7",
+      "rows": 6
+    },
+    "sql/val/high/part-000039.parquet": {
+      "bytes": 11763,
+      "sha256": "820f9f2cf5817edcd14263b54179e56d23c6488f8067cd442ba32c58fba63c88",
+      "rows": 11
+    },
+    "sql/train/medium/part-000040.parquet": {
+      "bytes": 47215,
+      "sha256": "83d4033b6dd13883d056e44f7a8688b40b63193e21e40001f2ee99641382d728",
+      "rows": 91
+    },
+    "sql/val/medium/part-000040.parquet": {
+      "bytes": 12977,
+      "sha256": "025836815f1339d4ac9850a1296b3d7b994ca26f934abc13ac2057b8649934d2",
+      "rows": 16
+    },
+    "sql/train/low/part-000040.parquet": {
+      "bytes": 47349,
+      "sha256": "5e505e137099f6e8bc25157a071b664740eb60cc09a8110f05a88f9937826a10",
+      "rows": 130
+    },
+    "sql/train/high/part-000040.parquet": {
+      "bytes": 74178,
+      "sha256": "206ed875fa7620cbe3a14443fd11b2df9bed699c9419efeb4294c4168f7f08e6",
+      "rows": 127
+    },
+    "sql/val/high/part-000040.parquet": {
+      "bytes": 9821,
+      "sha256": "ba6e110ad6b4a27a07214db0ad5a5f89a72b5343d72ccd270c225d1fd21e0496",
+      "rows": 7
+    },
+    "sql/val/low/part-000040.parquet": {
+      "bytes": 11603,
+      "sha256": "00cb04cd77af1e3856547de30d65301421a7cb64b2ad5687d654cd2f6c2bc133",
+      "rows": 19
+    },
+    "sql/train/high/part-000041.parquet": {
+      "bytes": 72081,
+      "sha256": "c755d6ee8554ea456ff4e1d0d5e5a815c4eee2b5f10fb2af4ae36299c69cfa45",
+      "rows": 114
+    },
+    "sql/train/low/part-000041.parquet": {
+      "bytes": 46049,
+      "sha256": "c0588b7d1b4765a9c26210faa5576e069b5c73456ad9b7e2b2f297465ec3edd7",
+      "rows": 122
+    },
+    "sql/train/medium/part-000041.parquet": {
+      "bytes": 58172,
+      "sha256": "6270707358d7f892a1e92fc14afba03c80a05a2a56faa67fe5432f0f4a1a4d76",
+      "rows": 117
+    },
+    "sql/val/high/part-000041.parquet": {
+      "bytes": 9894,
+      "sha256": "653cc650fa77c2ab359768e27a14b4e2f06ca96d7e17f0ce0738211cc896aaba",
+      "rows": 7
+    },
+    "sql/val/medium/part-000041.parquet": {
+      "bytes": 10079,
+      "sha256": "50e061bdc877bf31be2893016c4eea75bccd83ece00e052ad93cae656c55e5d8",
+      "rows": 9
+    },
+    "sql/val/low/part-000041.parquet": {
+      "bytes": 10394,
+      "sha256": "5741759b21ef9d765db70358aee48838c95db5ad91ea224f3f31ae89346bbd3c",
+      "rows": 14
+    },
+    "sql/val/high/part-000042.parquet": {
+      "bytes": 9411,
+      "sha256": "684aca22fd88602cdf62d621ade8c8a10f1d3436d9fdb47e7b38257517af8386",
+      "rows": 6
+    },
+    "sql/train/medium/part-000042.parquet": {
+      "bytes": 58311,
+      "sha256": "3b7e57a166c8ab9a3770524ede9907caa46831f50d23b12f2810b0875cfcbec4",
+      "rows": 117
+    },
+    "sql/train/low/part-000042.parquet": {
+      "bytes": 43840,
+      "sha256": "803c95f0fdb5dcc3d034f2674d3218bccb5f1bb6195547487f2c13716ba11fdd",
+      "rows": 115
+    },
+    "sql/val/low/part-000042.parquet": {
+      "bytes": 11005,
+      "sha256": "808dd5ea2b3d8b6d2400fad0c511d2429a25fd6f8e6a66c1ffd8a83c533372c7",
+      "rows": 15
+    },
+    "sql/train/high/part-000042.parquet": {
+      "bytes": 73436,
+      "sha256": "d4116bcce619f303970bb044385d138353190ef0d883d3f37e48d94a8568f869",
+      "rows": 115
+    },
+    "sql/val/medium/part-000042.parquet": {
+      "bytes": 10518,
+      "sha256": "749c523ffb44187b164520b8d2165ca6974d358f6fd6cb2161feef9769172cd3",
+      "rows": 11
+    },
+    "sql/train/low/part-000043.parquet": {
+      "bytes": 42559,
+      "sha256": "b8974d81c87432ce2d4246f71f0f9ad1c6e812add25677b74ec1d56d46166e61",
+      "rows": 113
+    },
+    "sql/val/medium/part-000043.parquet": {
+      "bytes": 11062,
+      "sha256": "296bf193a33d8b6eff843799ab73b6587ac3855a42419bc2c58f5fd58d35e740",
+      "rows": 11
+    },
+    "sql/train/medium/part-000043.parquet": {
+      "bytes": 59650,
+      "sha256": "f10e5ab51f83c57233388e8c098ea4131cbcab1fafd3297a825452f9859ad611",
+      "rows": 126
+    },
+    "sql/train/high/part-000043.parquet": {
+      "bytes": 75064,
+      "sha256": "4c5e4745527359bc7250599d2356eec2ffa7e0e1c3182ec30a34b893c3032109",
+      "rows": 118
+    },
+    "sql/val/low/part-000043.parquet": {
+      "bytes": 8672,
+      "sha256": "9838b574fc1a50f1046a8d3dd1f95fdc243aec75d1693696b18de488dd1b23d8",
+      "rows": 10
+    },
+    "sql/val/high/part-000043.parquet": {
+      "bytes": 10456,
+      "sha256": "66e4aa538eb9b2a0653fda4fcaf913f2520ef110330af6051ca33c4059d52f77",
+      "rows": 8
+    },
+    "sql/val/high/part-000044.parquet": {
+      "bytes": 9380,
+      "sha256": "f099b75f6cefe967d6cd594c016597ef6dfaaf9295fcdd252d4218ea5309c4fb",
+      "rows": 6
+    },
+    "sql/train/medium/part-000044.parquet": {
+      "bytes": 58224,
+      "sha256": "aa8d09a4d42e1e529aa8ff3eeb23d6b8a1709f5af8a1591b10e4f7ac2209a597",
+      "rows": 118
+    },
+    "sql/val/medium/part-000044.parquet": {
+      "bytes": 9135,
+      "sha256": "f89cf0ff6fb9104f0e6641d4c37609c0615e2fde5bd5c309c2632a0cfccad129",
+      "rows": 8
+    },
+    "sql/train/low/part-000044.parquet": {
+      "bytes": 44983,
+      "sha256": "e41dd073610c4daa9e391afb39e048adb30a0b55b9ebe1849891dfc4a9189f04",
+      "rows": 124
+    },
+    "sql/train/high/part-000044.parquet": {
+      "bytes": 72908,
+      "sha256": "efd59293cea74614c4e855794115eb0d3527f390f22134568e953d477d9ea68e",
+      "rows": 116
+    },
+    "sql/val/low/part-000044.parquet": {
+      "bytes": 12128,
+      "sha256": "5b94fc1a0d43ea31f5dc91fd47091b7434d6d4de6f5b0039e02630fe6d588267",
+      "rows": 19
+    },
+    "sql/train/low/part-000045.parquet": {
+      "bytes": 44310,
+      "sha256": "88541d80e4345679d26e1004d25deb23badb24c63f8f3647e4c125bc62218aac",
+      "rows": 118
+    },
+    "sql/train/high/part-000045.parquet": {
+      "bytes": 77995,
+      "sha256": "5fedc8244b2d12f33f4a69f36921203c6f3e60afc7bb626c96c5128c5e9d9c56",
+      "rows": 126
+    },
+    "sql/val/low/part-000045.parquet": {
+      "bytes": 10711,
+      "sha256": "d63bc4487b05eee7429762dda2693bc19f476f92e8727f46b8e0a947112dd661",
+      "rows": 15
+    },
+    "sql/train/medium/part-000045.parquet": {
+      "bytes": 53254,
+      "sha256": "9673ea33488127ada001178dc7f8b125c05b403fff2e1e12ceb44690dde5e2fd",
+      "rows": 108
+    },
+    "sql/val/medium/part-000045.parquet": {
+      "bytes": 10297,
+      "sha256": "13fd54b385d3914d8f4fccaba1c47203a112d23768f6e47f8fc499bc86bd56db",
+      "rows": 10
+    },
+    "sql/val/high/part-000045.parquet": {
+      "bytes": 7137,
+      "sha256": "9a92f667733d9b45875fc32ffb34a63e4ef64c56ee4d094448c93b9f9bba3c47",
+      "rows": 4
+    },
+    "sql/train/high/part-000046.parquet": {
+      "bytes": 72474,
+      "sha256": "5b1e11fba42118771c6696371247acaa3ae9ca3c6a5744100e0132966be72cb6",
+      "rows": 121
+    },
+    "sql/train/low/part-000046.parquet": {
+      "bytes": 40427,
+      "sha256": "27c65862f8961b5c9efdae3ddd8a1d5f8acc1b8149024a435cc2851a56cce0a7",
+      "rows": 108
+    },
+    "sql/train/medium/part-000046.parquet": {
+      "bytes": 63470,
+      "sha256": "e0e67d57519f34343cab9ab748660053481ad3fd940ffa799929f464d3bcff86",
+      "rows": 128
+    },
+    "sql/val/low/part-000046.parquet": {
+      "bytes": 9429,
+      "sha256": "8e3a9de949f60a498dbdd5fb23b9bc8caba049d7c5267feba4fa4b5167d91b3d",
+      "rows": 12
+    },
+    "sql/val/medium/part-000046.parquet": {
+      "bytes": 10206,
+      "sha256": "bd4e421be833f5e7836a3acfbb94af352d497b0ef9090b01ffcfb042c8cdf5f3",
+      "rows": 10
+    },
+    "sql/val/high/part-000046.parquet": {
+      "bytes": 6604,
+      "sha256": "d4189ef926a79c85a0d90026ab652e927879a344b008537a97064a625c71634a",
+      "rows": 3
+    },
+    "sql/train/medium/part-000047.parquet": {
+      "bytes": 54659,
+      "sha256": "c78625121a634210691f40100d38d2d6b811f2ef059209bb520663b4df347e78",
+      "rows": 112
+    },
+    "sql/train/low/part-000047.parquet": {
+      "bytes": 45911,
+      "sha256": "305986103386242bae2109ed017dc7e37db89345587df5fd076ad3efe0e325f0",
+      "rows": 124
+    },
+    "sql/train/high/part-000047.parquet": {
+      "bytes": 71150,
+      "sha256": "c61ba2273e9427fe3f5c7286bbd31317c2dcdf76caa83d58571bfb393295b90c",
+      "rows": 122
+    },
+    "sql/val/low/part-000047.parquet": {
+      "bytes": 11900,
+      "sha256": "49b1e51d6685e47df46c00d6466af3f0fbf5f75ca2b6a1a185a722a53a00ef24",
+      "rows": 19
+    },
+    "sql/val/high/part-000047.parquet": {
+      "bytes": 7153,
+      "sha256": "a2ac7ed6d9aaa908c760e4df09e7a68463d02e4b47af7e3180b969f8f9e7f5bc",
+      "rows": 4
+    },
+    "sql/val/medium/part-000047.parquet": {
+      "bytes": 6910,
+      "sha256": "0279adea44e4ee00061a5dbe9323cd61b1c3c382c6ba2462c4f9806518c3e0a3",
+      "rows": 4
+    },
+    "sql/train/medium/part-000048.parquet": {
+      "bytes": 67374,
+      "sha256": "0aca695e4ebe75543cc75e300bcb63f27db1aa5e32af5ae92e34ef6f5294d84e",
+      "rows": 139
+    },
+    "sql/train/low/part-000048.parquet": {
+      "bytes": 40177,
+      "sha256": "41a98482ff4cd02db3ce7349ecf59f349089df9b567f35edeaa0dc6bb7f8f2e4",
+      "rows": 107
+    },
+    "sql/train/high/part-000048.parquet": {
+      "bytes": 77978,
+      "sha256": "e2e12646c0faad09a601d8e5767360026b149495dbf6d503211aa0284fb35141",
+      "rows": 119
+    },
+    "sql/val/low/part-000048.parquet": {
+      "bytes": 10325,
+      "sha256": "25717bcb0e6d51bbcb37e67b6bdd199a4a8d4fe17fc3a4d1b534d34c179a674a",
+      "rows": 13
+    },
+    "sql/val/high/part-000048.parquet": {
+      "bytes": 7345,
+      "sha256": "4854d8ede3e999ffe29ab7e1967531593d837ca0d6d1468db4d2db39ae187e67",
+      "rows": 4
+    },
+    "sql/val/medium/part-000048.parquet": {
+      "bytes": 10778,
+      "sha256": "7db232f2008365b5bc86cca5026eead87a364f82061d45bdcb3589ef9529ebf3",
+      "rows": 11
+    },
+    "sql/train/high/part-000049.parquet": {
+      "bytes": 75097,
+      "sha256": "c70b36e81c457558ce7077c5366bcc2a179e12ef9e36af5e03fd47396ce8f1dc",
+      "rows": 116
+    },
+    "sql/train/medium/part-000049.parquet": {
+      "bytes": 58369,
+      "sha256": "61fc41a38fc77cdf17e7a97917fccd47a73f6100a1ea775d0afa7c74f139d3b7",
+      "rows": 118
+    },
+    "sql/train/low/part-000049.parquet": {
+      "bytes": 44168,
+      "sha256": "7efb171b2b2aed50ff59d601286ebefedecaec2fa3b8584ba27142407cd2eda5",
+      "rows": 120
+    },
+    "sql/val/low/part-000049.parquet": {
+      "bytes": 8736,
+      "sha256": "6bdcec0f67d8bf547185723a6de8fc6b891eb1870b820e4e08dbeea58e78ed88",
+      "rows": 10
+    },
+    "sql/val/medium/part-000049.parquet": {
+      "bytes": 9860,
+      "sha256": "5bbe470ef20662d2e687f107d8154290ec190da5895984af34c85985f5542947",
+      "rows": 9
+    },
+    "sql/val/high/part-000049.parquet": {
+      "bytes": 9569,
+      "sha256": "2bd6ed253c42b7a2ffe03ffffaf7af216299b5217f18f5c9ec55049c72c95796",
+      "rows": 7
+    },
+    "sql/train/high/part-000050.parquet": {
+      "bytes": 68893,
+      "sha256": "af9fb109f9465c18d68f38f9ab0586f29e604bd2d9f2de05dc34da4081d06147",
+      "rows": 109
+    },
+    "sql/train/medium/part-000050.parquet": {
+      "bytes": 64435,
+      "sha256": "c8fad4397698a52918a7c436891b335453c1ad18e17e72b2daf9ee2928f00255",
+      "rows": 131
+    },
+    "sql/train/low/part-000050.parquet": {
+      "bytes": 45265,
+      "sha256": "6fdb2c5ec2dda28fe8a3230d3a271b6ff5f2dc797df9dd7213028182799f1a82",
+      "rows": 121
+    },
+    "sql/val/medium/part-000050.parquet": {
+      "bytes": 10870,
+      "sha256": "6a1a99aee5c5ba22b90a4a5aa1bc98c26e3360d9af43caf58baeff1917968bde",
+      "rows": 12
+    },
+    "sql/val/low/part-000050.parquet": {
+      "bytes": 9918,
+      "sha256": "df5abd0994e0df66a3c8ca80e9971c807341de3de2bdae4e2b6cbca5606f68bb",
+      "rows": 14
+    },
+    "sql/val/high/part-000050.parquet": {
+      "bytes": 6913,
+      "sha256": "6dbf9f0e3238e45e762f67f2e1cf91a7acc83128c78fc1c7d518c73690291360",
+      "rows": 3
+    },
+    "sql/train/low/part-000051.parquet": {
+      "bytes": 42120,
+      "sha256": "56eb1996adf7ac829edad650bb3057e15697bff015bed6f320c9ada512125cec",
+      "rows": 109
+    },
+    "sql/train/high/part-000051.parquet": {
+      "bytes": 72753,
+      "sha256": "44d9c06aa519bdaad3f2b608ba4f0dacd8469c95dba6a505e05bd64e105ecf50",
+      "rows": 122
+    },
+    "sql/train/medium/part-000051.parquet": {
+      "bytes": 55239,
+      "sha256": "20b9c5fec0ee9a07f21c7cbac72d311048dc34ca4b542900dcb2445a595e0677",
+      "rows": 112
+    },
+    "sql/val/high/part-000051.parquet": {
+      "bytes": 10421,
+      "sha256": "16850fd18c763be4ca07aa3fa9324e9f1d03b0bfc40fd92f39a09ed7cb7fa060",
+      "rows": 8
+    },
+    "sql/val/medium/part-000051.parquet": {
+      "bytes": 11745,
+      "sha256": "78f8b2f346760486d22dff469fe4c21ce0f661a443cfce8444c4ecf1f1e7d9b1",
+      "rows": 13
+    },
+    "sql/val/low/part-000051.parquet": {
+      "bytes": 11105,
+      "sha256": "773f497b5a026936816c89006d3d65de55acb5afc10d2eb37ce41ad06f7c5dbf",
+      "rows": 15
+    },
+    "sql/train/medium/part-000052.parquet": {
+      "bytes": 59173,
+      "sha256": "f34b0aa289fb82bb4232e4a18f589fb1483cf7974240dfcb40be10edff336a32",
+      "rows": 120
+    },
+    "sql/train/high/part-000052.parquet": {
+      "bytes": 71171,
+      "sha256": "c27f0f8dc15c7132322e39f543ce45111d42968ebfad068939de25122781c562",
+      "rows": 115
+    },
+    "sql/train/low/part-000052.parquet": {
+      "bytes": 44590,
+      "sha256": "43dd9f30f7c8d88079d2890bcdc5e86a2e1b2e1cb6a230a1ee6043f8fee35e4a",
+      "rows": 118
+    },
+    "sql/val/high/part-000052.parquet": {
+      "bytes": 12159,
+      "sha256": "42da5a8977aee9639cb493ad564dd16959fa7299c6b69ec22786499acfa21249",
+      "rows": 10
+    },
+    "sql/val/medium/part-000052.parquet": {
+      "bytes": 7327,
+      "sha256": "7b3e2f5540a6ff2fd02755d9653fa1292c815570d5f7e3bd7d5f740782af5cde",
+      "rows": 6
+    },
+    "sql/val/low/part-000052.parquet": {
+      "bytes": 8564,
+      "sha256": "3ad0c224986ea9407b66d61c6bc74946524d461943337939c6c652241dc71dfc",
+      "rows": 10
+    },
+    "sql/train/high/part-000053.parquet": {
+      "bytes": 71636,
+      "sha256": "8f1417b89bfda2f538f132d3708f836a5de6117942165a3beb584e4dd1481475",
+      "rows": 112
+    },
+    "sql/train/medium/part-000053.parquet": {
+      "bytes": 54430,
+      "sha256": "eda76b8a4f04713bbe21c950b62ede5fb39e2d00ba7f6cd811035b6740ab6e3c",
+      "rows": 111
+    },
+    "sql/val/high/part-000053.parquet": {
+      "bytes": 9872,
+      "sha256": "2c88b0ef6df378a1bd4c0aadfa401df46762eabba35becc993ef676bc0139d3f",
+      "rows": 7
+    },
+    "sql/val/low/part-000053.parquet": {
+      "bytes": 10777,
+      "sha256": "b153525622454109817e389787fc857c63a7e82fe8655fde3d8e49d12a4377c6",
+      "rows": 14
+    },
+    "sql/train/low/part-000053.parquet": {
+      "bytes": 48635,
+      "sha256": "61fa0f0b81d2b0ff28eaa75001c0b1f8dd4b19c92148bdb58a82e7ed2e508b68",
+      "rows": 129
+    },
+    "sql/val/medium/part-000053.parquet": {
+      "bytes": 9280,
+      "sha256": "80e624fd996efbe750e5cad52fef6b265675ed8fb94bd199b5256d90362ca9a0",
+      "rows": 9
+    },
+    "sql/train/medium/part-000054.parquet": {
+      "bytes": 58379,
+      "sha256": "c0e4c6b89e4b42011956353f51ab0b1fbf1cc239ac116fe2083105b22c8ebfcb",
+      "rows": 118
+    },
+    "sql/train/low/part-000054.parquet": {
+      "bytes": 46185,
+      "sha256": "6674005f6b3ba6f9978ab3c7ef3708c3196a52591fa79ee218d8588cf8e17fbc",
+      "rows": 124
+    },
+    "sql/train/high/part-000054.parquet": {
+      "bytes": 70426,
+      "sha256": "903ed5529f6831aaaf6e10407fe506da564d4d6964beaabc5da83a0f7c35561d",
+      "rows": 120
+    },
+    "sql/val/low/part-000054.parquet": {
+      "bytes": 9751,
+      "sha256": "2e6b379ded28b2de5830dd6385ea59a27e9a6abd69281a7633ceec990015a4b9",
+      "rows": 13
+    },
+    "sql/val/high/part-000054.parquet": {
+      "bytes": 6885,
+      "sha256": "fd8a9c3ead2aa197590a301ad56d8ceaafb7cff1057a70a93927c205b62f4d13",
+      "rows": 3
+    },
+    "sql/val/medium/part-000054.parquet": {
+      "bytes": 7641,
+      "sha256": "ea274ee67cb535c1aa87fd63f29037f47bd7724390db672e16af91c51e87783e",
+      "rows": 6
+    },
+    "sql/train/low/part-000055.parquet": {
+      "bytes": 45806,
+      "sha256": "5f1b69b53487cd15ac9003827bbebb671e9912e22342c3a6432ca08f97356053",
+      "rows": 122
+    },
+    "sql/train/medium/part-000055.parquet": {
+      "bytes": 55552,
+      "sha256": "79f5f30b132247fb3c58c068f690c5d112ae0fcdeba5bd003a752632d0bf494a",
+      "rows": 114
+    },
+    "sql/val/low/part-000055.parquet": {
+      "bytes": 7521,
+      "sha256": "a4b1714fe4f12dba183f13e6d0057fb800fe6b940d202d93de177b01a0823ad1",
+      "rows": 7
+    },
+    "sql/train/high/part-000055.parquet": {
+      "bytes": 77951,
+      "sha256": "cd57968fb18b0ab03a43e50d0ed18eeb16d64cf2de03e435734be0dbeb3ddc26",
+      "rows": 124
+    },
+    "sql/val/medium/part-000055.parquet": {
+      "bytes": 8123,
+      "sha256": "79ff160e7bdbb8b30ee9a13a5a191c7529ba02a2cbedcd8ab2c83d298756aa41",
+      "rows": 6
+    },
+    "sql/val/high/part-000055.parquet": {
+      "bytes": 9574,
+      "sha256": "378955209f146438c5a2037eea65d797a23a16ae9c3315d0052fe99cbbe3f340",
+      "rows": 7
+    },
+    "sql/train/low/part-000056.parquet": {
+      "bytes": 47729,
+      "sha256": "f4e0f357a2f26a909940e6d3283fd0a4ad15752971ca10065206aae5bcfb70bb",
+      "rows": 127
+    },
+    "sql/train/high/part-000056.parquet": {
+      "bytes": 71855,
+      "sha256": "b4dfa5bbdf37da6ec57e6c58e54f03a861611562de687ed1852bdb80ba43861c",
+      "rows": 121
+    },
+    "sql/train/medium/part-000056.parquet": {
+      "bytes": 60217,
+      "sha256": "a9bf3f12b2ad0f56a8c3dfef3fce007508a1daa9b00d82ad770aea81cf2c5b91",
+      "rows": 119
+    },
+    "sql/val/medium/part-000056.parquet": {
+      "bytes": 7383,
+      "sha256": "a055e3bbfbd38b95e9fc1c8256b50e06618aaec34c95a8e92a44758e53f92718",
+      "rows": 5
+    },
+    "sql/val/low/part-000056.parquet": {
+      "bytes": 8430,
+      "sha256": "ba484fe0b5e6ac5213bf3dc024a60ced3603f99395523c50ce9e0d6eb177ac24",
+      "rows": 9
+    },
+    "sql/val/high/part-000056.parquet": {
+      "bytes": 6221,
+      "sha256": "82080a2724acbc541b93c1d8c5f7564d8e7a789ed2542ed5882a4246d54d24cc",
+      "rows": 2
+    },
+    "sql/train/high/part-000057.parquet": {
+      "bytes": 76004,
+      "sha256": "6b585ce36acd099dce8e9e399d0ff8b9dde93b302e0c8454d2039f99279cf535",
+      "rows": 126
+    },
+    "sql/train/low/part-000057.parquet": {
+      "bytes": 43713,
+      "sha256": "d6a8531c4b5e2b8c78b3faf1af70390e11ca0cb6c3d22aa3c56ee0f43559b188",
+      "rows": 114
+    },
+    "sql/train/medium/part-000057.parquet": {
+      "bytes": 57856,
+      "sha256": "7ec0f224f5b866568d6d4054e22462eda5a3f24439f7e7f5f5d9f164762730de",
+      "rows": 116
+    },
+    "sql/val/low/part-000057.parquet": {
+      "bytes": 9274,
+      "sha256": "712590e4be0d2a1d779a44fcd41d3296edcc44e9fcb840bf07dba0276354a2a0",
+      "rows": 11
+    },
+    "sql/val/medium/part-000057.parquet": {
+      "bytes": 11382,
+      "sha256": "c9ece8090122a1c8e3c01e89c2e9702d2a2ea9993e97183d1dde782a1ce439ff",
+      "rows": 12
+    },
+    "sql/val/high/part-000057.parquet": {
+      "bytes": 7365,
+      "sha256": "a1fb785e20d31fe06fbba4c53d60823d513a53f349107a3add29a06a6460f48a",
+      "rows": 4
+    },
+    "sql/train/low/part-000058.parquet": {
+      "bytes": 42640,
+      "sha256": "4f6d689b424b713e709cba22cc60b9ec8438f2803b36d0d0f5abe7f295668e0d",
+      "rows": 116
+    },
+    "sql/train/high/part-000058.parquet": {
+      "bytes": 70069,
+      "sha256": "d483ddbeb6492914f31dfe6058bd09784e67a3d2e5a48f849c7895371c84595c",
+      "rows": 116
+    },
+    "sql/train/medium/part-000058.parquet": {
+      "bytes": 60199,
+      "sha256": "970a2cad077ccc55cdda8a86660fb5cf4fd1e239a73b0c154c853e2b0ee6af6f",
+      "rows": 126
+    },
+    "sql/val/medium/part-000058.parquet": {
+      "bytes": 9642,
+      "sha256": "d2649b3dba8744aacec4bfff0e45fa23c82cd953fbb7aa964a45e99a0b27d2db",
+      "rows": 8
+    },
+    "sql/val/high/part-000058.parquet": {
+      "bytes": 9942,
+      "sha256": "0ef13a611dedb71456896bdf324d4d1c125cd35acd157da47a7b16889d275c03",
+      "rows": 8
+    },
+    "sql/val/low/part-000058.parquet": {
+      "bytes": 7819,
+      "sha256": "9245a4db7d0afc906b54d4cfa5abe721c8f821c777a3632ca912356434bbb6ed",
+      "rows": 9
+    },
+    "sql/train/high/part-000059.parquet": {
+      "bytes": 74859,
+      "sha256": "3fca349ce58d59adcea6ce2f68b38db66567979813a0520d98e64cb37ca678be",
+      "rows": 117
+    },
+    "sql/val/low/part-000059.parquet": {
+      "bytes": 10541,
+      "sha256": "2fe13bd53c2987bf5f82188af003e2e3d706545d6b83beacd1b50cf8db2ff33c",
+      "rows": 14
+    },
+    "sql/train/low/part-000059.parquet": {
+      "bytes": 47158,
+      "sha256": "36c408849896a92e8dabc4ee3abc9c9244c6cc38a4d57e47d2e9921565c10743",
+      "rows": 128
+    },
+    "sql/train/medium/part-000059.parquet": {
+      "bytes": 54970,
+      "sha256": "735629494bbc299143b3ce46506fc0e25692c0d21e377238942841d8c94ffafe",
+      "rows": 112
+    },
+    "sql/val/medium/part-000059.parquet": {
+      "bytes": 12211,
+      "sha256": "8cbb050dec6aefedf2360375c8ef3f605d84c3ea3a185d03ae04017ccf7cdaa4",
+      "rows": 14
+    },
+    "sql/val/high/part-000059.parquet": {
+      "bytes": 9658,
+      "sha256": "055fd1d1bddbd358f9791b93ef7e78458ae6d8abf7c4386cc32bbbb9cb8ab5fe",
+      "rows": 6
+    },
+    "sql/train/low/part-000060.parquet": {
+      "bytes": 43959,
+      "sha256": "be67724f682019dc3584c525767296b7e808431354f9a077e6520e33444a3ce1",
+      "rows": 120
+    },
+    "sql/val/low/part-000060.parquet": {
+      "bytes": 7033,
+      "sha256": "89c083b3d47892d786bd89e51164a1d738dfbe1ddabe56b3a25b7dcd99923224",
+      "rows": 6
+    },
+    "sql/train/medium/part-000060.parquet": {
+      "bytes": 59991,
+      "sha256": "c97284dcf49a05ed15274f93fa3e481d6cb59e93769b87dcb25d60adcd27c37d",
+      "rows": 123
+    },
+    "sql/train/high/part-000060.parquet": {
+      "bytes": 73898,
+      "sha256": "06286b1d62af8df64264b18248b35344559c1eace87a9070ac3e9a3f5c10c0bf",
+      "rows": 118
+    },
+    "sql/val/high/part-000060.parquet": {
+      "bytes": 8792,
+      "sha256": "3ea3950fb3a1cdc732694b9bae77989f64014b60b4a0800f57d4b29f4a53f59f",
+      "rows": 5
+    },
+    "sql/val/medium/part-000060.parquet": {
+      "bytes": 10144,
+      "sha256": "7215d3142b0b73a404db722ff4cffd220c64eca283f4f6cd9d2ef20bb55f51b5",
+      "rows": 10
+    },
+    "sql/train/high/part-000061.parquet": {
+      "bytes": 75141,
+      "sha256": "55ab91a0f32e3c0a83798e0c52d24aa2850cdcf92ad6f0f18599d5083f7563a8",
+      "rows": 124
+    },
+    "sql/train/low/part-000061.parquet": {
+      "bytes": 44735,
+      "sha256": "05a6dba99da5a3348e09818fa934a6fb18b17bc9013116bf7c2b841be4c8cf7d",
+      "rows": 118
+    },
+    "sql/val/medium/part-000061.parquet": {
+      "bytes": 8902,
+      "sha256": "5e452a7361ec0f8fa345bbd9312b910cf7fc4b4f6406e82dc2e6995a11baf314",
+      "rows": 7
+    },
+    "sql/train/medium/part-000061.parquet": {
+      "bytes": 56452,
+      "sha256": "39ff062958298cd29f9102cf71627a0bcbb80d434a780a56ac391e2093130f2c",
+      "rows": 118
+    },
+    "sql/val/high/part-000061.parquet": {
+      "bytes": 10450,
+      "sha256": "76bf7b6ef6a53938ee656ff2bf0754ba7c1cb868df9c87cb63e61874f98039d1",
+      "rows": 8
+    },
+    "sql/val/low/part-000061.parquet": {
+      "bytes": 7938,
+      "sha256": "ee40e0bb2649a29ccf5093d14d0d146b0c35644ca6a206ba75b59e453a6b5b4a",
+      "rows": 9
+    },
+    "sql/train/medium/part-000062.parquet": {
+      "bytes": 55642,
+      "sha256": "424e907c5e7136f4149dcde7cb0aa44b863e84109491b957b5ff7d1b81ca4a1b",
+      "rows": 114
+    },
+    "sql/train/low/part-000062.parquet": {
+      "bytes": 36860,
+      "sha256": "91d1c031cd135eee1a77ca67faf4b8246691e3e3fcc12f333556fcd632e29dde",
+      "rows": 95
+    },
+    "sql/val/low/part-000062.parquet": {
+      "bytes": 7776,
+      "sha256": "e75f0f44c7a5bdc9e57cfb95da180cebbd5b47007acba5e8d8bbd83a71f3a1f2",
+      "rows": 9
+    },
+    "sql/train/high/part-000062.parquet": {
+      "bytes": 81336,
+      "sha256": "c4cc3b6d7e2db6369bb7243639a4cd5fe8d8a8b5e4a4d88c9acd793710f8c68f",
+      "rows": 142
+    },
+    "sql/val/high/part-000062.parquet": {
+      "bytes": 14498,
+      "sha256": "61df15aea1419fd2767f336f9bf9b9ed53448bc37f2bbcbbfb81cf69ff05ac3d",
+      "rows": 16
+    },
+    "sql/val/medium/part-000062.parquet": {
+      "bytes": 8981,
+      "sha256": "8792075f477d3cd6825ca1a6a1202a7002161f45cbd7e9cab0b26f272af8320a",
+      "rows": 8
+    },
+    "sql/train/low/part-000063.parquet": {
+      "bytes": 47104,
+      "sha256": "e48299c73ec6d9f2512c648c1bbbee1355bedb81e0cde74fee2f318a82fc56a7",
+      "rows": 130
+    },
+    "sql/train/medium/part-000063.parquet": {
+      "bytes": 61071,
+      "sha256": "5850b6468fe22068841b5035ca12db63c327410b441db621b3be2899a7347457",
+      "rows": 123
+    },
+    "sql/val/high/part-000063.parquet": {
+      "bytes": 9230,
+      "sha256": "a43c3ff7963b54a90998a0ce65d069fc51569e19b9941f1e20374d75bbca1c8d",
+      "rows": 7
+    },
+    "sql/train/high/part-000063.parquet": {
+      "bytes": 68709,
+      "sha256": "f1856ea0e2b44a0e02cabc7b360ed3fc7b72b3c1119fcf6aa2b8a90e05304613",
+      "rows": 108
+    },
+    "sql/val/low/part-000063.parquet": {
+      "bytes": 9359,
+      "sha256": "123e621a9e549cd01b9f954d68fd489ac40497ab45949c6bb9748e0a0fec169d",
+      "rows": 11
+    },
+    "sql/val/medium/part-000063.parquet": {
+      "bytes": 9434,
+      "sha256": "d458ed9a5f88c27b20f51fe9aa0fe5122e0051790ad2df34b9c93371d1c4b93a",
+      "rows": 9
+    },
+    "sql/train/high/part-000064.parquet": {
+      "bytes": 77908,
+      "sha256": "39322266af9550f459cfd325d5a32fff6d188c2a3cb69aefe3c4934a6d1f18aa",
+      "rows": 133
+    },
+    "sql/train/medium/part-000064.parquet": {
+      "bytes": 53194,
+      "sha256": "4032b666239ef2531d194e9e234807b77dbfd30756e57be7ca5dec9a3ad05b26",
+      "rows": 105
+    },
+    "sql/val/medium/part-000064.parquet": {
+      "bytes": 11527,
+      "sha256": "1ab282bdcf59e2b5f5478dc5ab194a43663a3e5b29225c262f59a6db4354dc66",
+      "rows": 13
+    },
+    "sql/train/low/part-000064.parquet": {
+      "bytes": 43293,
+      "sha256": "2296ce701a6786ac1be51c4f8677a028af256b3799ba88ed023b4f377c0a94d9",
+      "rows": 119
+    },
+    "sql/val/high/part-000064.parquet": {
+      "bytes": 10891,
+      "sha256": "999da7ba16366ad313b8d8fb2e25504123afcc3c9a8fa284b4fc34bfc0432783",
+      "rows": 9
+    },
+    "sql/val/low/part-000064.parquet": {
+      "bytes": 11160,
+      "sha256": "0271c7688850fec9525b80da3c3af2c821c6e8ac392bb2649fa13db86374f9bc",
+      "rows": 16
+    },
+    "sql/val/medium/part-000065.parquet": {
+      "bytes": 12061,
+      "sha256": "9bff9862e7addeea2b270c9ecfd213f6a0cdc450f805a5881f1d3c3c1c7b6b68",
+      "rows": 13
+    },
+    "sql/train/low/part-000065.parquet": {
+      "bytes": 42081,
+      "sha256": "8869c4ede3f2e2e41af1cbb631d5bbb2e7ad06164e3e4dafce9b136ff7ee8c38",
+      "rows": 112
+    },
+    "sql/train/medium/part-000065.parquet": {
+      "bytes": 54412,
+      "sha256": "085a44513897d801d9fd151df7719c9aa8d092ec38bd84b7d20ea6e005279563",
+      "rows": 111
+    },
+    "sql/train/high/part-000065.parquet": {
+      "bytes": 74709,
+      "sha256": "1891826727366b02b69f81df50e5f04e4aeb213201cb1b7fb2f1b4caf12bf97c",
+      "rows": 125
+    },
+    "sql/val/high/part-000065.parquet": {
+      "bytes": 13080,
+      "sha256": "71dd9828548f3c64d9ac8e32bd0315f0c5f4c1b27e0b51356ecbab43f1637f19",
+      "rows": 13
+    },
+    "sql/val/low/part-000065.parquet": {
+      "bytes": 9781,
+      "sha256": "8b04d8c48d029be253504f5f31ef5b9a9666575d2ee974bd2923b655324947d2",
+      "rows": 11
+    },
+    "sql/train/low/part-000066.parquet": {
+      "bytes": 44299,
+      "sha256": "2d29f653bd09f8a65d1a349489fb4d7897300f3c54c411193867e2e3e68e1e92",
+      "rows": 119
+    },
+    "sql/train/high/part-000066.parquet": {
+      "bytes": 76071,
+      "sha256": "cc6972b45175e6cb82c952e4444e81cac296ce60003f69e170711b885335d2f7",
+      "rows": 127
+    },
+    "sql/train/medium/part-000066.parquet": {
+      "bytes": 58111,
+      "sha256": "dfdc0ec727f0bb3e7229a9305dabb70ad8d0c5663a94dfb00ce9273b2451b569",
+      "rows": 121
+    },
+    "sql/val/low/part-000066.parquet": {
+      "bytes": 9451,
+      "sha256": "76bf17107440126e409ebe5d789e67abacf49c222cad36bfffa3a1bca6e87f5b",
+      "rows": 10
+    },
+    "sql/val/medium/part-000066.parquet": {
+      "bytes": 10651,
+      "sha256": "c195909e1c00a331b1869711a1550893abb211f26f3670be32fc94bd4c0bc3e5",
+      "rows": 10
+    },
+    "sql/val/high/part-000066.parquet": {
+      "bytes": 6514,
+      "sha256": "46d115a6b4ae6fd7fa5a5da68f8217e07dae08975c6cf3bee9e9682f71dceca9",
+      "rows": 3
+    },
+    "sql/train/low/part-000067.parquet": {
+      "bytes": 46605,
+      "sha256": "c7b7eb13051b0d266843d2d86c278680c1a1c2a46dc3d4c163bcd06eb5777cfd",
+      "rows": 126
+    },
+    "sql/train/medium/part-000067.parquet": {
+      "bytes": 57919,
+      "sha256": "61f83b71be01d5b993ddfbd68daefe97ae94292fecb62373fb08838121f4f15c",
+      "rows": 120
+    },
+    "sql/train/high/part-000067.parquet": {
+      "bytes": 69179,
+      "sha256": "6d4889f75df65e53ffde2b923f92908a310964aed5373fac08cc9ac3edf78c79",
+      "rows": 113
+    },
+    "sql/val/low/part-000067.parquet": {
+      "bytes": 11411,
+      "sha256": "6fc21276224de0d87fe50e7e570b1dd06a994d601183704391f17ac7be279e7b",
+      "rows": 18
+    },
+    "sql/val/high/part-000067.parquet": {
+      "bytes": 8635,
+      "sha256": "1dae8c13e74f1e968f4f8420c796dcd9bf9d055240e23e37c2b241c3e9f35c15",
+      "rows": 5
+    },
+    "sql/val/medium/part-000067.parquet": {
+      "bytes": 8677,
+      "sha256": "35fbbf4ff0c90723e803bd29aece4015280a3aaa15848cb8acad4679e342ad90",
+      "rows": 7
+    },
+    "sql/train/high/part-000068.parquet": {
+      "bytes": 69140,
+      "sha256": "9a6ea06eb06fd35f45746ce6d0478c016046eda87e8eb507e8869da763c1b056",
+      "rows": 105
+    },
+    "sql/val/medium/part-000068.parquet": {
+      "bytes": 11868,
+      "sha256": "0db96f6ad7616b09fb8bb9595ed122fba74b005769ba8670d1b66d2b1acba5e1",
+      "rows": 13
+    },
+    "sql/train/medium/part-000068.parquet": {
+      "bytes": 58366,
+      "sha256": "a29d83045d085dccf25ad46a87b3f253fbbbfda049b0e42dcfc66582ccbd2cb7",
+      "rows": 120
+    },
+    "sql/train/low/part-000068.parquet": {
+      "bytes": 47532,
+      "sha256": "33358841f8f1e2327fd5bed0c532d1b27c0e2a0878bad614eee64c3215f2b25e",
+      "rows": 127
+    },
+    "sql/val/low/part-000068.parquet": {
+      "bytes": 9852,
+      "sha256": "7ffc4ae38b8adc059894515593d2b83c2849e74c96731858b0f5e16cb7adef24",
+      "rows": 14
+    },
+    "sql/val/high/part-000068.parquet": {
+      "bytes": 8486,
+      "sha256": "77a4ffdf5e30c4c2c73760009905b4e1a4dcebfb40095a17be23aa3fcbd08dd1",
+      "rows": 5
+    },
+    "sql/train/high/part-000069.parquet": {
+      "bytes": 72167,
+      "sha256": "312c81c15da32a180e9f0929651fa8583b2979614eb9d756482cb70e4b4bb97d",
+      "rows": 114
+    },
+    "sql/train/low/part-000069.parquet": {
+      "bytes": 43789,
+      "sha256": "cd3fe2f8bb29faadaa4c3390216f974d6868a9e2571d0af3afc671a55657c7fd",
+      "rows": 120
+    },
+    "sql/train/medium/part-000069.parquet": {
+      "bytes": 58869,
+      "sha256": "308a5c229cc3d8fd9b128b6ba37dea516c0254f27b4c064e0c31134c292e649f",
+      "rows": 123
+    },
+    "sql/val/low/part-000069.parquet": {
+      "bytes": 10628,
+      "sha256": "732561e6c2f76bc1a1323217edbd87a5773e4b2e6635efb14bf4558e8caaee12",
+      "rows": 15
+    },
+    "sql/val/medium/part-000069.parquet": {
+      "bytes": 8839,
+      "sha256": "1a87109d41cf850b895d322a379d31642bbdb4723f5dee451da456141275414d",
+      "rows": 7
+    },
+    "sql/val/high/part-000069.parquet": {
+      "bytes": 11099,
+      "sha256": "24d6efefe1fa05fafbe46786eb1751deb82da7d0b67284dc34e0e65b5f48dab4",
+      "rows": 10
+    },
+    "sql/train/medium/part-000070.parquet": {
+      "bytes": 58736,
+      "sha256": "541ffa0262d2246f01223d4b03d3b0f677243665029f084bbd2d76424b99f941",
+      "rows": 121
+    },
+    "sql/train/high/part-000070.parquet": {
+      "bytes": 72652,
+      "sha256": "a4f8afc2fd41c5e5c81738d5f90a3bbf4033686f70f052d1c440be8f994f8c6b",
+      "rows": 118
+    },
+    "sql/train/low/part-000070.parquet": {
+      "bytes": 42406,
+      "sha256": "eeb4db68229a7d01e36c6334a7f49e01a5943a9f3135c4e801b9ed9e4d2f8091",
+      "rows": 116
+    },
+    "sql/val/medium/part-000070.parquet": {
+      "bytes": 9907,
+      "sha256": "f2af0688fb49c39cd97667c0d43af3ca149cd2b45fbfb2115d2392ba2e2c582c",
+      "rows": 9
+    },
+    "sql/val/low/part-000070.parquet": {
+      "bytes": 10536,
+      "sha256": "0c13e71f64e01787a28b33eb01b2a682fb81b1fab623daa5576578749293a14f",
+      "rows": 14
+    },
+    "sql/val/high/part-000070.parquet": {
+      "bytes": 9490,
+      "sha256": "9b74cf69c56b5ab9cbfd7844b4266fe268a64eaf29f4e03ec363c4a79b473fa1",
+      "rows": 7
+    },
+    "sql/train/high/part-000071.parquet": {
+      "bytes": 73420,
+      "sha256": "3837c984bf163d5d78bb35522f1e19ec3a960eba401e959137ab37e45139ef52",
+      "rows": 116
+    },
+    "sql/train/medium/part-000071.parquet": {
+      "bytes": 64829,
+      "sha256": "09746485b90d77eeeacc4c339c23befec18ceb493fe247daede6b1afd2697c2d",
+      "rows": 130
+    },
+    "sql/train/low/part-000071.parquet": {
+      "bytes": 46821,
+      "sha256": "2dbec2a7a041b8c30d1eb89678d79d6b1278d153e7035dc23b0f2eee29685801",
+      "rows": 128
+    },
+    "sql/val/low/part-000071.parquet": {
+      "bytes": 6188,
+      "sha256": "aafa835ef86f64fe44f58f5c451b9078533721e8cea78066f3506dae0afcb608",
+      "rows": 4
+    },
+    "sql/val/medium/part-000071.parquet": {
+      "bytes": 10309,
+      "sha256": "56e998ebb52d20f4dd5f856cc5052f617e0c1289da8cb8cb0dd4f92d041235f2",
+      "rows": 10
+    },
+    "sql/val/high/part-000071.parquet": {
+      "bytes": 7341,
+      "sha256": "136a1ca9dc49d3153c62c7a2d0daba8772986aee477edc3a02bc4b431fd163ac",
+      "rows": 4
+    },
+    "sql/train/high/part-000072.parquet": {
+      "bytes": 76700,
+      "sha256": "6465af2e193617ef6cab24a0d522006042ca827dc228623594e4a5c64583744b",
+      "rows": 121
+    },
+    "sql/train/medium/part-000072.parquet": {
+      "bytes": 55418,
+      "sha256": "c109b1750d10fb226a161a90b65b83610f3ac756ff41ba00b2b2ca7f14825537",
+      "rows": 113
+    },
+    "sql/train/low/part-000072.parquet": {
+      "bytes": 43781,
+      "sha256": "297c904c463eb741c63e0697fa301638aad86ddb6a180c49333be7d5b8b503e8",
+      "rows": 120
+    },
+    "sql/val/low/part-000072.parquet": {
+      "bytes": 10407,
+      "sha256": "857549bbe40c46402be92321b40be88a4d2ac58270d7cdc9f06d55243059518b",
+      "rows": 14
+    },
+    "sql/val/high/part-000072.parquet": {
+      "bytes": 8450,
+      "sha256": "aeb54cef81fd7a7025ae8cf9be997ef853ee546039af377b8481f64c4a08872c",
+      "rows": 6
+    },
+    "sql/val/medium/part-000072.parquet": {
+      "bytes": 9953,
+      "sha256": "948f68e4c0881ce0097b06cd79b102797de87c301c6b5b995aac637684a714af",
+      "rows": 10
+    },
+    "sql/train/high/part-000073.parquet": {
+      "bytes": 71955,
+      "sha256": "be36f66e8ed87050d212398bc09b93af73b1f2e80d2bd8ed820a379fbd1d697e",
+      "rows": 113
+    },
+    "sql/train/medium/part-000073.parquet": {
+      "bytes": 64268,
+      "sha256": "48194d5b5ae869e409de8b7c68280a05ea946762408e797f4ef3d4465392662c",
+      "rows": 136
+    },
+    "sql/train/low/part-000073.parquet": {
+      "bytes": 40965,
+      "sha256": "727e6c9e3cb120805074f96086612e02f9e75c9b6aaa5306bec46af97812fb4e",
+      "rows": 110
+    },
+    "sql/val/medium/part-000073.parquet": {
+      "bytes": 10086,
+      "sha256": "f226527cdd4623cbcb7536199ab19bb13946503e74807658fcbdebd6d092de2a",
+      "rows": 10
+    },
+    "sql/val/low/part-000073.parquet": {
+      "bytes": 8113,
+      "sha256": "7fe2658988097dc58d6aa67447a3d3822fa7bbb2fd301f78db3d2bccb97a0764",
+      "rows": 8
+    },
+    "sql/val/high/part-000073.parquet": {
+      "bytes": 9917,
+      "sha256": "21164e738dd44eedd309fd13d7e69bd3e5f4d3a2d0b75b1270df0e4c684b4228",
+      "rows": 7
+    },
+    "sql/val/high/part-000074.parquet": {
+      "bytes": 13513,
+      "sha256": "28721f4fd0243119295e8128f46bfd9406df5eb13857773886d214a56f615b9c",
+      "rows": 11
+    },
+    "sql/train/medium/part-000074.parquet": {
+      "bytes": 59541,
+      "sha256": "1712cadcaef40556b412e7f5e09ad6a129a239106dd87a5f172833f777fcbeae",
+      "rows": 121
+    },
+    "sql/train/high/part-000074.parquet": {
+      "bytes": 77354,
+      "sha256": "0884e4858d5f4a8b045aa6b12b95853679f0a9a8cf4301280d10bc5487829af1",
+      "rows": 117
+    },
+    "sql/train/low/part-000074.parquet": {
+      "bytes": 44420,
+      "sha256": "055d18562b58f74ce04736aa0522e8c38edc839c54087a33fdb163c426b96fc9",
+      "rows": 118
+    },
+    "sql/val/medium/part-000074.parquet": {
+      "bytes": 11551,
+      "sha256": "6ef43577e7c8320b583259b8ad3f6342e81d95226efee445fdafa0f532e0b481",
+      "rows": 12
+    },
+    "sql/val/low/part-000074.parquet": {
+      "bytes": 8297,
+      "sha256": "91e8bb17ca042ba3a71e1ddf343fab5266cdde4c1321e6f83476f1d56d6b9af7",
+      "rows": 8
+    },
+    "sql/train/medium/part-000075.parquet": {
+      "bytes": 52743,
+      "sha256": "33cead3782027a4b2caf8caccb376139e8053b2c8d9fa1d9712d29b165d21c10",
+      "rows": 103
+    },
+    "sql/train/low/part-000075.parquet": {
+      "bytes": 49917,
+      "sha256": "8ccc5e1329300780eaefcaf545e80e9dbfe95ffa6ce33bb83d7c594c9433662e",
+      "rows": 137
+    },
+    "sql/train/high/part-000075.parquet": {
+      "bytes": 71520,
+      "sha256": "1e706928902ed5d7d346130be0c6b72752bc63e6deb4b4cafd2e8d042a3d66c5",
+      "rows": 122
+    },
+    "sql/val/medium/part-000075.parquet": {
+      "bytes": 9750,
+      "sha256": "2747597760e2dc053a9d41afb26841f643c4c1ca007157613511e6d9c558eb05",
+      "rows": 9
+    },
+    "sql/val/low/part-000075.parquet": {
+      "bytes": 10385,
+      "sha256": "aec186e06205896dde75f456b899fe765c8d47bf342182a51552f84b9e574270",
+      "rows": 13
+    },
+    "sql/val/high/part-000075.parquet": {
+      "bytes": 8241,
+      "sha256": "d075cc5b595d7326fb611bb68bb18d48476c45dfe8c4fe4b9d4e49bc2b5a9a39",
+      "rows": 5
+    },
+    "sql/train/medium/part-000076.parquet": {
+      "bytes": 60124,
+      "sha256": "64d78657cf326a8cc8ec0ff31350316cb73136f81a1cb864770cd3e210b41d1b",
+      "rows": 126
+    },
+    "sql/train/low/part-000076.parquet": {
+      "bytes": 38462,
+      "sha256": "a852a73160915f88fa09c52a8e5d26c844c09d3df0ae0e694ce1c14150c4ed1e",
+      "rows": 103
+    },
+    "sql/train/high/part-000076.parquet": {
+      "bytes": 68573,
+      "sha256": "7e9f4c5fbe87d0edfe7303602a1150cffadaea93049f82bf3db709de70e67d6a",
+      "rows": 116
+    },
+    "sql/val/high/part-000076.parquet": {
+      "bytes": 12141,
+      "sha256": "7e471b966982440dfb41cef529d008d7d9f42bad7d495ce5c4458f68f70f5bc7",
+      "rows": 11
+    },
+    "sql/val/medium/part-000076.parquet": {
+      "bytes": 10898,
+      "sha256": "d8f8e8deb7f33980abb81750f70007964daae37d1424847bf2e67e2d8c43dbf7",
+      "rows": 12
+    },
+    "sql/val/low/part-000076.parquet": {
+      "bytes": 10313,
+      "sha256": "15ba00009698c1f1cf129c4ac8c3705c8c5f9ff249f3a0fd1aa3a2411837a13f",
+      "rows": 14
+    },
+    "sql/val/medium/part-000077.parquet": {
+      "bytes": 9478,
+      "sha256": "96d77a3127b202dc392094e247ebd4c22d33a74fa6aac580315a7a832ad351af",
+      "rows": 8
+    },
+    "sql/val/low/part-000077.parquet": {
+      "bytes": 10649,
+      "sha256": "d5a8dcf551281cc1b0051ac72839ce7b78873c2e399c2d8566178a22be8d346c",
+      "rows": 15
+    },
+    "sql/train/low/part-000077.parquet": {
+      "bytes": 42866,
+      "sha256": "d056f031c95bdfb9b7dc78ea9bd8691539cc635fff31287adea62100454d18bc",
+      "rows": 110
+    },
+    "sql/train/medium/part-000077.parquet": {
+      "bytes": 59677,
+      "sha256": "137094f83d24042fe33708360b4bd7aa4e2c3c5ea2f612eca4e50f5409ef88a1",
+      "rows": 125
+    },
+    "sql/train/high/part-000077.parquet": {
+      "bytes": 71866,
+      "sha256": "8b6db46f1ef0c543e41c953f8fa35acf2e32b68dbfdcaa2c8053bd5935db5f42",
+      "rows": 116
+    },
+    "sql/val/high/part-000077.parquet": {
+      "bytes": 10773,
+      "sha256": "d7f1ed9155202174572ae6fc6397006a25d611f068f18e8e97e2dacb8a937099",
+      "rows": 9
+    },
+    "sql/train/high/part-000078.parquet": {
+      "bytes": 76980,
+      "sha256": "f79d1faeb5340fb76990d75c8d09a49a61968ca408c87c7960774a367d22507f",
+      "rows": 130
+    },
+    "sql/train/medium/part-000078.parquet": {
+      "bytes": 53578,
+      "sha256": "14d965cf9c34bb6261f1e12b34c71e287e1f884ae1cfa3ae03cf4ad7ed0a80ff",
+      "rows": 107
+    },
+    "sql/train/low/part-000078.parquet": {
+      "bytes": 40953,
+      "sha256": "180f004e5826f337ac5be50bfb7a0e271f53a375e3280e1dccf736c90d98d0fc",
+      "rows": 108
+    },
+    "sql/val/medium/part-000078.parquet": {
+      "bytes": 10185,
+      "sha256": "5ca314b9256abd990c310fdca4bc55aaefebfcc35195bd33cbeec12914bb5f23",
+      "rows": 10
+    },
+    "sql/val/low/part-000078.parquet": {
+      "bytes": 11140,
+      "sha256": "7132d14be79e512ca608f76e08b1d4a75d6253d98c35ecebccf8209cca399a6a",
+      "rows": 17
+    },
+    "sql/val/high/part-000078.parquet": {
+      "bytes": 13234,
+      "sha256": "dfa042ee845ce7d51a213d7a11532d4723baa477b5437f58ba953412bb416ae9",
+      "rows": 12
+    },
+    "sql/train/medium/part-000079.parquet": {
+      "bytes": 60481,
+      "sha256": "9e64d63495c9ff549dbf87b8a02350a1829d30d0cc3b373197dc4f8b6635baff",
+      "rows": 123
+    },
+    "sql/train/high/part-000079.parquet": {
+      "bytes": 74425,
+      "sha256": "940a3fa5d676e7dd4159b489d68df724e764fc030885ca84f45fe8f0a4f5db0e",
+      "rows": 124
+    },
+    "sql/train/low/part-000079.parquet": {
+      "bytes": 45298,
+      "sha256": "274e893671c9cdf6b6f1779bab670e90c812fd26d74abefb107d10b7fc545e10",
+      "rows": 117
+    },
+    "sql/val/medium/part-000079.parquet": {
+      "bytes": 7211,
+      "sha256": "db9e8f815cdc45a70d84d7da097327a31e637730e071446977bf1c1f679ebb9a",
+      "rows": 5
+    },
+    "sql/val/low/part-000079.parquet": {
+      "bytes": 9904,
+      "sha256": "2958714e7e61160100595fcad9697082dc16c009f6c61f76a71e52139a7e1617",
+      "rows": 13
+    },
+    "sql/val/high/part-000079.parquet": {
+      "bytes": 8082,
+      "sha256": "f293e6deea3a5b4fc917f29505b05879e98e5cc5d5ce4c4856c112b59019623c",
+      "rows": 5
+    },
+    "sql/train/low/part-000080.parquet": {
+      "bytes": 49703,
+      "sha256": "fcbbf8e3e88538161794e20cb65241f7ef31b82d77d2c6e7d289860c674dafb3",
+      "rows": 138
+    },
+    "sql/train/high/part-000080.parquet": {
+      "bytes": 62310,
+      "sha256": "54219a3b2bc6570898d1ebf294c873547f34f5213e6a05d4987dfb910a4370e4",
+      "rows": 98
+    },
+    "sql/train/medium/part-000080.parquet": {
+      "bytes": 60843,
+      "sha256": "688c39ed54b17ea6c86459c95dfe91d170b4f73af46745219c44d82a8ba8799c",
+      "rows": 124
+    },
+    "sql/val/low/part-000080.parquet": {
+      "bytes": 10288,
+      "sha256": "fe70641f204738ad9b238e8d269484c20251d8b289230dbe6e788bced350cf5e",
+      "rows": 14
+    },
+    "sql/val/medium/part-000080.parquet": {
+      "bytes": 10262,
+      "sha256": "02ebbc9297c9cc6d99830343040ad9b3ac74cbf398e1ebc513f31a37833b6ad9",
+      "rows": 9
+    },
+    "sql/val/high/part-000080.parquet": {
+      "bytes": 9837,
+      "sha256": "f6c035147d787a68e2b3f7ae91ec3f773b768ba2647f5a8e0a4830b05ad1da0f",
+      "rows": 7
+    },
+    "sql/train/low/part-000081.parquet": {
+      "bytes": 47884,
+      "sha256": "290781af3520a55256a0aa84750c1e0fab9255f241ab0549cfdc0e7e862834f2",
+      "rows": 126
+    },
+    "sql/train/medium/part-000081.parquet": {
+      "bytes": 58297,
+      "sha256": "b9143d575a1dd21b10e636e37e2f3dcaf2c6e5c92c986bbcedc0b3f1fba59332",
+      "rows": 119
+    },
+    "sql/train/high/part-000081.parquet": {
+      "bytes": 68130,
+      "sha256": "0fbde0f08cb6112f3227e6e84d0b4710c59273e2dd81cc8f3484a1b5e23d6795",
+      "rows": 113
+    },
+    "sql/val/low/part-000081.parquet": {
+      "bytes": 9848,
+      "sha256": "13c1c878519a24f909c13def49dec10901659527f83d89761ac8d961348f1598",
+      "rows": 13
+    },
+    "sql/val/high/part-000081.parquet": {
+      "bytes": 8160,
+      "sha256": "1b96fede19f671ef0dd70b5770ce9508f21b0286461f634e7051eb434fd9a685",
+      "rows": 5
+    },
+    "sql/val/medium/part-000081.parquet": {
+      "bytes": 7236,
+      "sha256": "10e7c5507e57d481d5556aaab553c85891972807f2065957a832ca3bdb725fe1",
+      "rows": 5
+    },
+    "sql/train/medium/part-000082.parquet": {
+      "bytes": 52146,
+      "sha256": "dfb3ab68bd45e08a9c7c9ae62472fc2a19b2c18759249e45bfbe396963862cca",
+      "rows": 104
+    },
+    "sql/train/high/part-000082.parquet": {
+      "bytes": 75344,
+      "sha256": "3f1175b3610bac6e35711ed671930280327e3de0c70722d31d4af6d1e23be135",
+      "rows": 127
+    },
+    "sql/train/low/part-000082.parquet": {
+      "bytes": 45552,
+      "sha256": "b06f79d40ff9e97a515a740fb79e2bc4b7248c3ddeb514982cf60ccda26e4a01",
+      "rows": 123
+    },
+    "sql/val/low/part-000082.parquet": {
+      "bytes": 9914,
+      "sha256": "55e1f47e8b23a55cc9d2756c3640141a5157598baf582da6036a1c12c0ff7208",
+      "rows": 13
+    },
+    "sql/val/high/part-000082.parquet": {
+      "bytes": 10242,
+      "sha256": "f6b1b18ab9b2bda6675e95a2253861bf0dd13324030103df8b3a1f73e0e3b9fb",
+      "rows": 9
+    },
+    "sql/val/medium/part-000082.parquet": {
+      "bytes": 9726,
+      "sha256": "3255b07a03a85ad3637b77dc193179077b24b63a26022090bc4b431d8d5599fb",
+      "rows": 9
+    },
+    "sql/train/low/part-000083.parquet": {
+      "bytes": 50417,
+      "sha256": "4ac9a9c0df6e2a7ec8aa4c67e0b322087552ab5ba7151251eb016f34aa975f2a",
+      "rows": 135
+    },
+    "sql/val/medium/part-000083.parquet": {
+      "bytes": 6674,
+      "sha256": "4651beb0cd199a666e35230e99a8b997a3271c18f71987fcacf2a52eaff853ed",
+      "rows": 4
+    },
+    "sql/train/medium/part-000083.parquet": {
+      "bytes": 60585,
+      "sha256": "d1e55d61500a3518f6ea41c232215865f97f26be35f288f32f3d8f88bc5bdcb6",
+      "rows": 127
+    },
+    "sql/train/high/part-000083.parquet": {
+      "bytes": 65460,
+      "sha256": "b92cb0d470fc406a9ec71f41961bdbcb38c061a39ba8285612d0ad0160762f79",
+      "rows": 105
+    },
+    "sql/val/low/part-000083.parquet": {
+      "bytes": 8394,
+      "sha256": "41ae56f9b7f7031a48573112ef7ae9787a947105f2ffe593b6cfd7938771797c",
+      "rows": 9
+    },
+    "sql/val/high/part-000083.parquet": {
+      "bytes": 11649,
+      "sha256": "23cc40a543a57a88b16ba4492f90bad2611d4b76e677ac83d199919a066b09e5",
+      "rows": 9
+    },
+    "sql/val/low/part-000084.parquet": {
+      "bytes": 8626,
+      "sha256": "4b69da336f19db2db7619d3c6b56e22a88ec060e4c6616fa20007e9a53f1be08",
+      "rows": 10
+    },
+    "sql/train/high/part-000084.parquet": {
+      "bytes": 77541,
+      "sha256": "6ad35ae6c29e000829d4f8b5bbda2779f83104dc545fd001bf53dc7f7aee98aa",
+      "rows": 121
+    },
+    "sql/train/low/part-000084.parquet": {
+      "bytes": 40076,
+      "sha256": "ca6823cbbe3d29ec2b176f975f48ef1a3b6c30cef6b81fb0483d24ed67dcdfb6",
+      "rows": 105
+    },
+    "sql/train/medium/part-000084.parquet": {
+      "bytes": 59532,
+      "sha256": "e55523b5d9e163ddacc73dff54ae40fd3fdbe533fe14b5be7fe445f42a4a6bc3",
+      "rows": 123
+    },
+    "sql/val/medium/part-000084.parquet": {
+      "bytes": 11849,
+      "sha256": "8ec8617eb362175ea607ada8ee338e88347703ec7df3a67841ba6da5d569f671",
+      "rows": 14
+    },
+    "sql/val/high/part-000084.parquet": {
+      "bytes": 9835,
+      "sha256": "1d3090fc959f124a7291b032e25037f3f7622438654c1e914b204ea469aeea32",
+      "rows": 7
+    },
+    "sql/train/high/part-000085.parquet": {
+      "bytes": 75709,
+      "sha256": "5c27c6ae49a3269ddd107124741d4e2ce5b9f3c0992e5e35136c5b34f71f59c1",
+      "rows": 126
+    },
+    "sql/train/medium/part-000085.parquet": {
+      "bytes": 56419,
+      "sha256": "be6ffe8eabd8d8996bc73e7a4ce52f14273df55fea4de652990526b792390475",
+      "rows": 116
+    },
+    "sql/train/low/part-000085.parquet": {
+      "bytes": 43475,
+      "sha256": "cbfda61b14a216116cded1d38c91cf35358ce1cf4788d74328b46341dbb2f189",
+      "rows": 116
+    },
+    "sql/val/low/part-000085.parquet": {
+      "bytes": 9432,
+      "sha256": "0c28a1ba7efb92867ff6173cdad85edb827cc899ec21b2deccd811d3bd3979b1",
+      "rows": 11
+    },
+    "sql/val/medium/part-000085.parquet": {
+      "bytes": 9691,
+      "sha256": "4a622380c184005c042cffb1aa3f3a228bc8aa1399a85d9b86c202188ce20ba0",
+      "rows": 9
+    },
+    "sql/val/high/part-000085.parquet": {
+      "bytes": 11563,
+      "sha256": "2e6e6106e9d491b1089465ca89958caa708ccac1f3fda9f3266d5a23532329dc",
+      "rows": 11
+    },
+    "sql/train/medium/part-000086.parquet": {
+      "bytes": 56366,
+      "sha256": "c723349d69f0b05dbdb48bd4261d049ee7455f833fdce4fad3208f5be030a83f",
+      "rows": 114
+    },
+    "sql/train/low/part-000086.parquet": {
+      "bytes": 49770,
+      "sha256": "481f75514e35f2115283f5f50fc4e717b038027061b2e8908fea1b182786703d",
+      "rows": 135
+    },
+    "sql/val/high/part-000086.parquet": {
+      "bytes": 12686,
+      "sha256": "952b8d89e41c1ece98abf472f36d4a17ed06883e29ff4dd0fb7f3c4746b851c5",
+      "rows": 12
+    },
+    "sql/train/high/part-000086.parquet": {
+      "bytes": 70385,
+      "sha256": "f226799f5ef78bf4e08f94add4926e67a0c7fb2d6131a1a5722f12b454448b2c",
+      "rows": 110
+    },
+    "sql/val/medium/part-000086.parquet": {
+      "bytes": 10504,
+      "sha256": "2a0f7eb6401b1e19c854910f336eff7ef30e350892d80b5a8c89361449c2decd",
+      "rows": 10
+    },
+    "sql/val/low/part-000086.parquet": {
+      "bytes": 8241,
+      "sha256": "3183743062e30b4eab9f0d4551c813e60e849f7a1e4df7db883acd8081e642ff",
+      "rows": 9
+    },
+    "sql/train/low/part-000087.parquet": {
+      "bytes": 42402,
+      "sha256": "eecbf19ad7e6c94a0a5cdd74cbc0d781a5229f91af39cd4324454c75961a705d",
+      "rows": 114
+    },
+    "sql/train/high/part-000087.parquet": {
+      "bytes": 70703,
+      "sha256": "1f5c71a784b0e785fc64efd339b7cbcad7eac8223d43aa4bd1f9fb6a801d8dc1",
+      "rows": 120
+    },
+    "sql/val/high/part-000087.parquet": {
+      "bytes": 7299,
+      "sha256": "8e1aafd7c225b594c7e574b5d82b2b76242ce44e3352529c07950f49c3e3966c",
+      "rows": 4
+    },
+    "sql/train/medium/part-000087.parquet": {
+      "bytes": 62487,
+      "sha256": "e72492a76cc4942a2da606f4a01d3ff1efc76834b0c2e111b189bd2d392b7b00",
+      "rows": 130
+    },
+    "sql/val/low/part-000087.parquet": {
+      "bytes": 9387,
+      "sha256": "62d52eff0c1332d5a65399e94323f9ef221773d3e17f5e41ef7519727afbd5b3",
+      "rows": 12
+    },
+    "sql/val/medium/part-000087.parquet": {
+      "bytes": 9900,
+      "sha256": "121656b4ddab7f922ceffe2e09f44528d09cff1eb3b85cd3aaf983fde4de7824",
+      "rows": 9
+    },
+    "sql/train/low/part-000088.parquet": {
+      "bytes": 49131,
+      "sha256": "cf8c59c331ffa67bef3c09f06da2ce69293b9129a041ea3be816af5ece1751ed",
+      "rows": 133
+    },
+    "sql/train/high/part-000088.parquet": {
+      "bytes": 71708,
+      "sha256": "48174e96ce712dfcb393e1d9d47344046a13a55d869b56d386253fb137074cff",
+      "rows": 116
+    },
+    "sql/val/low/part-000088.parquet": {
+      "bytes": 8151,
+      "sha256": "5afbc53352a75e0104550524fd15015702d81b356d747c3f99b64cdb9b04cb9a",
+      "rows": 8
+    },
+    "sql/train/medium/part-000088.parquet": {
+      "bytes": 58453,
+      "sha256": "b1cd637763a73534e26c88d4b532f9b423614a604ef7b056cec20edb83f91218",
+      "rows": 120
+    },
+    "sql/val/high/part-000088.parquet": {
+      "bytes": 6857,
+      "sha256": "c710299f3ccf9dd09ba704e996a50ccb18e35ee62c0560080a539a9ce66cd286",
+      "rows": 4
+    },
+    "sql/val/medium/part-000088.parquet": {
+      "bytes": 6288,
+      "sha256": "72eca9a03097b5f1864ef6be41c8850cbf1a0a46035fbb7d881b2af272f10fe5",
+      "rows": 3
+    },
+    "sql/train/high/part-000089.parquet": {
+      "bytes": 68305,
+      "sha256": "1bc08615be0ccdf5afce7f51f27de9bffaa83d0dc18b2115d2c57c8bed84dffd",
+      "rows": 110
+    },
+    "sql/train/medium/part-000089.parquet": {
+      "bytes": 62458,
+      "sha256": "fbd7a6ce623a954bcf58fb31c057efa03db23dcac980bd1607d0008bba791fe0",
+      "rows": 127
+    },
+    "sql/train/low/part-000089.parquet": {
+      "bytes": 46420,
+      "sha256": "006fe81631ccbaa7c129d3bff70cb0a78ed0a152906bba3d1398c81c9415ca54",
+      "rows": 124
+    },
+    "sql/val/medium/part-000089.parquet": {
+      "bytes": 10484,
+      "sha256": "ec91b2bc848866b8a68606eb9005d7fb53115dd9a7dd5939580e9e3d0e0440db",
+      "rows": 10
+    },
+    "sql/val/high/part-000089.parquet": {
+      "bytes": 9419,
+      "sha256": "65dbeeef01407aff6b171ee6597f854b3e7625396e7722b2c4babd0a61150f23",
+      "rows": 7
+    },
+    "sql/val/low/part-000089.parquet": {
+      "bytes": 8927,
+      "sha256": "ad7fe676e43f8d9c404a3e1b664d93486246c35c7527a77f5869cdbb7788ae91",
+      "rows": 11
+    },
+    "sql/train/low/part-000090.parquet": {
+      "bytes": 43108,
+      "sha256": "8fc30b8cb6af042ead6b6e14c7087c1397aecc932d9742e4304db8818c51b48a",
+      "rows": 114
+    },
+    "sql/val/high/part-000090.parquet": {
+      "bytes": 11763,
+      "sha256": "6797c5e03f3bb36cedeb38e24d21d27bc3994d7d543ea200e472c6c88d2ea59c",
+      "rows": 10
+    },
+    "sql/train/medium/part-000090.parquet": {
+      "bytes": 61236,
+      "sha256": "880413e12dcd4b9b31a24768ff7717eadf5950c98519b0ef7f0908d6e28c4859",
+      "rows": 126
+    },
+    "sql/val/low/part-000090.parquet": {
+      "bytes": 8760,
+      "sha256": "a03ac1a6c6e337d9bfc71f117eb8074f12b26a8c437f98ba6e98a9b0ff0b6538",
+      "rows": 10
+    },
+    "sql/train/high/part-000090.parquet": {
+      "bytes": 72076,
+      "sha256": "72e9dda36c42bb66da3fbeaa838441cd3eaa948bcb781f9be95a038a396be48f",
+      "rows": 114
+    },
+    "sql/val/medium/part-000090.parquet": {
+      "bytes": 12389,
+      "sha256": "682c7cee857a0e866f84a49ae417e93169cd1c9f1625d252e3da366c8d5d9a1e",
+      "rows": 14
+    },
+    "sql/train/high/part-000091.parquet": {
+      "bytes": 67741,
+      "sha256": "e966d58bce91f8a2c4d09dc956bc75e60d083628d75ae282353e60ba17c45cc5",
+      "rows": 106
+    },
+    "sql/train/medium/part-000091.parquet": {
+      "bytes": 59494,
+      "sha256": "1d3f46193ad9e0a8da45112dceb40da7ad2275e4c12191474ba87dde4f502aef",
+      "rows": 122
+    },
+    "sql/val/low/part-000091.parquet": {
+      "bytes": 11282,
+      "sha256": "a494620bcafb746c8a32b0db3f904312d6d4a1665b249dd342f8ba7a84bb3397",
+      "rows": 16
+    },
+    "sql/train/low/part-000091.parquet": {
+      "bytes": 47693,
+      "sha256": "d43e5c39db08a5c4a633ca099820e313f89e12b5e68a2187db581f7c90f41a7b",
+      "rows": 124
+    },
+    "sql/val/medium/part-000091.parquet": {
+      "bytes": 10180,
+      "sha256": "229781332e47b93317bc14eb9559eb1c15f02b4c8fffd6db55ae16a9864abd6a",
+      "rows": 9
+    },
+    "sql/val/high/part-000091.parquet": {
+      "bytes": 12246,
+      "sha256": "530fedd73cb5ff472862c812d8b632a71eb3a15350e669f993cc5583cc241f06",
+      "rows": 11
+    },
+    "sql/train/low/part-000092.parquet": {
+      "bytes": 47782,
+      "sha256": "edb8850b69c123e51b36723ed47872149578293fe9fc1b1d2ab115ba56cb850d",
+      "rows": 128
+    },
+    "sql/train/high/part-000092.parquet": {
+      "bytes": 71068,
+      "sha256": "c318de6b35a479eab69bd7fdaa3fa6b2c56da1480a85676899ca86436c6300e3",
+      "rows": 113
+    },
+    "sql/train/medium/part-000092.parquet": {
+      "bytes": 57812,
+      "sha256": "6117a1416e60fa19329d2b53f5f71431029172ea46354f4430b8e2126bc3c58a",
+      "rows": 118
+    },
+    "sql/val/low/part-000092.parquet": {
+      "bytes": 9603,
+      "sha256": "9d3d7a88be71aabb789c216ecaffee124dbeb5ec5beaa7cc52c9dddc9c68ea4e",
+      "rows": 13
+    },
+    "sql/val/medium/part-000092.parquet": {
+      "bytes": 7501,
+      "sha256": "50f352f0ef7c9a155001ec167f8dffb29437c7a1e1b5a9ab3c1395e100e17e49",
+      "rows": 5
+    },
+    "sql/val/high/part-000092.parquet": {
+      "bytes": 9648,
+      "sha256": "1971871730c6ad64617e415c67b3333ec5e335e43cc9442cb38da95b4284447e",
+      "rows": 7
+    },
+    "sql/train/high/part-000093.parquet": {
+      "bytes": 73427,
+      "sha256": "6b9d41ce405aeaa4b22b7af80a810e8867e0c05fd35624d2bfbd53859ed2d7ad",
+      "rows": 110
+    },
+    "sql/train/medium/part-000093.parquet": {
+      "bytes": 57055,
+      "sha256": "0858fb87d9f35a1440eaa91961aa75144d497c092316fdde9e4b5f1209dccd4c",
+      "rows": 116
+    },
+    "sql/train/low/part-000093.parquet": {
+      "bytes": 44497,
+      "sha256": "711bf4cd6900f24fd974580506081c7e5db56cf9afdda7fbede740428bc329b1",
+      "rows": 121
+    },
+    "sql/val/low/part-000093.parquet": {
+      "bytes": 13290,
+      "sha256": "629989852c7969f91f36e2591f05ea2be7dbb21872a42d166eac19648a9e5e57",
+      "rows": 23
+    },
+    "sql/val/medium/part-000093.parquet": {
+      "bytes": 9990,
+      "sha256": "98184c7dcce2bc7197ac551150ddd6c5ce59826e7786bf7359d82a325176c2a4",
+      "rows": 10
+    },
+    "sql/val/high/part-000093.parquet": {
+      "bytes": 8541,
+      "sha256": "a96e8b8336ccea2b0b2c533a0b2bc8cc1eb418e106de67cdb708a080df31caad",
+      "rows": 5
+    },
+    "sql/train/high/part-000094.parquet": {
+      "bytes": 63789,
+      "sha256": "a804503785afc7d2398d97dfbdac82e4ab12ee6eaa65cf2d3c809eb284b4927c",
+      "rows": 101
+    },
+    "sql/train/low/part-000094.parquet": {
+      "bytes": 43747,
+      "sha256": "1a9b2769417c2f750ec12339a0c6e36b9803661fb09d6e95b5bdc4bd8b9e9e1b",
+      "rows": 118
+    },
+    "sql/val/high/part-000094.parquet": {
+      "bytes": 9679,
+      "sha256": "792f19fb317a35769917b6b66d2dcadd8b7bc190a78572c87bcbd947c404499d",
+      "rows": 6
+    },
+    "sql/train/medium/part-000094.parquet": {
+      "bytes": 68205,
+      "sha256": "6a7fe51233de3c83f2134fcb269d247ee83b051a3bffc01c80fc3de147846e33",
+      "rows": 141
+    },
+    "sql/val/low/part-000094.parquet": {
+      "bytes": 10256,
+      "sha256": "489e4babf0a5b78301874cbd92d7a947d4f364bf8e2bf08df02031047f69b652",
+      "rows": 14
+    },
+    "sql/val/medium/part-000094.parquet": {
+      "bytes": 8508,
+      "sha256": "b58e5bc3c4f32db25cdc009863256b901d5cbbd0b7b36988329a164dfc7b9f78",
+      "rows": 7
+    },
+    "sql/train/medium/part-000095.parquet": {
+      "bytes": 53450,
+      "sha256": "118713a96d15fdf4f725e70cb24d40182dc2a5b1523259cee4f4f4a63d142020",
+      "rows": 105
+    },
+    "sql/train/low/part-000095.parquet": {
+      "bytes": 47917,
+      "sha256": "27dece356d37d5fd4e4c8efa9d2ae6ef96f19695596d370c2627c4316b328e94",
+      "rows": 131
+    },
+    "sql/train/high/part-000095.parquet": {
+      "bytes": 77076,
+      "sha256": "2c96e78032a92b50016bcbf8eae7efac3d7e4bd2b2ae965d3200d99e4ca557e2",
+      "rows": 126
+    },
+    "sql/val/high/part-000095.parquet": {
+      "bytes": 9872,
+      "sha256": "bb6a5508e4526446eee329bf9c671d2656ab03eaa9af5b457030d3a32ed8d18e",
+      "rows": 8
+    },
+    "sql/val/low/part-000095.parquet": {
+      "bytes": 8578,
+      "sha256": "d6cbc1296fc47a0f23841f17a17a78036bb10ecf6a764eb2d37ccc84196240ae",
+      "rows": 10
+    },
+    "sql/val/medium/part-000095.parquet": {
+      "bytes": 9134,
+      "sha256": "4d19ea599b8c52cacdd7fd95226ce4595b96eafd14a1c5683af9c6a6d42eab99",
+      "rows": 7
+    },
+    "sql/train/high/part-000096.parquet": {
+      "bytes": 75803,
+      "sha256": "f5c06616f6eae4dd40142eac43db1c803e094cb566ddf2a8ed63cf59a3a13ad1",
+      "rows": 120
+    },
+    "sql/train/medium/part-000096.parquet": {
+      "bytes": 61651,
+      "sha256": "a57b3618d815e6509d2d40ac3c4e00549531f472ef2e32cb47041b39ad27c3c5",
+      "rows": 129
+    },
+    "sql/train/low/part-000096.parquet": {
+      "bytes": 42296,
+      "sha256": "d5fd6ff9b535ce519b47df1274afbe1c8a52377ca71dc92de116cefbacb25e0a",
+      "rows": 112
+    },
+    "sql/val/low/part-000096.parquet": {
+      "bytes": 8887,
+      "sha256": "9768f1c6b7b8140a6ba5bb654244ff14927b194944ad3cdb1d7ee0e15a1dbd91",
+      "rows": 10
+    },
+    "sql/val/high/part-000096.parquet": {
+      "bytes": 7698,
+      "sha256": "458d522d662d210eb6f94aa95d10e9259e0c426b5d2108c2f63c502013a28f4e",
+      "rows": 4
+    },
+    "sql/val/medium/part-000096.parquet": {
+      "bytes": 10859,
+      "sha256": "22885173939663b3384eb30693b8688297e5d13b91817a620ea44489e565fd92",
+      "rows": 11
+    },
+    "sql/train/low/part-000097.parquet": {
+      "bytes": 48076,
+      "sha256": "b2977c261ed5f192740611d7578fcfead1ed266d8ac610695da98d6cefba2342",
+      "rows": 128
+    },
+    "sql/train/medium/part-000097.parquet": {
+      "bytes": 54459,
+      "sha256": "d0177a26baec47436047be310d9f72c87e62dfb309d34658e7e0bb7b42a98f46",
+      "rows": 110
+    },
+    "sql/train/high/part-000097.parquet": {
+      "bytes": 74014,
+      "sha256": "b805881b4cd8947c7ca1b5c4bd8a186f8c2da687ae8a4c99e3449eb7e410b97d",
+      "rows": 124
+    },
+    "sql/val/medium/part-000097.parquet": {
+      "bytes": 10018,
+      "sha256": "f8a2a0ff9e1cc73b5766655bf027e5ad30170fa8d41c57aa1fe77d0da2861a5f",
+      "rows": 9
+    },
+    "sql/val/high/part-000097.parquet": {
+      "bytes": 6751,
+      "sha256": "5ecc088b4835157acd477380c8cf88d067ae811f87048d724e768ed59889d2cb",
+      "rows": 3
+    },
+    "sql/val/low/part-000097.parquet": {
+      "bytes": 9017,
+      "sha256": "9c5978b6b1072a4be8a3120bdf917eec39a44ac098f8366077795671623b0a78",
+      "rows": 11
+    },
+    "sql/train/low/part-000098.parquet": {
+      "bytes": 45330,
+      "sha256": "4106846963894d02c69c438dbda273ce4d213e0f0a7739f1808b29cebe769a54",
+      "rows": 117
+    },
+    "sql/train/high/part-000098.parquet": {
+      "bytes": 71242,
+      "sha256": "9e3bda8758625e812c51e25ae9ec9439f1a0533424afefe0ed001aba93502061",
+      "rows": 115
+    },
+    "sql/train/medium/part-000098.parquet": {
+      "bytes": 64798,
+      "sha256": "f926f3832d53e3de745de77ba54dab70b9c5bce61425df40646fb8ae0f49b28a",
+      "rows": 137
+    },
+    "sql/val/low/part-000098.parquet": {
+      "bytes": 9295,
+      "sha256": "ab1119fffc060293a7eb978005821a5b10a25b8bd5b0ee5fb6315661e92724a0",
+      "rows": 11
+    },
+    "sql/val/high/part-000098.parquet": {
+      "bytes": 7861,
+      "sha256": "aa906778f34fee23f7b24abcbffbc866cc1185d9ebe1d5236e9a1e2c5a11df9d",
+      "rows": 5
+    },
+    "sql/val/medium/part-000098.parquet": {
+      "bytes": 8518,
+      "sha256": "27958546f4be8b69df4884622645752d1f5daca65d417b1c5c9aa22dca6a5852",
+      "rows": 7
+    },
+    "sql/val/medium/part-000099.parquet": {
+      "bytes": 8308,
+      "sha256": "8046222cb986bfcaf6164aa25d88860ddd501dab5abc7ac5a41109a589fcc91e",
+      "rows": 7
+    },
+    "sql/train/medium/part-000099.parquet": {
+      "bytes": 57625,
+      "sha256": "5ce84d29f27fe43a18af4cd7751855604f34c8a89c0223257e32b88da6621fb3",
+      "rows": 119
+    },
+    "sql/train/low/part-000099.parquet": {
+      "bytes": 45941,
+      "sha256": "7124163ab4f02d1a08926d3f28debdf5879b0a42bc9d15b0cc6b5af9a1547444",
+      "rows": 123
+    },
+    "sql/train/high/part-000099.parquet": {
+      "bytes": 71650,
+      "sha256": "4b78ea39f5516f13ed5df85f55dbe81b89e441b1f7bd6b9235baf9abff45b141",
+      "rows": 119
+    },
+    "sql/val/low/part-000099.parquet": {
+      "bytes": 9011,
+      "sha256": "e5021ce17da8db347860a62f376c194cce5070f146e398a44bb86231d8c5a46f",
+      "rows": 10
+    },
+    "sql/val/high/part-000099.parquet": {
+      "bytes": 8327,
+      "sha256": "3a0694fe5c57b97654b22da9cd70f459d482c1e5e02a667e132a5f32de48a3a3",
+      "rows": 5
+    },
+    "sql/val/low/part-000100.parquet": {
+      "bytes": 10070,
+      "sha256": "c8e84ffdab55ac68865a0e043da4cdbcc44f23f511b83fa4ef92f32c74e7d49b",
+      "rows": 12
+    },
+    "sql/train/medium/part-000100.parquet": {
+      "bytes": 57871,
+      "sha256": "b8e9ef0670151708a44c74eaa6e8c3e1332854f7116b4aa1645485d3ff28f3f8",
+      "rows": 119
+    },
+    "sql/train/low/part-000100.parquet": {
+      "bytes": 50511,
+      "sha256": "c4c5d0383ce20a860063781d03b0b258ec7a94946eeee8c07e935c9c9e699341",
+      "rows": 136
+    },
+    "sql/train/high/part-000100.parquet": {
+      "bytes": 70838,
+      "sha256": "12b17e1acc585c8dcb0f263fce00034b07dafc25a2283b31870fd61f833c55e7",
+      "rows": 111
+    },
+    "sql/val/medium/part-000100.parquet": {
+      "bytes": 10347,
+      "sha256": "b277152a9f5e9e3d69c16e31381d642e0be9da6c88d7a5372b19afda71053bc8",
+      "rows": 10
+    },
+    "sql/val/high/part-000100.parquet": {
+      "bytes": 5340,
+      "sha256": "a8eab28dd7e004ef2efdbc9bfa0d9e6434e102fc46edd2df341342dd892bc47c",
+      "rows": 1
+    },
+    "sql/val/low/part-000101.parquet": {
+      "bytes": 8481,
+      "sha256": "1f2cba02f2178fe9345b923b5f719ce63d6402678da9ea737e4b53cee626684a",
+      "rows": 9
+    },
+    "sql/train/high/part-000101.parquet": {
+      "bytes": 75325,
+      "sha256": "33e535403b594249161a23a50c5ed8e214da43b170bd48003444b8433a402386",
+      "rows": 131
+    },
+    "sql/train/medium/part-000101.parquet": {
+      "bytes": 61127,
+      "sha256": "0f10438b05b8accc8a9f69af31b652f9d404e05aee1f14a9d98245be55baf38e",
+      "rows": 129
+    },
+    "sql/train/low/part-000101.parquet": {
+      "bytes": 42799,
+      "sha256": "355a50eb280117aca24b4aa95b8cabe953f200c3e50914eb2b2dc4e4f3352b64",
+      "rows": 110
+    },
+    "sql/val/high/part-000101.parquet": {
+      "bytes": 6905,
+      "sha256": "d73fce714c60834d8df3dc166c4514e09c1eb7305cf83c67e7111dfff728ac09",
+      "rows": 4
+    },
+    "sql/val/medium/part-000101.parquet": {
+      "bytes": 6130,
+      "sha256": "3f2b363c9ccf383129e198039b7cc8212bd6f9470c5ac87f46573ab8f5e1c087",
+      "rows": 2
+    },
+    "sql/train/high/part-000102.parquet": {
+      "bytes": 75121,
+      "sha256": "d3a4c77cef59f7e6fedba302053d098a3bf646e07029f37044394c89712e3ab1",
+      "rows": 126
+    },
+    "sql/train/medium/part-000102.parquet": {
+      "bytes": 56960,
+      "sha256": "efad6653332de057638cde36eac5380e9c57a587116e231ddf74a35524e4c1b5",
+      "rows": 120
+    },
+    "sql/val/high/part-000102.parquet": {
+      "bytes": 9734,
+      "sha256": "537569ad71442efeb8797586a3c72449edfd1624a015405be67e30acd32205f0",
+      "rows": 8
+    },
+    "sql/val/medium/part-000102.parquet": {
+      "bytes": 7027,
+      "sha256": "96fdcc96d5814115cc82b69972b6cf9b358473973d61b260d5a8fa58547f0a0d",
+      "rows": 4
+    },
+    "sql/train/low/part-000102.parquet": {
+      "bytes": 42080,
+      "sha256": "d6e336091185a4dae18de91c0a69063bd6047ba5c2a1927790c5a0d4cb9d4168",
+      "rows": 109
+    },
+    "sql/val/low/part-000102.parquet": {
+      "bytes": 10246,
+      "sha256": "e3eef9c26e417fcb0b4cc76e03e9133e5da2888f0bdc6c47e5b214b68e82ad4c",
+      "rows": 13
+    },
+    "sql/train/high/part-000103.parquet": {
+      "bytes": 77873,
+      "sha256": "bed6c9e537883bdd1faf983a6b2c9f577cbcce0c53f5939a396391cd3a840a9c",
+      "rows": 134
+    },
+    "sql/train/medium/part-000103.parquet": {
+      "bytes": 55350,
+      "sha256": "7ad15d135954d06f7b6a8dc15d5c489d84c5a1f9d16b047323ef1ce663207058",
+      "rows": 111
+    },
+    "sql/train/low/part-000103.parquet": {
+      "bytes": 42001,
+      "sha256": "abd592f59f3f9049d2ee2b3bf10690932a94f120d950bbcc856bdc75e5067796",
+      "rows": 109
+    },
+    "sql/val/high/part-000103.parquet": {
+      "bytes": 10820,
+      "sha256": "9d9a355b6f359a79d8a5226dfededb49afb763aadfa079be206bb20d172d611f",
+      "rows": 9
+    },
+    "sql/val/low/part-000103.parquet": {
+      "bytes": 8868,
+      "sha256": "ed63deef77f115ec6e9c8905e1435e39c528b37e13670c4075edd3598ba7471d",
+      "rows": 10
+    },
+    "sql/val/medium/part-000103.parquet": {
+      "bytes": 7313,
+      "sha256": "0bfba7810875063958fad136d8945b33510ef8ba3d3ebec1b1204c6254131594",
+      "rows": 5
+    },
+    "sql/train/medium/part-000104.parquet": {
+      "bytes": 55357,
+      "sha256": "04d3616dae9a762e5fee805e76f33bbec1f69f1a8019d7fa043178d3f9909fae",
+      "rows": 112
+    },
+    "sql/val/high/part-000104.parquet": {
+      "bytes": 9937,
+      "sha256": "9e35d3adf8d53d12ade70c2c72028f7b013d429e4b1b86e169463f35088bbb1b",
+      "rows": 8
+    },
+    "sql/train/low/part-000104.parquet": {
+      "bytes": 44095,
+      "sha256": "35fc6b36381af576a0a0a0decb39fe3eb8591d325cbc4854645e69b7aee2181a",
+      "rows": 119
+    },
+    "sql/train/high/part-000104.parquet": {
+      "bytes": 76502,
+      "sha256": "95654c0a1d9e126f85684a86686612fdbcee368f6afc628e5c9372238c00837e",
+      "rows": 135
+    },
+    "sql/val/medium/part-000104.parquet": {
+      "bytes": 8873,
+      "sha256": "0dfa98ceb1e0ea9412621da9f9477042311a39e67a749532e9caa967c7310980",
+      "rows": 7
+    },
+    "sql/val/low/part-000104.parquet": {
+      "bytes": 8621,
+      "sha256": "e872503747c454b67efee0dd15dca9592a51f28002c889c06ab12cb1fdcb5b80",
+      "rows": 9
+    },
+    "sql/train/low/part-000105.parquet": {
+      "bytes": 41218,
+      "sha256": "2bbcb9b76779b26b078d20a6f316ae7b051676a7d765571ab05ff14408e4e23b",
+      "rows": 110
+    },
+    "sql/val/medium/part-000105.parquet": {
+      "bytes": 10295,
+      "sha256": "4fba12f392461c42ac0c930f6e1be077758d568b4ed616bb1c9e0c378a73ed4a",
+      "rows": 10
+    },
+    "sql/train/medium/part-000105.parquet": {
+      "bytes": 59757,
+      "sha256": "ac7e390bec5cc6d624f14ae3bf3e11105c3cf43dd8fcaa8688e4a396ec7862f3",
+      "rows": 122
+    },
+    "sql/train/high/part-000105.parquet": {
+      "bytes": 75102,
+      "sha256": "7c2380fd21aaa4ac18f4c5a8605a694dafc7f611b0c0ca004272cd09494f38fe",
+      "rows": 122
+    },
+    "sql/val/low/part-000105.parquet": {
+      "bytes": 8706,
+      "sha256": "0bf25ac3ec4f5fd89a441785857319d5b7028a63487bc425fcb08aa158cddb7e",
+      "rows": 10
+    },
+    "sql/val/high/part-000105.parquet": {
+      "bytes": 6737,
+      "sha256": "b419716c65d4e2a8770d6d25ec01e14fb00f38f71e15d24196043f14f8715b1b",
+      "rows": 3
+    },
+    "sql/train/medium/part-000106.parquet": {
+      "bytes": 63663,
+      "sha256": "1350b493e3e5fa2069fd96fcf956ea24eec493d6485e481f6e7c88f651793f18",
+      "rows": 132
+    },
+    "sql/train/low/part-000106.parquet": {
+      "bytes": 45228,
+      "sha256": "5eb0e1888d801ac2a4c4709291999def1622dbe4f9f90a3c089d7025e4b36df3",
+      "rows": 115
+    },
+    "sql/train/high/part-000106.parquet": {
+      "bytes": 72682,
+      "sha256": "ed307291b98f7229fe1543c1ddf2e1569016033afcc20de1f8793465aec6016a",
+      "rows": 115
+    },
+    "sql/val/medium/part-000106.parquet": {
+      "bytes": 10168,
+      "sha256": "b7e317477df561e08e17a804d1c98c96e0bf9a3572c66ebbe7a8c8ee4440112d",
+      "rows": 9
+    },
+    "sql/val/low/part-000106.parquet": {
+      "bytes": 8434,
+      "sha256": "292bcad55c6b592b81366aab1f258ac7c203d205e6aa02ab870fde127f1c6da4",
+      "rows": 9
+    },
+    "sql/val/high/part-000106.parquet": {
+      "bytes": 8080,
+      "sha256": "313d978d767d3e8f251bcac63067b0b1fc7fdc6fb48db013084005428c6cfff5",
+      "rows": 5
+    },
+    "sql/train/low/part-000107.parquet": {
+      "bytes": 46639,
+      "sha256": "86a12ae429b2d863f0e515a987df603fe10784740307d8b4f4bffdbf2b0fdad3",
+      "rows": 124
+    },
+    "sql/train/medium/part-000107.parquet": {
+      "bytes": 55566,
+      "sha256": "95e4a690148fda03a08ae517b318f64bb27bbc556e03eaadae8cf0e9475c698f",
+      "rows": 112
+    },
+    "sql/train/high/part-000107.parquet": {
+      "bytes": 76823,
+      "sha256": "c92d8bb487827947c107408dd5858853aa9a0de840f80e5c18610e251fb27054",
+      "rows": 128
+    },
+    "sql/val/high/part-000107.parquet": {
+      "bytes": 8250,
+      "sha256": "7d934d4958b467a55d293690ce32a7ef6ceaedc6b0329b495ee0f70cb3526792",
+      "rows": 5
+    },
+    "sql/val/low/part-000107.parquet": {
+      "bytes": 10010,
+      "sha256": "13e28aa1107ac3333702ce3bc775219eb642d1edf7297aad3d80e53d94334dae",
+      "rows": 13
+    },
+    "sql/val/medium/part-000107.parquet": {
+      "bytes": 8210,
+      "sha256": "77c2130edf697f1f47f3644774690363b9d801af54b49e3ade10487a45b43397",
+      "rows": 6
+    },
+    "sql/train/low/part-000108.parquet": {
+      "bytes": 49012,
+      "sha256": "d287abf33c759882c231b6275710da9698b7b393b0bc8ad8a89af00da411f8ff",
+      "rows": 131
+    },
+    "sql/train/medium/part-000108.parquet": {
+      "bytes": 58367,
+      "sha256": "e8df0309bc61d63f108785a18cebbe682a2dcb1e72983dc89a5ea95fc55975e0",
+      "rows": 118
+    },
+    "sql/train/high/part-000108.parquet": {
+      "bytes": 76911,
+      "sha256": "85f7a2dad8a18d40b5f0134ad0c12f9e239bb1a82400df296f923ffe9c6037d3",
+      "rows": 120
+    },
+    "sql/val/medium/part-000108.parquet": {
+      "bytes": 7943,
+      "sha256": "0ae536267babd991d4099c93bd16c8c6af5d0d4ce69c0c43881ef78338246a69",
+      "rows": 5
+    },
+    "sql/val/low/part-000108.parquet": {
+      "bytes": 7623,
+      "sha256": "46d354845ffbfae2ddbfbcea945e5fd77be135b70864234a6ca456fcead83555",
+      "rows": 9
+    },
+    "sql/val/high/part-000108.parquet": {
+      "bytes": 6128,
+      "sha256": "b8ede9019155b4c9a0b484f5ce89a2fceb0437450175df055715313af1a8e431",
+      "rows": 2
+    },
+    "sql/train/high/part-000109.parquet": {
+      "bytes": 69958,
+      "sha256": "5b8c0d229a31c22b60b72e1fd9547864aa3fab9a4026c6d4662b05d54ffcb3ff",
+      "rows": 112
+    },
+    "sql/train/low/part-000109.parquet": {
+      "bytes": 43947,
+      "sha256": "e0be099bc74593cc36887f73e39fb9ce484fb7c6dfa31751ed34c884e2bcf69e",
+      "rows": 120
+    },
+    "sql/train/medium/part-000109.parquet": {
+      "bytes": 56597,
+      "sha256": "28189ea28db95bde2f7eb97c4eaf759c261ffc9f5a46fe8f3604a97350940976",
+      "rows": 119
+    },
+    "sql/val/medium/part-000109.parquet": {
+      "bytes": 9589,
+      "sha256": "b51502766e9c676ba7ab8e7a98dc5ff9a6707cf4b141f2ad88c641913bffae1e",
+      "rows": 9
+    },
+    "sql/val/low/part-000109.parquet": {
+      "bytes": 9405,
+      "sha256": "07919af80a127d533abc63a36cb6dbfb7c2ae68bfb5ec08b2b10469e508fe307",
+      "rows": 13
+    },
+    "sql/val/high/part-000109.parquet": {
+      "bytes": 10871,
+      "sha256": "c6d495c5ddc18febeebd63f3af4387dcb3246eb7dd10037b0f0c2e1c841e8b35",
+      "rows": 9
+    },
+    "sql/train/medium/part-000110.parquet": {
+      "bytes": 49255,
+      "sha256": "8c1d9ab0f0b0d65564b80fb1bbb0f4f91bea6937d76fd2039ffb73496c86786b",
+      "rows": 97
+    },
+    "sql/train/high/part-000110.parquet": {
+      "bytes": 57608,
+      "sha256": "b0977e52c482e27a7f5b4b194f01b7ff5ded0f5fc1b4867a008320a3213da97a",
+      "rows": 89
+    },
+    "sql/train/low/part-000110.parquet": {
+      "bytes": 29055,
+      "sha256": "6a48e8e0b83add7ba39836ad9ed2d0c13e00e461a9e0d202eb791bba7c684fd6",
+      "rows": 71
+    },
+    "sql/val/medium/part-000110.parquet": {
+      "bytes": 8312,
+      "sha256": "5cbd7feb4584f1d0b0536bb1d2fe759e30541de55d50e0513e5c205a9ebc6a60",
+      "rows": 6
+    },
+    "sql/val/low/part-000110.parquet": {
+      "bytes": 7661,
+      "sha256": "9cc6ce72b67058e1f1e2eb9b15e3b9c5a5584dfa8996f72933a8d1e0efcb6c0e",
+      "rows": 8
+    },
+    "sql/val/high/part-000110.parquet": {
+      "bytes": 9425,
+      "sha256": "02a734fc47d23d09c954a2bb04d551d3d49825ef71da1d6b778799212959bdee",
+      "rows": 6
+    }
+  },
+  "excluded": {},
+  "source_analysis_sha256": "c31739bf8d3c7aa5cf59a3453a56b2325cbcced8d8cc8893b4cbd6b8202b9e39",
+  "sql_only": true
+}

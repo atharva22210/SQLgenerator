@@ -1,0 +1,187 @@
+{
+  "name": "lora_all_r64",
+  "settings": {
+    "name": "lora_all_r64",
+    "family": "adapter",
+    "high": 1.0,
+    "old": 0.0,
+    "pretrain": 0.0,
+    "lr": 0.0003,
+    "optimizer": "lora_adamw",
+    "targets": "all",
+    "rank": 64,
+    "alpha": 32,
+    "stabilized": false,
+    "b_lr_ratio": 1.0
+  },
+  "summary": {
+    "sql/zero": {
+      "n": 576,
+      "correct": 0.5815972222222222,
+      "runnable": 0.8090277777777778,
+      "length_adherent": 0.9895833333333334,
+      "format_adherent": 0.9878472222222222,
+      "joint_success": 0.5815972222222222,
+      "strict_success": 0.5815972222222222,
+      "abstention_detected": 0.0,
+      "truncated": 0.010416666666666666,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "sql/low": {
+      "n": 576,
+      "correct": 0.5364583333333334,
+      "runnable": 0.765625,
+      "length_adherent": 0.013888888888888888,
+      "format_adherent": 0.001736111111111111,
+      "joint_success": 0.008680555555555556,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.013888888888888888,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.006944444444444444,
+      "thinking_tokens_median": 86,
+      "thinking_tokens_p90": 102
+    },
+    "sql/high": {
+      "n": 576,
+      "correct": 0.5520833333333334,
+      "runnable": 0.78125,
+      "length_adherent": 0.9861111111111112,
+      "format_adherent": 0.9861111111111112,
+      "joint_success": 0.5520833333333334,
+      "strict_success": 0.5520833333333334,
+      "abstention_detected": 0.0,
+      "truncated": 0.013888888888888888,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.008680555555555556,
+      "thinking_tokens_median": 87,
+      "thinking_tokens_p90": 102
+    },
+    "abstention/zero": {
+      "n": 300,
+      "correct": 0.8933333333333333,
+      "runnable": 0.0,
+      "length_adherent": 0.98,
+      "format_adherent": 0.8933333333333333,
+      "joint_success": 0.8933333333333333,
+      "strict_success": 0.8933333333333333,
+      "abstention_detected": 0.8933333333333333,
+      "truncated": 0.0033333333333333335,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.016666666666666666,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "abstention/low": {
+      "n": 300,
+      "correct": 0.01,
+      "runnable": 0.0,
+      "length_adherent": 0.9866666666666667,
+      "format_adherent": 0.01,
+      "joint_success": 0.01,
+      "strict_success": 0.01,
+      "abstention_detected": 0.95,
+      "truncated": 0.01,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0033333333333333335,
+      "thinking_tokens_median": 35,
+      "thinking_tokens_p90": 40
+    }
+  },
+  "forgetting": {
+    "sql/zero": {
+      "drop_pp": {
+        "correct": 1.388888888888895,
+        "length_adherent": 0.694444444444442,
+        "joint_success": 1.388888888888895,
+        "format_adherent": 0.694444444444442,
+        "abstention_detected": 0.1736111111111111
+      },
+      "previously_correct": 343,
+      "correct_to_wrong": 41,
+      "wrong_to_correct": 33,
+      "previously_correct_lost_fraction": 0.119533527696793
+    },
+    "sql/low": {
+      "drop_pp": {
+        "correct": 5.208333333333326,
+        "length_adherent": 91.31944444444446,
+        "joint_success": 54.166666666666664,
+        "format_adherent": 99.47916666666666,
+        "abstention_detected": 0.0
+      },
+      "previously_correct": 339,
+      "correct_to_wrong": 72,
+      "wrong_to_correct": 42,
+      "previously_correct_lost_fraction": 0.21238938053097345
+    },
+    "sql/high": {
+      "drop_pp": {
+        "correct": 3.298611111111105,
+        "length_adherent": 1.041666666666663,
+        "joint_success": 3.298611111111105,
+        "format_adherent": -98.61111111111111,
+        "abstention_detected": 0.3472222222222222
+      },
+      "previously_correct": 337,
+      "correct_to_wrong": 71,
+      "wrong_to_correct": 52,
+      "previously_correct_lost_fraction": 0.21068249258160238
+    },
+    "abstention/zero": {
+      "drop_pp": {
+        "correct": 0.33333333333332993,
+        "length_adherent": 2.0000000000000018,
+        "joint_success": 0.33333333333332993,
+        "format_adherent": 0.33333333333332993,
+        "abstention_detected": 0.33333333333332993
+      },
+      "previously_correct": 269,
+      "correct_to_wrong": 8,
+      "wrong_to_correct": 7,
+      "previously_correct_lost_fraction": 0.02973977695167286
+    },
+    "abstention/low": {
+      "drop_pp": {
+        "correct": 99.0,
+        "length_adherent": 1.3333333333333308,
+        "joint_success": 99.0,
+        "format_adherent": 99.0,
+        "abstention_detected": 5.000000000000004
+      },
+      "previously_correct": 300,
+      "correct_to_wrong": 297,
+      "wrong_to_correct": 0,
+      "previously_correct_lost_fraction": 0.99
+    }
+  },
+  "high_strict_success": 0.5520833333333334,
+  "old_strict_retention": 0.2907986111111111,
+  "source_evaluation": "/vol/sft/evaluations/mitigation-20261213-mitigation-v2-lora_all_r64-tokens-8000000",
+  "single_seed": true,
+  "training": {
+    "updates": 244,
+    "input_tokens": 8000310,
+    "measured_update_seconds": 594.6805157099993,
+    "actual_source_input_tokens": {
+      "high": 8000310,
+      "old": 0,
+      "pretrain": 0
+    },
+    "actual_source_supervised_tokens": {
+      "high": 5403649,
+      "old": 0,
+      "pretrain": 0
+    },
+    "fraction_updates_clipped": 0.0
+  },
+  "forced_prefix": {
+    "n": 48,
+    "free_accuracy": 0.5625,
+    "forced_accuracy": 0.5625,
+    "change_pp": 0.0
+  }
+}

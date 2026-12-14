@@ -1,0 +1,81 @@
+[
+  {
+    "name": "replay_15",
+    "updates": 244,
+    "last_tokens": 8000065,
+    "training_wandb": false,
+    "evaluation_wandb_files": [
+      "sft/evaluations/mitigation-20261213-mitigation-v2-replay_15-tokens-8000000/wandb/offline-run-20261213_150935-4397bccc40328e762190f14c/run-4397bccc40328e762190f14c.wandb"
+    ]
+  },
+  {
+    "name": "replay_15_pretrain_5",
+    "updates": 244,
+    "last_tokens": 8000243,
+    "training_wandb": false,
+    "evaluation_wandb_files": [
+      "sft/evaluations/mitigation-20261213-mitigation-v2-replay_15_pretrain_5-tokens-8000000/wandb/offline-run-20261213_152915-bdbb6b09df78bc5473e05d99/run-bdbb6b09df78bc5473e05d99.wandb"
+    ]
+  },
+  {
+    "name": "lora_attention_r16",
+    "updates": 244,
+    "last_tokens": 8000310,
+    "training_wandb": false,
+    "evaluation_wandb_files": [
+      "sft/evaluations/mitigation-20261213-mitigation-v2-lora_attention_r16-tokens-8000000/wandb/offline-run-20261213_163638-c853aec7205f77c76e222618/run-c853aec7205f77c76e222618.wandb"
+    ]
+  },
+  {
+    "name": "lora_all_r16_lr5e-5",
+    "updates": 244,
+    "last_tokens": 8000310,
+    "training_wandb": false,
+    "evaluation_wandb_files": [
+      "sft/evaluations/mitigation-20261213-mitigation-v2-lora_all_r16_lr5e-5-tokens-8000000/wandb/offline-run-20261213_165948-fd5b188ef69703d908798140/run-fd5b188ef69703d908798140.wandb"
+    ]
+  },
+  {
+    "name": "lora_all_r16_lr3e-4",
+    "updates": 244,
+    "last_tokens": 8000310,
+    "training_wandb": false,
+    "evaluation_wandb_files": [
+      "sft/evaluations/mitigation-20261213-mitigation-v2-lora_all_r16_lr3e-4-tokens-8000000/wandb/offline-run-20261213_193021-55ac4f1a93c203a3f1a199f4/run-55ac4f1a93c203a3f1a199f4.wandb"
+    ]
+  },
+  {
+    "name": "lora_all_r16_lr1e-3",
+    "updates": 244,
+    "last_tokens": 8000310,
+    "training_wandb": false,
+    "evaluation_wandb_files": [
+      "sft/evaluations/mitigation-20261213-mitigation-v2-lora_all_r16_lr1e-3-tokens-8000000/wandb/offline-run-20261213_195605-3502822901e1c24591627d90/run-3502822901e1c24591627d90.wandb"
+    ]
+  },
+  {
+    "name": "lora_all_r64",
+    "updates": 244,
+    "last_tokens": 8000310,
+    "training_wandb": false,
+    "evaluation_wandb_files": [
+      "sft/evaluations/mitigation-20261213-mitigation-v2-lora_all_r64-tokens-8000000/wandb/offline-run-20261213_201834-532e346bdad292fa6fa25942/run-532e346bdad292fa6fa25942.wandb"
+    ]
+  },
+  {
+    "name": "rslora_all_r64",
+    "updates": 244,
+    "last_tokens": 8000310,
+    "training_wandb": false,
+    "evaluation_wandb_files": [
+      "sft/evaluations/mitigation-20261213-mitigation-v2-rslora_all_r64-tokens-8000000/wandb/offline-run-20261213_204349-f748e3e6bc7deeee9283841f/run-f748e3e6bc7deeee9283841f.wandb"
+    ]
+  },
+  {
+    "name": "lora_plus_all_r16",
+    "updates": 233,
+    "last_tokens": 7653332,
+    "training_wandb": false,
+    "evaluation_wandb_files": []
+  }
+]
