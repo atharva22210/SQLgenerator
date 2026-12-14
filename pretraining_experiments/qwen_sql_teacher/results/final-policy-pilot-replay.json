@@ -1,0 +1,17 @@
+{
+  "kind": "Post-hoc replay of unchanged pilot generations under finalized selection policy",
+  "tasks": 100,
+  "outcomes": {
+    "accepted": 96,
+    "mysql_result_disagreement": 4
+  },
+  "by_split": {
+    "train": {
+      "accepted": 86
+    },
+    "val": {
+      "accepted": 10,
+      "mysql_result_disagreement": 4
+    }
+  }
+}

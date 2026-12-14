@@ -1,0 +1,11 @@
+{
+  "status": "submitted",
+  "app_url": "https://modal.com/apps/ansh251/main/ap-e5EZeZMmpOwYxlEFm8Vck4",
+  "call_id": "fc-01M9NAJW5Q4YZXDKDP5B2K2YCS",
+  "tasks": 44284,
+  "job_fingerprint": "4e71a6df57f22a4ba055e2edd6e9dbce491e612fae36731b03bbcdd523a945ec",
+  "selection_policy": "teacher_targets_for_all_train_mysql_result_agreement_for_val",
+  "volume": "sqlgen-sft-data",
+  "path": "/sft/sft-prep-20261206-v1/qwen_teacher/qwen-coder7b-full/",
+  "thresholds": null
+}

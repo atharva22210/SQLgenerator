@@ -23,7 +23,9 @@ def generate(attempt: str):
         generated=result[:,width:].tolist()
         return [r[:r.index(0)+1] if 0 in r else r for r in generated]
     expected=json.loads((out/'parity.json').read_text())
-    actual=decode([prompts[j] for j in [0,1343,2316,3061]],4)
+    indices_path=out/'parity-indices.json'
+    indices=json.loads(indices_path.read_text()) if indices_path.exists() else [0,1343,2316,3061]
+    actual=decode([prompts[j] for j in indices],4)
     if actual!=expected:
         raise ValueError(f'Parity failed {actual}, {expected}')
     for start in range(0,len(prompts),256):

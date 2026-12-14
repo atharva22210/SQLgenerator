@@ -1,0 +1,32 @@
+[
+  {
+    "example_id": "sql:train:low:5643",
+    "original_group": "low",
+    "split": "train",
+    "reasoning_tokens": 41,
+    "reasoning": "To find the number of unique marine species in the Arctic Ocean region, we need to count distinct species from the 'arctic_marine_species' table where the region is 'Arctic Ocean'.",
+    "sql": "SELECT COUNT(DISTINCT species) FROM arctic_marine_species WHERE region = 'Arctic Ocean';",
+    "question": "Find the number of unique marine species in the Arctic Ocean region.",
+    "teacher_text": "<think>\nTo find the number of unique marine species in the Arctic Ocean region, we need to count distinct species from the 'arctic_marine_species' table where the region is 'Arctic Ocean'.\n</think>\n<sql>\nSELECT COUNT(DISTINCT species) FROM arctic_marine_species WHERE region = 'Arctic Ocean';\n</sql>"
+  },
+  {
+    "example_id": "sql:val:medium:96377",
+    "original_group": "medium",
+    "split": "val",
+    "reasoning_tokens": 78,
+    "reasoning": "To find the maximum daily oil production in the Niger Delta in 2019, we need to filter the records for the year 2019 and then find the maximum value in the OilProduction column. The relevant columns are OilProduction and Date. We will use the YEAR() function to filter the records for the year 2019 and then apply the MAX() function to find the maximum oil production.",
+    "sql": "SELECT MAX(OilProduction) AS MaxOilProduction\nFROM DailyOilProduction\nWHERE YEAR(Date) = 2019;",
+    "question": "What is the maximum daily oil production in the Niger Delta in 2019?",
+    "teacher_text": "<think>\nTo find the maximum daily oil production in the Niger Delta in 2019, we need to filter the records for the year 2019 and then find the maximum value in the OilProduction column. The relevant columns are OilProduction and Date. We will use the YEAR() function to filter the records for the year 2019 and then apply the MAX() function to find the maximum oil production.\n</think>\n<sql>\nSELECT MAX(OilProduction) AS MaxOilProduction\nFROM DailyOilProduction\nWHERE YEAR(Date) = 2019;\n</sql>"
+  },
+  {
+    "example_id": "sql:train:high:19818",
+    "original_group": "high",
+    "split": "train",
+    "reasoning_tokens": 84,
+    "reasoning": "To find the mass distribution of space debris collected by Chinese missions, we need to:\n1. Select the mass column from the space_debris table.\n2. Filter the rows where the mission column contains the string \"Chinese\".\n3. Group the results by the mass column to get the distribution.\n4. Use the COUNT function to count the number of debris items for each mass.",
+    "sql": "SELECT mass, COUNT(*) AS count\nFROM space_debris\nWHERE mission LIKE '%Chinese%'\nGROUP BY mass;",
+    "question": "What is the mass distribution of space debris collected by Chinese missions?",
+    "teacher_text": "<think>\nTo find the mass distribution of space debris collected by Chinese missions, we need to:\n1. Select the mass column from the space_debris table.\n2. Filter the rows where the mission column contains the string \"Chinese\".\n3. Group the results by the mass column to get the distribution.\n4. Use the COUNT function to count the number of debris items for each mass.\n</think>\n<sql>\nSELECT mass, COUNT(*) AS count\nFROM space_debris\nWHERE mission LIKE '%Chinese%'\nGROUP BY mass;\n</sql>"
+  }
+]

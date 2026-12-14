@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "verified_rows": 42720,
+  "source_rows": 42720,
+  "bins": {
+    "sql/train/high": 13110,
+    "sql/val/medium": 973,
+    "sql/train/low": 13341,
+    "sql/train/medium": 13208,
+    "sql/val/low": 1343,
+    "sql/val/high": 745
+  },
+  "thresholds": {
+    "low": 55,
+    "medium": 79,
+    "high": 512
+  },
+  "excluded": {},
+  "checked_every_row": true,
+  "exact_teacher_body_preserved": true,
+  "new_prompt_prefix_verified": true,
+  "assistant_only_masks_verified": true,
+  "student_system_messages": 0,
+  "family_overlap": 0,
+  "domain_overlap": 0,
+  "tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1"
+}

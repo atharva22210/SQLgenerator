@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "mysql_version": "8.4.13",
+  "cases": [
+    {
+      "case": "different_sql_same_answer",
+      "status": "compared",
+      "equal": true,
+      "ordered": false,
+      "reference_rows": 1,
+      "teacher_rows": 1,
+      "reference_columns": 1,
+      "teacher_columns": 1,
+      "both_empty": false,
+      "both_all_null": false
+    },
+    {
+      "case": "unordered_rows",
+      "status": "compared",
+      "equal": true,
+      "ordered": false,
+      "reference_rows": 2,
+      "teacher_rows": 2,
+      "reference_columns": 1,
+      "teacher_columns": 1,
+      "both_empty": false,
+      "both_all_null": false
+    },
+    {
+      "case": "ordered_rows",
+      "status": "compared",
+      "equal": false,
+      "ordered": true,
+      "reference_rows": 2,
+      "teacher_rows": 2,
+      "reference_columns": 1,
+      "teacher_columns": 1,
+      "both_empty": false,
+      "both_all_null": false
+    },
+    {
+      "case": "duplicates",
+      "status": "compared",
+      "equal": false,
+      "ordered": false,
+      "reference_rows": 2,
+      "teacher_rows": 4,
+      "reference_columns": 1,
+      "teacher_columns": 1,
+      "both_empty": false,
+      "both_all_null": false
+    },
+    {
+      "case": "both_empty",
+      "status": "compared",
+      "equal": true,
+      "ordered": false,
+      "reference_rows": 0,
+      "teacher_rows": 0,
+      "reference_columns": 1,
+      "teacher_columns": 1,
+      "both_empty": true,
+      "both_all_null": false
+    },
+    {
+      "case": "null_vs_zero",
+      "status": "compared",
+      "equal": false,
+      "ordered": false,
+      "reference_rows": 1,
+      "teacher_rows": 1,
+      "reference_columns": 1,
+      "teacher_columns": 1,
+      "both_empty": false,
+      "both_all_null": false
+    },
+    {
+      "case": "missing_column",
+      "status": "teacher_execution_error",
+      "equal": false,
+      "error_code": 1054,
+      "reason": "(1054, \"Unknown column 'missing' in 'field list'\")"
+    }
+  ],
+  "modal_run": "https://modal.com/apps/ansh251/main/ap-8ZeK0FSTQ7RL7qb7EUe2lb"
+}

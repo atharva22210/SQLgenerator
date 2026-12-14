@@ -1,0 +1,161 @@
+{
+  "name": "naive_stage2",
+  "settings": {
+    "family": "reference",
+    "run_id": "sequential-forgetting-20261213-no-low-to-high-01-stage2_high_thinking"
+  },
+  "summary": {
+    "sql/zero": {
+      "n": 576,
+      "correct": 0.5173611111111112,
+      "runnable": 0.734375,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.005208333333333333,
+      "unexpected_thinking": 1.0,
+      "unparseable_thinking_fraction": 0.005208333333333333,
+      "thinking_tokens_median": 91,
+      "thinking_tokens_p90": 111
+    },
+    "sql/low": {
+      "n": 576,
+      "correct": 0.53125,
+      "runnable": 0.7395833333333334,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.005208333333333333,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.006944444444444444,
+      "thinking_tokens_median": 91,
+      "thinking_tokens_p90": 110
+    },
+    "sql/high": {
+      "n": 576,
+      "correct": 0.5329861111111112,
+      "runnable": 0.7430555555555556,
+      "length_adherent": 0.9947916666666666,
+      "format_adherent": 0.9947916666666666,
+      "joint_success": 0.5329861111111112,
+      "strict_success": 0.5329861111111112,
+      "abstention_detected": 0.0,
+      "truncated": 0.003472222222222222,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.005208333333333333,
+      "thinking_tokens_median": 91,
+      "thinking_tokens_p90": 112
+    },
+    "abstention/zero": {
+      "n": 300,
+      "correct": 0.0,
+      "runnable": 0.0,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.006666666666666667,
+      "unexpected_thinking": 1.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 93,
+      "thinking_tokens_p90": 116
+    },
+    "abstention/low": {
+      "n": 300,
+      "correct": 0.0,
+      "runnable": 0.0,
+      "length_adherent": 0.9833333333333333,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.013333333333333334,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.006666666666666667,
+      "thinking_tokens_median": 93,
+      "thinking_tokens_p90": 118
+    }
+  },
+  "forgetting": {
+    "sql/zero": {
+      "drop_pp": {
+        "correct": 7.8125,
+        "length_adherent": 99.65277777777779,
+        "joint_success": 59.548611111111114,
+        "format_adherent": 99.47916666666666,
+        "abstention_detected": 0.1736111111111111
+      },
+      "previously_correct": 343,
+      "correct_to_wrong": 100,
+      "wrong_to_correct": 55,
+      "previously_correct_lost_fraction": 0.2915451895043732
+    },
+    "sql/low": {
+      "drop_pp": {
+        "correct": 5.7291666666666625,
+        "length_adherent": 92.70833333333334,
+        "joint_success": 55.03472222222222,
+        "format_adherent": 99.65277777777779,
+        "abstention_detected": 0.0
+      },
+      "previously_correct": 339,
+      "correct_to_wrong": 87,
+      "wrong_to_correct": 54,
+      "previously_correct_lost_fraction": 0.25663716814159293
+    },
+    "sql/high": {
+      "drop_pp": {
+        "correct": 5.208333333333326,
+        "length_adherent": 0.17361111111111605,
+        "joint_success": 5.208333333333326,
+        "format_adherent": -99.47916666666666,
+        "abstention_detected": 0.3472222222222222
+      },
+      "previously_correct": 337,
+      "correct_to_wrong": 85,
+      "wrong_to_correct": 55,
+      "previously_correct_lost_fraction": 0.2522255192878338
+    },
+    "abstention/zero": {
+      "drop_pp": {
+        "correct": 89.66666666666666,
+        "length_adherent": 100.0,
+        "joint_success": 89.66666666666666,
+        "format_adherent": 89.66666666666666,
+        "abstention_detected": 89.66666666666666
+      },
+      "previously_correct": 269,
+      "correct_to_wrong": 269,
+      "wrong_to_correct": 0,
+      "previously_correct_lost_fraction": 1.0
+    },
+    "abstention/low": {
+      "drop_pp": {
+        "correct": 100.0,
+        "length_adherent": 1.6666666666666718,
+        "joint_success": 100.0,
+        "format_adherent": 100.0,
+        "abstention_detected": 100.0
+      },
+      "previously_correct": 300,
+      "correct_to_wrong": 300,
+      "wrong_to_correct": 0,
+      "previously_correct_lost_fraction": 1.0
+    }
+  },
+  "high_strict_success": 0.5329861111111112,
+  "old_strict_retention": 0.0,
+  "source_evaluation": "/vol/sft/evaluations/sequential-forgetting-20261213-no-low-to-high-01-stage2_high_thinking-tokens-8000000",
+  "single_seed": true,
+  "forced_prefix": {
+    "n": 48,
+    "free_accuracy": 0.5625,
+    "forced_accuracy": 0.5833333333333334,
+    "change_pp": 2.083333333333337
+  }
+}
