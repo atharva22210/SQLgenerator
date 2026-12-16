@@ -349,6 +349,46 @@ class Transformer(nn.Module):
         if isinstance(module, (nn.Linear, nn.Embedding)):
             nn.init.normal_(module.weight, mean=0.0, std=self.config.initializer_range)
 
+    def forward_hidden(self, input_ids: Tensor, *, position_ids: Tensor | None = None,
+                       attention_mask: Tensor | None = None,
+                       attention_layout: AttentionLayout | None = None) -> Tensor:
+        """Encode IDs [B,T] to final normalized features [B,T,D], without a head.
+
+        Distillation projects only selected assistant positions in chunks. This
+        shares the exact SFT encoder while avoiding a full [B,T,V] logit tensor
+        and avoids computing an unused cross-entropy objective.
+        """
+        if input_ids.ndim != 2:
+            raise ValueError("input_ids must have shape [batch, time]")
+        batch, time = input_ids.shape
+        if time == 0 or time > self.config.max_seq_len:
+            raise ValueError(f"time must be between 1 and {self.config.max_seq_len}")
+        if attention_layout is not None and attention_mask is not None:
+            raise ValueError("Pass attention_layout or attention_mask, not both")
+        if position_ids is None:
+            position_ids = torch.arange(time, device=input_ids.device).expand(batch, -1)
+        elif position_ids.shape != input_ids.shape:
+            raise ValueError("position_ids must have shape [batch, time]")
+        if attention_mask is not None:
+            if attention_mask.shape != (batch, time, time) or attention_mask.dtype != torch.bool:
+                raise ValueError("attention_mask must be boolean [batch, time, time]")
+
+        rotations = (self.rope_cosine[position_ids][:, None], self.rope_sine[position_ids][:, None])
+        if attention_layout is not None and not input_ids.is_cuda:
+            attention_mask = attention_layout.dense_mask(batch, time)
+        allowed = None
+        if attention_mask is not None:
+            # Only the reference/custom-mask path materializes causality, once
+            # per forward. The CUDA varlen path uses the kernel's causal flag.
+            causal = torch.ones(time, time, device=input_ids.device, dtype=torch.bool).tril()
+            allowed = attention_mask[:, None] & causal[None, None]
+
+        hidden = self.token_embedding(input_ids)
+        for block in self.blocks:
+            hidden = block(hidden, rotations, allowed, attention_layout)
+        hidden = self.final_norm(hidden)
+        return hidden
+
     def forward(
         self,
         input_ids: Tensor,
@@ -390,38 +430,14 @@ class Transformer(nn.Module):
         if input_ids.ndim != 2:
             raise ValueError("input_ids must have shape [batch, time]")
         batch, time = input_ids.shape
-        if time == 0 or time > self.config.max_seq_len:
-            raise ValueError(f"time must be between 1 and {self.config.max_seq_len}")
         if labels is not None and (labels.shape != input_ids.shape or time < 2):
             raise ValueError("labels must match input_ids and need at least 2 tokens")
         if loss_chunk_size is not None and (loss_chunk_size <= 0 or labels is None):
             raise ValueError("loss_chunk_size must be positive and requires labels")
         if valid_target_count is not None and (labels is None or valid_target_count <= 0):
             raise ValueError("valid_target_count must be positive and requires labels")
-        if attention_layout is not None and attention_mask is not None:
-            raise ValueError("Pass attention_layout or attention_mask, not both")
-        if position_ids is None:
-            position_ids = torch.arange(time, device=input_ids.device).expand(batch, -1)
-        elif position_ids.shape != input_ids.shape:
-            raise ValueError("position_ids must have shape [batch, time]")
-        if attention_mask is not None:
-            if attention_mask.shape != (batch, time, time) or attention_mask.dtype != torch.bool:
-                raise ValueError("attention_mask must be boolean [batch, time, time]")
-
-        rotations = (self.rope_cosine[position_ids][:, None], self.rope_sine[position_ids][:, None])
-        if attention_layout is not None and not input_ids.is_cuda:
-            attention_mask = attention_layout.dense_mask(batch, time)
-        allowed = None
-        if attention_mask is not None:
-            # Only the reference/custom-mask path materializes causality, once
-            # per forward. The CUDA varlen path uses the kernel's causal flag.
-            causal = torch.ones(time, time, device=input_ids.device, dtype=torch.bool).tril()
-            allowed = attention_mask[:, None] & causal[None, None]
-
-        hidden = self.token_embedding(input_ids)
-        for block in self.blocks:
-            hidden = block(hidden, rotations, allowed, attention_layout)
-        hidden = self.final_norm(hidden)
+        hidden = self.forward_hidden(input_ids, position_ids=position_ids,
+                                     attention_mask=attention_mask, attention_layout=attention_layout)
         if loss_chunk_size is not None:
             targets = labels[:, 1:]
             valid_count = valid_target_count

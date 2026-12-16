@@ -1,8 +1,9 @@
 # Distillation: off-policy, on-policy, and self-distillation
 
-Status: approved experiment design, December 15, 2026. This README does not
-implement or launch the experiments. D1 is excluded from the new run matrix;
-existing SFT experiments remain historical references.
+Status: D2 GPU pilot passed December 16, 2026; the separate 2M-token screen
+is running. Evaluation will include SQL pass@4. Quality results are pending. See [D2 implementation and commands](off_policy_kd/README.md).
+D1 is excluded from the new run matrix; existing SFT experiments remain
+historical references. Other distillation arms remain plans.
 
 ## Question and predictions
 
@@ -28,10 +29,17 @@ Workspace: ansh251
 Environment: main
 Volume: sqlgen-sft-data
 Mounted initializer:
-/vol/sft/runs/mitigation-20261213-mitigation-v2-replay_15_pretrain_5/latest.pt
+/vol/sft/runs/qwen-filtered-high-token-share-8m-20261215-v1/latest.pt
 ```
 
-This model already supports zero, low, and high response formats. Stage 1's
+D2 now starts from the user-selected December 15 token-share SFT run, trained
+on zero/low/medium/high SQL and abstention with filtered high data. It completed
+8,000,025 input tokens in 244 updates. Its SFT token shares were 23.75% zero SQL,
+27.95% low SQL, 27.68% medium SQL, 15.62% high SQL, and 5% abstention. D2
+retains its 7,454 accepted high examples but keeps the separately agreed 85/15
+distillation mixture. This supersedes the earlier replay/pretraining initializer.
+
+This model already supports the response formats. Stage 1's
 high-format adherence was zero, which could starve a strict self-training
 acceptance filter. Do not initialize an arm from another distillation arm.
 
@@ -44,11 +52,13 @@ input tokens**. Within old-task replay, preserve the existing sampler:
 
 - SQL versus abstention: **95:5 example-sampling probability**, not token share.
 - Zero and low variants remain represented as in the previous old-task stream.
-- Apply ordinary assistant-only supervised loss on replay examples.
-- Apply the arm-specific distillation/self-training objective on high examples.
+- **D2 uses GOLD distillation on every sampled example**, including old-task
+  SQL and abstention. Hard-target cross-entropy weight is zero everywhere.
+- This supersedes D2's earlier proposal of supervised loss on old replay.
+  Other arms' replay losses must be finalized before implementing those arms.
 
-The initializer previously saw 5% pretraining replay; these new arms do not add
-a separate pretraining stream. The historical naive high-only and replay runs
+The selected initializer used 5% abstention tokens, not pretraining replay.
+D2 adds no separate pretraining stream. The historical naive high-only and replay runs
 are references, not equal-compute controls for additional training. Without a
 new matched SFT continuation, an improvement over the initializer cannot be
 attributed exclusively to distillation rather than further training.
@@ -191,15 +201,15 @@ Report separate columns, not only a combined score:
 - Zero/low/high MySQL execution accuracy.
 - Format adherence, including the requested budget marker.
 - Thinking-length adherence and reasoning-token distributions.
-- Strict success: correct output AND length adherence AND format adherence.
 - Abstention proxy accuracy and false abstention on answerable SQL prompts.
 - Paired correct-to-wrong and wrong-to-correct counts versus the initializer.
 - Coverage/acceptance, alignment failures, teacher calls, throughput, GPU memory,
   and generation/scoring/training/evaluation costs separately.
 
-Retain fixed-response component NLL and budget-sensitivity probes where useful,
-with their existing limitations: NLL is conditional imitation rather than SQL
-correctness; marker sensitivity alone does not establish length control.
+D2 evaluation is limited to the five requested groups above: SQL accuracy,
+format/length adherence, reasoning-length quantiles, abstention/false abstention,
+and paired correctness transitions. Loss/alignment measurements remain internal
+training diagnostics, not additional evaluation criteria.
 Exclude the previously discarded F1/F2/F3 metrics.
 
 The first screen uses one seed; small gaps are provisional. Any final superiority
@@ -228,8 +238,10 @@ JSON, acceptance/alignment diagnostics and source links. Persist offline metrics
 and produce local CSVs/plots without requiring the expired hosted W&B trial.
 Do not label configured logging as verified until actual history is inspected.
 
-These subfolders and artifacts are planned; this documentation commit does not
-claim they are implemented or that any distillation results have been measured.
+D2 now has its own [implementation details and commands](off_policy_kd/README.md)
+and [measured takeaways](off_policy_kd/Takeaways.md). Its A10 pilot and 2M-token
+training screen completed; paired greedy and pass@4 evaluation is running.
+Other arm subfolders remain planned. D2 quality improvement is not yet measured.
 
 ## Sources
 

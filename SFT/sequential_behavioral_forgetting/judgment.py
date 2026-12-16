@@ -59,17 +59,13 @@ def judge(evaluation_name: str, baseline_name: str = '', stage_tokens: int = 0,
             scored.append(dict(row, **metrics, text=text, truncated=not stopped,
                                abstention_detected=stopped and explicit_abstention(text),
                                unexpected_thinking=row['budget']=='zero' and '<think' in text.lower()))
-    db, socket = '/tmp/forgetting-mysql', '/tmp/forgetting.sock'
-    subprocess.run(['mysqld', '--initialize-insecure', '--user=root', '--datadir='+db], check=True)
-    server = subprocess.Popen(['mysqld', '--user=root', '--datadir='+db, '--socket='+socket,
-        '--pid-file=/tmp/forgetting.pid', '--skip-networking',
-        '--sql-mode=STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,NO_ENGINE_SUBSTITUTION,ANSI_QUOTES'])
     def connect(role):
         conn = pymysql.connect(user='root' if role=='admin' else 'valreader', unix_socket=socket, autocommit=True)
         with conn.cursor() as cur:
             cur.execute('SET SESSION max_execution_time=5000')
         return conn
-    try:
+    from .mysql_runtime import isolated_mysql_server
+    with isolated_mysql_server() as (db,socket):
         for _ in range(120):
             try:
                 admin = connect('admin')
@@ -128,6 +124,3 @@ def judge(evaluation_name: str, baseline_name: str = '', stage_tokens: int = 0,
         volume.commit()
         print(json.dumps(results), flush=True)
         return results
-    finally:
-        server.terminate()
-        server.wait(timeout=30)

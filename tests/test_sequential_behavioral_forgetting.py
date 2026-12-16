@@ -94,6 +94,21 @@ class ForgettingTests(unittest.TestCase):
         self.assertEqual(rows[0]['error'], 'prediction_parser_recursion_limit')
         worker.close.assert_called_once()
 
+    def test_parser_internal_error_counts_as_failed_candidate_and_continues(self):
+        from pretraining_experiments.mysql_sft_pilot import judge
+        worker = Mock()
+        worker.one.return_value = dict(status='accepted')
+        fixture = dict(index=0, context='CREATE TABLE t (x INT);', reference='SELECT 1', group='heldout')
+        with patch.object(judge, 'Worker', return_value=worker), \
+             patch.object(judge, 'execute', return_value=[(1,)]), \
+             patch.object(judge, 'validate_sql', side_effect=[AttributeError('error_messages'), None]):
+            rows = judge.judge_rows([fixture], [dict(index=0, generated_sql='SELECT broken('),
+                                                  dict(index=0, generated_sql='SELECT 1')])
+        self.assertFalse(rows[0]['correct'])
+        self.assertEqual(rows[0]['error'], 'prediction_parser_attribute_error')
+        self.assertTrue(rows[1]['correct'])
+        worker.close.assert_called_once()
+
 
 if __name__ == '__main__':
     unittest.main()

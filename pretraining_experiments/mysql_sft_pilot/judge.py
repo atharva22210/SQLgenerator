@@ -51,7 +51,14 @@ def judge_rows(fixtures, predictions):
             correct = runnable = same_rows = False
             error = None
             try:
-                validate_sql(row["context"], sql)
+                try:
+                    validate_sql(row["context"], sql)
+                except AttributeError as exc:
+                    # SQLGlot 29 can raise an internal AttributeError for a
+                    # malformed function expression. Limit this guard to the
+                    # untrusted candidate parser: fixture/database failures
+                    # must still surface instead of becoming model errors.
+                    raise Rejected('prediction_parser_attribute_error') from exc
                 got = execute(worker.eval, sql)
                 runnable = True
                 same_rows = Counter(got) == Counter(gold)

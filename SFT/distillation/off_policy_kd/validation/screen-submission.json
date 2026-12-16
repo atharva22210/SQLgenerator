@@ -1,0 +1,20 @@
+{
+  "label": "d2-filtered-high-20261216-v1",
+  "target_additional_tokens": 2000000,
+  "modal_url": "https://modal.com/apps/ansh251/main/ap-yMZN7nrMnhhamrZgD3QoJn",
+  "pilot_passed": true,
+  "automatic_evaluation": true,
+  "pass4": {
+    "n": 4,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": -1,
+    "seed": 42,
+    "max_tokens": 1536
+  },
+  "evaluation_models": [
+    "selected_initializer",
+    "D2_2M_snapshot"
+  ],
+  "status": "started; quality results pending"
+}

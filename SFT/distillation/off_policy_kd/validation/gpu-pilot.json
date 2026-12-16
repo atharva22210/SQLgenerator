@@ -1,0 +1,26 @@
+{
+  "pilot_label": "d2-filtered-high-20261216-v1-pilot",
+  "updates": 2,
+  "tokens": 65695,
+  "additional_training_only": true,
+  "teacher_gradients_verified_absent": true,
+  "metrics": [
+    {
+      "non_padding_tokens": 32904,
+      "distill/aligned_loss": 1.1405273699436287,
+      "train/grad_norm": 0.8212381601333618,
+      "perf/input_tokens_per_second": 549.2720626933856,
+      "perf/peak_allocated_bytes": 16096098304,
+      "hard_ce_weight": 0.0
+    },
+    {
+      "non_padding_tokens": 65695,
+      "distill/aligned_loss": 1.1000635028342087,
+      "train/grad_norm": 0.7759568691253662,
+      "perf/input_tokens_per_second": 558.1712735366517,
+      "perf/peak_allocated_bytes": 16413444608,
+      "hard_ce_weight": 0.0
+    }
+  ],
+  "modal_url": "https://modal.com/apps/ansh251/main/ap-pcBL17M7GMKxhPs69U92ED"
+}

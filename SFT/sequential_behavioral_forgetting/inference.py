@@ -12,7 +12,7 @@ image = (modal.Image.debian_slim(python_version='3.12')
 
 @app.function(image=image, gpu='A10', volumes={'/vol': volume}, timeout=14400,
               memory=16384, max_containers=1, scaledown_window=2)
-def generate(evaluation_name: str):
+def generate(evaluation_name: str, with_pass4: bool = False):
     """Generate greedy completions with raw token prompts, not a chat template.
 
     The exported tiny model uses head_dim=56. vLLM's FlexAttention supports
@@ -63,4 +63,29 @@ def generate(evaluation_name: str):
             path.write_text(json.dumps(rows))
             volume.commit()
         print(f'vLLM: {min(start+256,len(prompts))}/{len(prompts)}', flush=True)
+    if with_pass4:
+        # Keep the greedy history unchanged. Four stochastic candidates are
+        # additional SQL-only measurements; abstention has no execution pass@4.
+        settings=dict(n=4,temperature=.8,top_p=.95,top_k=-1,seed=42,
+                      max_tokens=1536,stop_token_ids=[0])
+        metadata=out/'pass4-sampling.json'
+        if metadata.exists() and json.loads(metadata.read_text())!=settings:
+            raise ValueError('Cannot resume pass@4 with different sampling parameters')
+        metadata.write_text(json.dumps(settings,indent=2));volume.commit()
+        panel=json.loads((out/'fixtures.json').read_text())
+        indices=[i for i,row in enumerate(panel) if row['kind']=='sql']
+        sampled_options=SamplingParams(**settings,detokenize=False)
+        for start in range(0,len(indices),64):
+            path=out/f'pass4-generations-{start}.json'
+            if path.exists():continue
+            selected=indices[start:start+64]
+            sampled=engine.generate([dict(prompt_token_ids=prompts[i]) for i in selected],
+                                    sampled_options,use_tqdm=False)
+            rows=[]
+            for index,response in zip(selected,sampled,strict=True):
+                if len(response.outputs)!=4:raise ValueError('Expected four candidates')
+                rows.append(dict(original_index=index,candidates=[dict(ids=list(r.token_ids),
+                    finish_reason=r.finish_reason,stop_reason=r.stop_reason) for r in response.outputs]))
+            path.write_text(json.dumps(rows));volume.commit()
+            print(f'vLLM pass@4: {min(start+64,len(indices))}/{len(indices)} prompts',flush=True)
     return str(out)

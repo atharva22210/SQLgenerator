@@ -1,0 +1,32 @@
+{
+  "student_vocabulary": 32768,
+  "teacher_tokenizer_vocabulary": 151665,
+  "teacher_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "shared_entries_including_eos": 24996,
+  "checks": [
+    {
+      "kind": "sql",
+      "budget": "zero",
+      "student_targets": 18,
+      "teacher_targets": 19,
+      "aligned_groups": 14,
+      "coverage": 1.0
+    },
+    {
+      "kind": "sql",
+      "budget": "low",
+      "student_targets": 30,
+      "teacher_targets": 30,
+      "aligned_groups": 21,
+      "coverage": 1.0
+    },
+    {
+      "kind": "abstention",
+      "budget": "low",
+      "student_targets": 26,
+      "teacher_targets": 26,
+      "aligned_groups": 21,
+      "coverage": 1.0
+    }
+  ]
+}

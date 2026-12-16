@@ -1,0 +1,23 @@
+{
+  "run_id": "qwen-filtered-high-token-share-8m-20261215-v1",
+  "checkpoint": "/vol/sft/runs/qwen-filtered-high-token-share-8m-20261215-v1/latest.pt",
+  "completed_tokens": 8000025,
+  "updates": 244,
+  "mixture_unit": "non_padding_input_tokens",
+  "sft_input_shares": {
+    "sql/zero": 0.2375,
+    "sql/low": 0.2795477604917213,
+    "sql/medium": 0.2767608740405258,
+    "sql/high": 0.15619136546775284,
+    "abstention/zero": 0.01666666666666668,
+    "abstention/low": 0.01666666666666668,
+    "abstention/medium": 0.01666666666666668
+  },
+  "accepted_high_rows": 7454,
+  "high_audit": "/vol/sft/sft-prep-20261206-v1/qwen_teacher/qwen-coder7b-full-c200/audits/high-train-7d023470df64d55b/summary.json",
+  "high_audit_sha256": "98c91bb25d2aa03ed9ea2b7f10feb70695dbca8d837ce413efadaa3fad4d4656",
+  "sql_manifest_sha256": "6773605510e81731e3d38f66c03e9f8250861b3b56ad56d093e2874b6f50248d",
+  "other_manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+  "tokenizer_sha256": "05b8bb66ea18f8328e785424de06fd6653c9147a7dbe686a4dd1627e224e85a1",
+  "verification": "Saved config, history and export metadata agree; D2 prepare additionally verifies native checkpoint and full audit decisions before GPU allocation."
+}
