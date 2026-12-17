@@ -12,24 +12,31 @@ app=modal.App('sqlgen-d2-report')
 
 
 @app.function(image=image,volumes={'/vol':volume},cpu=1,memory=2048,timeout=300)
-def report(label,evaluation_name):
-    """Project saved raw judgments onto the requested metrics and write reports."""
+def report(label,evaluation_name,with_pass4=True):
+    """Write measured metrics; omitted sampling is never represented as zero.
+
+    Greedy-only reports have a separate suffix so recovering this cheaper stage
+    cannot overwrite an earlier report that also measured sampled pass@4.
+    """
     volume.reload();source=Path('/vol/sft/evaluations')/evaluation_name
     rows=json.loads((source/'scored.json').read_text())
     baseline=json.loads((source.parent/BASELINE_EVAL/'scored.json').read_text())
     metrics=evaluation_metrics(rows,baseline)
     sampled=source.parent/(evaluation_name+'-pass4')
-    pass4=aggregate_pass4(json.loads((sampled/'scored.json').read_text()))
-    if set(pass4)!={key for key in metrics if key.startswith('sql/')}:
-        raise ValueError('pass@4 is missing SQL budget groups')
-    for key,value in pass4.items():
-        if metrics[key]['n']!=value['n']:raise ValueError('pass@4 and greedy prompt counts differ')
-        metrics[key]['pass_at_4']=value['pass_at_4']
+    if with_pass4:
+        pass4=aggregate_pass4(json.loads((sampled/'scored.json').read_text()))
+        if set(pass4)!={key for key in metrics if key.startswith('sql/')}:
+            raise ValueError('pass@4 is missing SQL budget groups')
+        for key,value in pass4.items():
+            if metrics[key]['n']!=value['n']:raise ValueError('pass@4 and greedy prompt counts differ')
+            metrics[key]['pass_at_4']=value['pass_at_4']
     manifest=json.loads((Path('/vol/sft/distillation/off_policy_kd')/label/'manifest.json').read_text())
     result=dict(metrics=metrics,initializer=manifest['resolved_settings']['initializer'],
         source_evaluation=str(source),baseline_evaluation=BASELINE_EVAL,
-        pass4_sampling=json.loads((sampled/'sampling.json').read_text()))
-    out=Path('/vol/sft/distillation/off_policy_kd')/label/'results'/evaluation_name
+        pass4_evaluated=with_pass4,
+        pass4_sampling=json.loads((sampled/'sampling.json').read_text()) if with_pass4 else None)
+    report_name=evaluation_name if with_pass4 else evaluation_name+'-greedy'
+    out=Path('/vol/sft/distillation/off_policy_kd')/label/'results'/report_name
     out.mkdir(parents=True,exist_ok=True)
     lines=['# D2 off-policy distillation','', '## Question','',
         'Does distillation improve the selected four-budget SFT checkpoint while preserving its behavior?',
@@ -51,9 +58,10 @@ def report(label,evaluation_name):
         'Inspect transitions and adherence separately; no combined strict score is used.',
         '', '## Limitations','',
         'One seed, reused validation, fixture-result agreement and lexical abstention proxy. '
-        'No equal-compute SFT-continuation control. Reasoning quantiles use parseable traces. '
-        'Pass@4 uses four sampled completed SQL candidates (temperature 0.8, top-p 0.95, seed 42); '
-        'it measures execution success, with format/length scored separately on greedy outputs.',
+        'No equal-compute SFT-continuation control. Reasoning quantiles use parseable traces. '+
+        ('Pass@4 uses four sampled completed SQL candidates (temperature 0.8, top-p 0.95, seed 42); '
+         'it measures execution success, with format/length scored separately on greedy outputs.'
+         if with_pass4 else 'Sampled pass@4 was not evaluated in this greedy-only recovery.'),
         '', '## Next experiment','',
         'Review the 2M screen before continuing with the same settings.',
         '', f'Source: {source}; initializer: {result["initializer"]}.']

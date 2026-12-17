@@ -122,6 +122,12 @@ settings and `--mode train`. `--peak-lr` must remain identical on resume. A new
 recipe requires a new label. Re-running pilot mode adds at most two updates to
 its independent pilot checkpoint; it never starts the main screen.
 
+For a greedy-only recovery, use `--mode evaluate-greedy` with the existing
+label and token target. This keeps the same frozen panel, 1,536-token cap,
+parity checks and MySQL scorer, reuses saved greedy shards, and does not generate
+or score sampled pass@4 candidates. Reports use an additional `-greedy` suffix
+so earlier full reports remain intact; omitted pass@4 is unmeasured, not zero.
+
 GPU allocation is A10, one container at a time. The completed pilot measured
 approximately 549–558 input tokens/second; this two-update measurement includes
 the training workload and is not an end-to-end evaluation-time estimate.
