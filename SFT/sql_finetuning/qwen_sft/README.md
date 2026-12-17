@@ -1,7 +1,12 @@
-# Qwen SQL post-training experiments
+# Training our model on Qwen-written SQL answers
+
+Qwen is the frozen answer generator. The model being fine-tuned is our own
+48.6M pretrained Transformer. The optimizer search is a [separate earlier
+experiment](../initial_sft/search_takeaways.md), not the run called "full" below.
+For all phases and the later filtering experiments, use the [experiment guide](../README.md).
 
 The 8M-input-token mixture B checkpoint is the reference for subsequent SQL
-experiments. On the frozen MySQL panel it matched 1,889 of 3,061 original
+experiments. In its historical evaluation it matched 1,889 of 3,061 original
 prompts (61.71%) and 343 of 576 zero-thinking prompts (59.55%). A and C used
 the same model initializer, schedule and evaluation inputs.
 
@@ -36,8 +41,13 @@ uv run --locked modal run --detach --profile ansh251 --env main \
   -m SFT.sql_finetuning.qwen_sft.run::run --run-label repeat-01 --arms AC
 ```
 
-The data generator and publisher record the settings used for the zero-thinking
-backfill. Existing published releases can be consumed directly through the
-training launcher. For the next phase, test forgetting with the same held-out
-questions before and after a switch to high-only SQL. The planned LIMA data
-quantity runs were dropped.
+The data generator and publisher record the zero-thinking release settings.
+The [sequential forgetting experiment](../../sequential_behavioral_forgetting/takeaways.md)
+and [mitigation comparison](../../catastrophic_forgetting_mitigation/results/20261213-mitigation-v2/Takeaways.md)
+are completed follow-ups. The planned LIMA data-quantity runs were dropped.
+
+Later filtering comparisons use a newer judge and matched vLLM decoding; they
+regenerate/rescore the original B checkpoint as a control. Its matched-engine
+original-prompt accuracy is 60.24%, not the 61.71% historical rate above. The
+[filtering report](../token_share/takeaways.md) preserves all three evaluations
+and explains which baseline belongs in each comparison.

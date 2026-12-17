@@ -105,12 +105,21 @@ def chat_pool(directory):
 
 @app.function(image=image, gpu='A10', max_containers=2, memory=16384, timeout=14400,
               volumes={'/vol': volume}, secrets=[wandb_secret], scaledown_window=2)
-def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw", batch_tokens: int = BATCH, weight_decay: float = .01, mixture: str = "B", curriculum_stage: str = "", initial_checkpoint: str = "", wandb_entity: str = "", wandb_mode: str = "online", mitigation: dict | None = None):
+def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw", batch_tokens: int = BATCH, weight_decay: float = .01, mixture: str = "B", curriculum_stage: str = "", initial_checkpoint: str = "", wandb_entity: str = "", wandb_mode: str = "online", mitigation: dict | None = None, token_mixture: dict | None = None, high_filter: str = ""):
     """Train from raw weights, preserving exact sample order on checkpoint resume.
 
     attempt identifies a single writer's checkpoint directory; target is the
     screen or full-run budget. Checkpoints keep optimizer, RNG and shuffled
     question order so the winning candidate can continue its original schedule.
+
+    token_mixture optionally switches standalone mixture B to cumulative input-
+    token shares. Its audit_summary selects passing high source IDs; sql_fraction
+    and zero_sql_fraction control SQL versus abstention and zero within SQL.
+    Saved encoded rows remain whole and their labels stay unshifted. This option
+    shares the existing optimizer, token schedule, loss weighting and checkpoints.
+    high_filter instead applies only the audit's high-target selection mask,
+    preserving the historical example-probability RNG draws and shuffled trace
+    order. The two experiment modes are intentionally mutually exclusive.
     """
     import torch
     from model.transformer_35m import Transformer, TransformerConfig
@@ -119,6 +128,10 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
 
     from itertools import islice
     from training.sft_dataset import iter_examples
+    if token_mixture is not None and (mitigation is not None or curriculum_stage or mixture != 'B'):
+        raise ValueError('Explicit token shares require a standalone mixture B run')
+    if high_filter and (token_mixture is not None or mitigation is not None or curriculum_stage or mixture != 'B'):
+        raise ValueError('High-only filtering requires the original standalone mixture B sampler')
     if curriculum_stage not in ('', 'stage1_no_and_low_thinking', 'stage2_high_thinking'):
         raise ValueError('Unknown curriculum stage')
     if wandb_mode not in ('online', 'offline', 'disabled'):
@@ -132,6 +145,11 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
     # groups available for the frozen generation panel. This is low-SQL loss.
     validation = list(islice(iter_examples(SQL, 'sql/val/low'), 8))
     buckets, traces, questions, anchors = pools()
+    filter_evidence = None
+    if high_filter:
+        from SFT.sql_finetuning.token_share.data import filter_high_traces
+        traces, filter_evidence = filter_high_traces(SQL, traces, high_filter)
+        questions = sorted(traces)
     all_traces = list(traces.values())
     if curriculum_stage:
         budget = 'low' if curriculum_stage.startswith('stage1') else 'high'
@@ -181,7 +199,15 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
     else:
         raise ValueError('Unknown optimizer')
     processed = update = cursor = 0
+    exposure = {f'{kind}/{b}':dict(input_tokens=0, supervised_tokens=0, examples=0)
+                for kind, budgets in [('sql',('zero','low','medium','high')),('abstention',('zero','low','medium'))]
+                for b in budgets} if high_filter else None
     sampler = None
+    token_sampler = None
+    token_evidence = None
+    if token_mixture is not None:
+        from SFT.sql_finetuning.token_share.data import build_sampler
+        token_sampler, token_evidence = build_sampler(token_mixture, SQL, all_traces, direct, buckets)
     if mitigation is not None:
         from SFT.catastrophic_forgetting_mitigation.sampling import ReplaySampler
         sampler = ReplaySampler(mitigation, [r for r in all_traces if r['budget']=='high'],
@@ -194,6 +220,10 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
             raise ValueError('Cannot resume a different curriculum stage')
         if state.get('mitigation') != mitigation:
             raise ValueError('Cannot resume with changed mitigation settings')
+        if state.get('token_mixture') != token_mixture:
+            raise ValueError('Cannot resume with changed token mixture settings')
+        if state.get('high_filter', '') != high_filter:
+            raise ValueError('Cannot resume with changed high filter')
         if (state['search_peak'] != peak or state.get('optimizer_name', 'adamw') != optimizer_name
                 or state.get('batch_tokens', BATCH) != batch_tokens
                 or state.get('weight_decay', .01) != weight_decay
@@ -205,6 +235,10 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
         processed, update = state['tokens'], state['update']
         if sampler is not None:
             sampler.load_state_dict(state['sampler'])
+        if token_sampler is not None:
+            token_sampler.load_state_dict(state['token_sampler'])
+        if high_filter:
+            exposure = state['example_exposure']
     else:
         rng.shuffle(questions)
     del state
@@ -224,21 +258,31 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
                   batch_tokens=batch_tokens, hidden_decay=weight_decay, init=str(initializer), curriculum_stage=curriculum_stage,
                   sql_manifest=hashlib.sha256((SQL/'manifest.json').read_bytes()).hexdigest(),
                   other_manifest=hashlib.sha256((ROOT/'manifest.json').read_bytes()).hexdigest())
+    if token_mixture is not None:
+        # Keep historical example-probability labels out of token-based runs.
+        for key in ('sql_probability','abstention_probability','chat_probability','direct_sql_probability'):
+            config.pop(key)
+        config.update(token_mixture=token_mixture, token_mixture_evidence=token_evidence,
+                      mixture_unit='non_padding_input_tokens')
     if mitigation is not None:
         config['mitigation'] = mitigation
         config['trainable_parameters'] = sum(p.numel() for p in model.parameters() if p.requires_grad)
         config['total_parameters_including_adapters'] = sum(p.numel() for p in model.parameters())
+    if high_filter:
+        config.update(high_filter=high_filter, high_filter_evidence=filter_evidence,
+                      mixture_unit='example_probability')
     config_path = directory/'config.json'
-    if curriculum_stage and path.exists() and json.loads(config_path.read_text()) != config:
+    if (curriculum_stage or token_mixture is not None or high_filter) and path.exists() and json.loads(config_path.read_text()) != config:
         raise ValueError('Resume configuration or dataset identity differs')
     config_path.write_text(json.dumps(config))
     tracker = None
     if wandb_entity and wandb_mode != 'disabled':
         import wandb
-        tracker = wandb.init(entity=wandb_entity, project='sqlgen-sequential-behavioral-forgetting',
+        tracker = wandb.init(entity=wandb_entity, project='sqlgen-sql-finetuning' if token_mixture or high_filter else 'sqlgen-sequential-behavioral-forgetting',
                              name=attempt, id=hashlib.sha256(attempt.encode()).hexdigest()[:24],
                              resume='allow' if wandb_mode == 'online' else None,
-                             mode=wandb_mode, dir=str(directory), config=config)
+                             mode=wandb_mode, dir=str(directory), config=config,
+                             settings=wandb.Settings(base_url='https://api.forge.coreweave.com') if token_mixture or high_filter else None)
         tracker.define_metric('non_padding_tokens')
         tracker.define_metric('*', step_metric='non_padding_tokens')
         (directory/'wandb.json').write_text(json.dumps(dict(mode=wandb_mode,
@@ -253,6 +297,11 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
             next_stop = min([s for s in (2_000_000,4_000_000,8_000_000) if s>processed],default=target) if mitigation else target
             batch_target = min(batch_tokens, target-processed, next_stop-processed)
             while tokens < batch_target:
+                if token_sampler is not None:
+                    row = token_sampler.next()
+                    rows.append(row)
+                    tokens += row['sequence_length']
+                    continue
                 if sampler is not None:
                     row = sampler.next()
                     rows.append(row)
@@ -307,6 +356,25 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
             metrics['perf/input_tokens_per_second'] = tokens / (time.perf_counter() - update_start)
             if companion_peak is not None:
                 metrics['train/companion_lr'] = optimizer.adamw.param_groups[0]['lr']
+            if token_sampler is not None:
+                metrics.update(token_sampler.metrics())
+                metrics['perf/peak_allocated_bytes'] = torch.cuda.max_memory_allocated()
+                metrics['perf/peak_reserved_bytes'] = torch.cuda.max_memory_reserved()
+            if exposure is not None:
+                # Observational counters add no RNG draws and cannot change
+                # the historical sampling sequence or assistant-loss weights.
+                for row in rows:
+                    counts = exposure[row['kind']+'/'+row['budget']]
+                    counts['input_tokens'] += row['sequence_length']
+                    counts['supervised_tokens'] += row['supervised_tokens']
+                    counts['examples'] += 1
+                total_supervised = sum(v['supervised_tokens'] for v in exposure.values())
+                for key, counts in exposure.items():
+                    prefix = 'mixture/'+key.replace('/','_')
+                    metrics.update({prefix+'/'+name:value for name,value in counts.items()})
+                    metrics[prefix+'/input_share'] = counts['input_tokens']/processed
+                    metrics[prefix+'/supervised_share'] = counts['supervised_tokens']/total_supervised
+                metrics['perf/peak_allocated_bytes'] = torch.cuda.max_memory_allocated()
             snapshot_stops = [stop for stop in (2_000_000,4_000_000,8_000_000)
                               if processed-tokens < stop <= processed] if mitigation else []
             checkpoint_due = update == 1 or update % 50 == 0 or processed >= target or bool(snapshot_stops)
@@ -337,6 +405,10 @@ def screen(peak: float, attempt: str, target: int, optimizer_name: str = "adamw"
                                 run_id=attempt, curriculum_stage=curriculum_stage)
                 if mitigation is not None:
                     saved.update(mitigation=mitigation, sampler=sampler.state_dict())
+                if token_sampler is not None:
+                    saved.update(token_mixture=token_mixture, token_sampler=token_sampler.state_dict())
+                if high_filter:
+                    saved.update(high_filter=high_filter, example_exposure=exposure)
                 if is_adapter:
                     saved.update(adapter_state=adapters.adapter_state(model), base_checkpoint=str(initializer))
                 torch.save(saved, temporary)

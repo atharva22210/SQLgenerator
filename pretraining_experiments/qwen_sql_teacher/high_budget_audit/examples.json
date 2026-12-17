@@ -1,0 +1,62 @@
+{
+  "selection": "First 3 mismatches in source-ID-sorted first checkpoint; illustrative, not representative",
+  "records": [
+    {
+      "source_id": "10001",
+      "original_group": "high",
+      "question": "Which organizations have provided aid to more than 1000 refugees in Latin America since 2016?",
+      "reference_sql": "SELECT aid.organization FROM aid WHERE location = 'Latin America' AND amount > 1000 GROUP BY organization HAVING COUNT(DISTINCT id) > 1;",
+      "teacher_sql": "SELECT organization\nFROM aid\nWHERE location = 'Latin America' AND provide_date >= '2016-01-01'\nGROUP BY organization\nHAVING SUM(amount) > 1000;",
+      "reasoning_tokens": 84,
+      "comparison": {
+        "status": "compared",
+        "equal": false,
+        "ordered": false,
+        "reference_rows": 0,
+        "teacher_rows": 4,
+        "reference_columns": 1,
+        "teacher_columns": 1,
+        "both_empty": false,
+        "both_all_null": false
+      }
+    },
+    {
+      "source_id": "10031",
+      "original_group": "high",
+      "question": "Which cybersecurity policies were added or updated in the last month and apply to remote access?",
+      "reference_sql": "SELECT policy_id, policy_name FROM Policies WHERE policy_category = 'remote access' AND (policy_date BETWEEN DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH) AND CURRENT_DATE OR (policy_date < DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH) AND EXISTS (SELECT * FROM Policies AS updated_policies WHERE updated_policies.policy_id = Policies.policy_id AND updated_policies.policy_date BETWEEN DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH) AND CURRENT_DATE)));",
+      "teacher_sql": "SELECT policy_name\nFROM Policies\nWHERE (policy_date >= DATE_SUB(CURDATE(), INTERVAL 1 MONTH) OR policy_date IS NULL)\nAND policy_applies_to = 'remote access';",
+      "reasoning_tokens": 105,
+      "comparison": {
+        "status": "compared",
+        "equal": false,
+        "ordered": false,
+        "reference_rows": 0,
+        "teacher_rows": 0,
+        "reference_columns": 2,
+        "teacher_columns": 1,
+        "both_empty": true,
+        "both_all_null": false
+      }
+    },
+    {
+      "source_id": "10041",
+      "original_group": "high",
+      "question": "List all network towers in the city of Texas that have a latitude value between -98.4 and -98.3.",
+      "reference_sql": "SELECT tower_id, city, latitude FROM network_towers WHERE city = 'Texas' AND latitude BETWEEN -98.4 AND -98.3;",
+      "teacher_sql": "SELECT tower_id FROM network_towers WHERE city = 'Texas' AND latitude BETWEEN -98.4 AND -98.3;",
+      "reasoning_tokens": 87,
+      "comparison": {
+        "status": "compared",
+        "equal": false,
+        "ordered": false,
+        "reference_rows": 0,
+        "teacher_rows": 0,
+        "reference_columns": 3,
+        "teacher_columns": 1,
+        "both_empty": true,
+        "both_all_null": false
+      }
+    }
+  ]
+}

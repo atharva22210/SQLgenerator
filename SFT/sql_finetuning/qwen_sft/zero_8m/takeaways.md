@@ -1,29 +1,70 @@
-# Restoring direct SQL answers in mixture B
+# Training with direct SQL answers as well as reasoning
 
-## Question and prediction
+Restoring direct-answer supervision improved historical SQL accuracy in this
+single run. Zero-thinking answers were about as accurate as the original
+instructions on the matched question subset.
 
-Does restoring the planned direct-answer share let the model answer with a zero-thinking prompt while preserving SQL execution accuracy? No numerical prediction was recorded.
+## Question
+
+Does adding zero-thinking training targets help our model answer directly while
+preserving correctness on the original reasoning prompts?
+
+## Prediction
+
+Direct-answer supervision was expected to restore zero-thinking behavior. No
+numerical accuracy prediction was recorded.
 
 ## Controlled settings
 
-Train from the same pretrained initializer for 8M non-padding tokens with seed 42, Muon, and a 32,768-token batch target. Sample 95% SQL and 5% abstention by example. Draw 25% of SQL examples from the Qwen zero-thinking pool. Compare identical MySQL fixtures and original prompts with the trace-only checkpoint. Sample 192 questions per original budget with seed 42 and issue an additional zero prompt on each.
+| Setting | Reasoning-only reference | New mixture B run |
+| --- | --- | --- |
+| Starting weights | Same pretrained model | Same pretrained model; fresh training |
+| SQL / abstention draws | 95% / 5% by example | Unchanged |
+| Direct answers within SQL draws | 0% | 25% |
+| Training budget / batch | 8M input tokens / 32,768 target | Unchanged |
+| Optimizer / seed | Same Muon recipe / 42 | Unchanged |
+| Evaluation | Greedy, 1,536-token cap, matching MySQL fixtures | Same original prompts plus 576 zero prompts |
+
+The zero prompts reuse 192 frozen questions per original reasoning group.
+They are not 576 new independent questions beyond the paired subset.
 
 ## Measured results
 
-Training reached update 244 and 8,000,121 tokens. It drew 41,575 SQL examples and 2,138 abstentions. The SQL draws included 10,339 direct answers. MySQL result matches on the original panel rose from 1,832/3,061 to 1,889/3,061. On the paired subset, zero matched 343/576 and the original prompts matched 335/576. Zero gained 70 matches and lost 62.
+| Historical original validation panel | Reasoning only | With direct-answer targets |
+| --- | ---: | ---: |
+| Matching SQL results | 1,832/3,061 | 1,889/3,061 |
+| Accuracy | 59.85% | 61.71% |
 
-[Training run](https://modal.com/apps/ansh251/main/ap-wyfAN8lwEdlmtXZDRoQxsH) · [Evaluation run](https://modal.com/apps/ansh251/main/ap-1XK2Vu9lRpuxINUXQGjals)
+| Same 576 questions, new checkpoint | Correct | Accuracy |
+| --- | ---: | ---: |
+| Original budget instructions | 335/576 | 58.16% |
+| Zero-thinking instructions | 343/576 | 59.55% |
 
-The original validation panel rose from 1,832/3,061 (59.85%) with trace-only
-SQL to 1,889/3,061 (61.71%) after the direct-answer share was restored. On the
-same 576 questions, the new checkpoint matched 343 gold results under the
-zero instruction and 335 under the original instructions. Zero gained 70 and
-lost 62. The paired panel uses 192 frozen IDs per original budget.
+Switching these prompts to zero fixed 70 answers and broke 62. Training completed
+244 updates and 8,000,121 input tokens: 41,575 SQL draws, including 10,339 direct
+answers, and 2,138 abstention draws.
 
-## Explanation and limitations
+## Explanation
 
-Execution accuracy improved in all three original prompt groups. On the balanced paired subset, zero and the original instructions scored within 1.4 percentage points while changing 132 individual verdicts. The run used one training seed. vLLM failed during startup decoding, so the evaluation used cached batched Transformers. SQL execution agreement on one fixture is an incomplete measure of query equivalence.
+The original-panel gain was 57 answers, or 1.86 percentage points. Direct-answer
+training was compatible with improved reasoning-prompt accuracy in this run.
+The small net difference on the paired panel hides 132 changed verdicts; zero
+and reasoning did not succeed on exactly the same questions.
+
+## Limitations
+
+One training seed does not establish a reliable effect size. vLLM failed during
+startup checks, so these historical results used cached batched Transformers.
+Later matched-engine reports use a newer judge and must not be compared directly
+with the 61.71% rate here. One fixture cannot prove general SQL equivalence.
 
 ## Next experiment
 
-Use the same checkpoint budget and frozen scoring panel to compare the planned data mixtures.
+Use this mixture B as the reference for [the A/B/C comparison](../abc/takeaways.md),
+keeping initialization, total input tokens and evaluation fixed.
+
+## Sources
+
+[Data preparation](../zero_data/takeaways.md),
+[training](https://modal.com/apps/ansh251/main/ap-wyfAN8lwEdlmtXZDRoQxsH),
+[evaluation](https://modal.com/apps/ansh251/main/ap-1XK2Vu9lRpuxINUXQGjals).

@@ -1,0 +1,25 @@
+{
+  "recipe": {
+    "sources": [
+      "/vol/pretrained/final-1fa2fb849cc2/raw_init.pt",
+      "/vol/sft/runs/qwen-filtered-high-original-sampler-8m-20261215-v1/latest.pt"
+    ],
+    "weights": [
+      0.2,
+      0.8
+    ],
+    "source_sha256": [
+      "937d6bef67af7ee9620b2a961150822871267c7df2dcc18585bb86b4f7243b62",
+      "6d16d793206c57af85d5ab7a1e2bcd778d7027f846220a1274364fa57c10c59c"
+    ],
+    "additional_training_tokens": 0,
+    "source_sft_run": "qwen-filtered-high-original-sampler-8m-20261215-v1",
+    "source_config_sha256": "1cad4ed48f6230e0c49b11334dc1f4c3bdc0e48cab2c39d88aa689463544820f"
+  },
+  "checkpoint": "/vol/sft/runs/qwen-pretrained20-original-sft80-20261215-v1/latest.pt",
+  "checkpoint_sha256": "64c84ce8f6d892d0316b8ea51c21b884ef0279698c75342fb03497cdd3be900c",
+  "source_sft_tokens": 8000156,
+  "parameters_checked": 167,
+  "finite_parameters": true,
+  "inference_only": true
+}

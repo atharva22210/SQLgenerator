@@ -1,0 +1,96 @@
+{
+  "verified_rows": 13110,
+  "different_column_count": 2121,
+  "both_empty_mismatches": 472,
+  "error_codes": {
+    "1111": 47,
+    "1064": 102,
+    "1146": 154,
+    "1055": 302,
+    "1242": 3,
+    "1054": 380,
+    "1235": 20,
+    "1140": 13,
+    "1052": 29,
+    "1525": 2,
+    "1066": 6,
+    "1222": 3,
+    "3594": 1,
+    "3593": 1,
+    "1582": 1,
+    "1056": 2,
+    "1370": 2
+  },
+  "error_examples": [
+    {
+      "source_id": "10123",
+      "original_group": "high",
+      "question": "What is the maximum and minimum satisfaction score for AI applications in the AI safety domain, and which applications had these scores?",
+      "reference_sql": "SELECT app_name, MAX(satisfaction_score) as max_score, MIN(satisfaction_score) as min_score FROM ai_applications WHERE domain = 'AI Safety' GROUP BY app_name;",
+      "teacher_sql": "SELECT \n    MAX(satisfaction_score) AS max_score, \n    MIN(satisfaction_score) AS min_score,\n    (SELECT app_name FROM ai_applications WHERE domain = 'AI safety' AND satisfaction_score = MAX(satisfaction_score)) AS max_app,\n    (SELECT app_name FROM ai_applications WHERE domain = 'AI safety' AND satisfaction_score = MIN(satisfaction_score)) AS min_app\nFROM \n    ai_applications\nWHERE \n    domain = 'AI safety';",
+      "reasoning_tokens": 97,
+      "comparison": {
+        "status": "teacher_execution_error",
+        "equal": false,
+        "error_code": 1111,
+        "reason": "(1111, 'Invalid use of group function')"
+      }
+    },
+    {
+      "source_id": "10158",
+      "original_group": "low",
+      "question": "Which artists have the most and least number of pieces in the contemporary art collection?",
+      "reference_sql": "SELECT artist, COUNT(*) AS num_pieces FROM ArtPieces WHERE collection = 'Contemporary Art' GROUP BY artist ORDER BY num_pieces DESC, artist;",
+      "teacher_sql": "SELECT artist, COUNT(*) AS piece_count\nFROM ArtPieces\nWHERE collection = 'contemporary'\nGROUP BY artist\nORDER BY piece_count DESC\nLIMIT 1\n\nUNION\n\nSELECT artist, COUNT(*) AS piece_count\nFROM ArtPieces\nWHERE collection = 'contemporary'\nGROUP BY artist\nORDER BY piece_count ASC\nLIMIT 1",
+      "reasoning_tokens": 108,
+      "comparison": {
+        "status": "teacher_execution_error",
+        "equal": false,
+        "error_code": 1064,
+        "reason": "(1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UNION\\n\\nSELECT artist, COUNT(*) AS piece_count\\nFROM ArtPieces\\nWHERE collection = ' at line 8\")"
+      }
+    },
+    {
+      "source_id": "10162",
+      "original_group": "high",
+      "question": "Which companies were founded in the US and have received funding from both venture capitalists and angel investors?",
+      "reference_sql": "SELECT Companies.name FROM Companies INNER JOIN (SELECT * FROM Investors WHERE type = 'VC' INTERSECT SELECT * FROM Investors WHERE type = 'Angel') AS InvestorTypes ON TRUE WHERE Companies.country = 'USA';",
+      "teacher_sql": "SELECT c.name\nFROM Companies c\nWHERE c.country = 'US'\nAND c.id IN (\n    SELECT ci.company_id\n    FROM Company_Investments ci\n    JOIN Investors i ON ci.investor_id = i.id\n    WHERE i.type = 'venture capitalist'\n)\nINTERSECT\nSELECT c.name\nFROM Companies c\nWHERE c.country = 'US'\nAND c.id IN (\n    SELECT ci.company_id\n    FROM Company_Investments ci\n    JOIN Investors i ON ci.investor_id = i.id\n    WHERE i.type = 'angel investor'\n)",
+      "reasoning_tokens": 145,
+      "comparison": {
+        "status": "teacher_execution_error",
+        "equal": false,
+        "error_code": 1146,
+        "reason": "(1146, \"Table 'teacher_fixture.Company_Investments' doesn't exist\")"
+      }
+    },
+    {
+      "source_id": "10208",
+      "original_group": "medium",
+      "question": "What are the top 5 bus routes with the highest number of maintenance incidents in the last 3 months?",
+      "reference_sql": "SELECT br.route_name, COUNT(mi.incident_id) as incident_count FROM bus_routes br INNER JOIN maintenance_incidents mi ON br.route_id = mi.route_id WHERE mi.incident_date BETWEEN DATE_SUB(CURDATE(), INTERVAL 3 MONTH) AND CURDATE() GROUP BY br.route_name ORDER BY incident_count DESC LIMIT 5;",
+      "teacher_sql": "SELECT br.route_name, COUNT(mi.incident_id) AS incident_count\nFROM bus_routes br\nJOIN maintenance_incidents mi ON br.route_id = mi.route_id\nWHERE mi.incident_date >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH)\nGROUP BY br.route_id\nORDER BY incident_count DESC\nLIMIT 5;",
+      "reasoning_tokens": 87,
+      "comparison": {
+        "status": "teacher_execution_error",
+        "equal": false,
+        "error_code": 1055,
+        "reason": "(1055, \"Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'teacher_fixture.br.route_name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by\")"
+      }
+    },
+    {
+      "source_id": "10232",
+      "original_group": "high",
+      "question": "List all mining operations with productivity above the industry median.",
+      "reference_sql": "SELECT * FROM mining_operations WHERE productivity > (SELECT AVG(productivity) FROM mining_operations)",
+      "teacher_sql": "SELECT operation_id, region, productivity\nFROM mining_operations\nWHERE productivity > (\n    SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY productivity) AS median_productivity\n    FROM mining_operations\n);",
+      "reasoning_tokens": 114,
+      "comparison": {
+        "status": "teacher_execution_error",
+        "equal": false,
+        "error_code": 1064,
+        "reason": "(1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(ORDER BY productivity) AS median_productivity\\n    FROM mining_operations\\n)' at line 4\")"
+      }
+    }
+  ]
+}

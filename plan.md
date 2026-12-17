@@ -1,5 +1,7 @@
 # Day 2 — Full SFT, data efficiency and behavioral retention
 
+> Historical proposal: completed SFT experiments and their measured results are indexed in [SFT/README.md](SFT/README.md). This proposal is not the current execution queue.
+
 **Status:** proposed experiment plan for approval. Data preparation is complete;
 this document does not launch training.
 
