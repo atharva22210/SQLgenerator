@@ -1,0 +1,1026 @@
+{
+  "recovered_on": "2026-12-17",
+  "source_project": "dkbsingh7-iit-delhi/sqlgen-sql-finetuning",
+  "recovery_app": "https://modal.com/apps/ansh251/main/ap-YC52JTVkY9gHav2afo0vs9",
+  "screen_target": 8192000,
+  "records": [
+    {
+      "name": "adamw-2e-05-e11955ca",
+      "run_id": "l2nd0r8s",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/l2nd0r8s",
+      "config": {
+        "batch_tokens": 16384,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "AdamW",
+        "peak_lr": 2e-05,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 492,
+        "val/loss": 1.0680895420068781
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 492,
+          "val/loss": 1.0680895420068781
+        }
+      ]
+    },
+    {
+      "name": "adamw-screen-20261209-h2",
+      "run_id": "nkm4g2it",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/nkm4g2it",
+      "config": {
+        "batch_tokens": 16384,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "AdamW",
+        "peak_lr": 5e-05,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 492,
+        "val/loss": 0.8650495403049956
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 16630,
+          "optimizer_update": 1,
+          "val/loss": 3.626063662735636
+        },
+        {
+          "non_padding_tokens": 831228,
+          "optimizer_update": 50,
+          "val/loss": 2.0284864868479264
+        },
+        {
+          "non_padding_tokens": 1665082.0,
+          "optimizer_update": 100,
+          "val/loss": 1.4156403884726207
+        },
+        {
+          "non_padding_tokens": 2498589.0,
+          "optimizer_update": 150,
+          "val/loss": 1.20727843410657
+        },
+        {
+          "non_padding_tokens": 3333617.0,
+          "optimizer_update": 200,
+          "val/loss": 1.1137173419164692
+        },
+        {
+          "non_padding_tokens": 4165418.0,
+          "optimizer_update": 250,
+          "val/loss": 1.036559887200024
+        },
+        {
+          "non_padding_tokens": 4997611.0,
+          "optimizer_update": 300,
+          "val/loss": 0.984884620441767
+        },
+        {
+          "non_padding_tokens": 5829628.0,
+          "optimizer_update": 350,
+          "val/loss": 0.9442831361207815
+        },
+        {
+          "non_padding_tokens": 6663416.0,
+          "optimizer_update": 400,
+          "val/loss": 0.9139546371620252
+        },
+        {
+          "non_padding_tokens": 7493813.0,
+          "optimizer_update": 450,
+          "val/loss": 0.8788506020457441
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 492,
+          "val/loss": 0.8650495403049956
+        }
+      ]
+    },
+    {
+      "name": "adamw-screen-20261209-h3",
+      "run_id": "b2qcbua1",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/b2qcbua1",
+      "config": {
+        "batch_tokens": 16384,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "AdamW",
+        "peak_lr": 0.0001,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 492,
+        "val/loss": 0.7669738838948512
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 16630,
+          "optimizer_update": 1,
+          "val/loss": 3.62138656464891
+        },
+        {
+          "non_padding_tokens": 831228,
+          "optimizer_update": 50,
+          "val/loss": 1.6967224521149509
+        },
+        {
+          "non_padding_tokens": 1665082.0,
+          "optimizer_update": 100,
+          "val/loss": 1.1982910707102332
+        },
+        {
+          "non_padding_tokens": 2498589.0,
+          "optimizer_update": 150,
+          "val/loss": 1.042861670171553
+        },
+        {
+          "non_padding_tokens": 3333617.0,
+          "optimizer_update": 200,
+          "val/loss": 0.9608397563634976
+        },
+        {
+          "non_padding_tokens": 4165418.0,
+          "optimizer_update": 250,
+          "val/loss": 0.9049922137209598
+        },
+        {
+          "non_padding_tokens": 4997611.0,
+          "optimizer_update": 300,
+          "val/loss": 0.8608886165542639
+        },
+        {
+          "non_padding_tokens": 5829628.0,
+          "optimizer_update": 350,
+          "val/loss": 0.8261514693526647
+        },
+        {
+          "non_padding_tokens": 6663416.0,
+          "optimizer_update": 400,
+          "val/loss": 0.8015079030649682
+        },
+        {
+          "non_padding_tokens": 7493813.0,
+          "optimizer_update": 450,
+          "val/loss": 0.7723034447582959
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 492,
+          "val/loss": 0.7669738838948512
+        }
+      ]
+    },
+    {
+      "name": "adamw-screen-20261209-h4",
+      "run_id": "81wdhswg",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/81wdhswg",
+      "config": {
+        "batch_tokens": 16384,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "AdamW",
+        "peak_lr": 0.0003,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 492,
+        "val/loss": 0.6692733686147494
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 16630,
+          "optimizer_update": 1,
+          "val/loss": 3.6043092717044813
+        },
+        {
+          "non_padding_tokens": 831228,
+          "optimizer_update": 50,
+          "val/loss": 1.31718963696763
+        },
+        {
+          "non_padding_tokens": 1665082.0,
+          "optimizer_update": 100,
+          "val/loss": 0.989448964820083
+        },
+        {
+          "non_padding_tokens": 2498589.0,
+          "optimizer_update": 150,
+          "val/loss": 0.8799758264920524
+        },
+        {
+          "non_padding_tokens": 3333617.0,
+          "optimizer_update": 200,
+          "val/loss": 0.8297325870242378
+        },
+        {
+          "non_padding_tokens": 4165418.0,
+          "optimizer_update": 250,
+          "val/loss": 0.7915169368832415
+        },
+        {
+          "non_padding_tokens": 4997611.0,
+          "optimizer_update": 300,
+          "val/loss": 0.7467778714595076
+        },
+        {
+          "non_padding_tokens": 5829628.0,
+          "optimizer_update": 350,
+          "val/loss": 0.724329305726856
+        },
+        {
+          "non_padding_tokens": 6663416.0,
+          "optimizer_update": 400,
+          "val/loss": 0.6963814583158149
+        },
+        {
+          "non_padding_tokens": 7493813.0,
+          "optimizer_update": 450,
+          "val/loss": 0.6800046203913229
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 492,
+          "val/loss": 0.6692733686147494
+        }
+      ]
+    },
+    {
+      "name": "muon-screen-20261209-h5",
+      "run_id": "jtlvvjq1",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/jtlvvjq1",
+      "config": {
+        "batch_tokens": 16384,
+        "companion_peak": 0.0003,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "muon",
+        "peak_lr": 0.0003,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 492,
+        "val/loss": 0.8575333645628627
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 16630,
+          "optimizer_update": 1,
+          "val/loss": 3.6273853690619005
+        },
+        {
+          "non_padding_tokens": 831228,
+          "optimizer_update": 50,
+          "val/loss": 2.078761661564829
+        },
+        {
+          "non_padding_tokens": 1665082.0,
+          "optimizer_update": 100,
+          "val/loss": 1.4087798895974935
+        },
+        {
+          "non_padding_tokens": 2498589.0,
+          "optimizer_update": 150,
+          "val/loss": 1.1873400995222219
+        },
+        {
+          "non_padding_tokens": 3333617.0,
+          "optimizer_update": 200,
+          "val/loss": 1.0870400914281615
+        },
+        {
+          "non_padding_tokens": 4165418.0,
+          "optimizer_update": 250,
+          "val/loss": 1.0215588330138474
+        },
+        {
+          "non_padding_tokens": 4997611.0,
+          "optimizer_update": 300,
+          "val/loss": 0.9697616492815996
+        },
+        {
+          "non_padding_tokens": 5829628.0,
+          "optimizer_update": 350,
+          "val/loss": 0.926064432284121
+        },
+        {
+          "non_padding_tokens": 6663416.0,
+          "optimizer_update": 400,
+          "val/loss": 0.9045165786364864
+        },
+        {
+          "non_padding_tokens": 7493813.0,
+          "optimizer_update": 450,
+          "val/loss": 0.8758001358354305
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 492,
+          "val/loss": 0.8575333645628627
+        }
+      ]
+    },
+    {
+      "name": "muon-screen-20261209-h6",
+      "run_id": "balt4ryv",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/balt4ryv",
+      "config": {
+        "batch_tokens": 16384,
+        "companion_peak": 0.0003,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "muon",
+        "peak_lr": 0.001,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 492,
+        "val/loss": 0.7115198963112351
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 16630,
+          "optimizer_update": 1,
+          "val/loss": 3.6265792349507047
+        },
+        {
+          "non_padding_tokens": 831228,
+          "optimizer_update": 50,
+          "val/loss": 1.8045867217973917
+        },
+        {
+          "non_padding_tokens": 1665082.0,
+          "optimizer_update": 100,
+          "val/loss": 1.1733821405068054
+        },
+        {
+          "non_padding_tokens": 2498589.0,
+          "optimizer_update": 150,
+          "val/loss": 0.968750282210891
+        },
+        {
+          "non_padding_tokens": 3333617.0,
+          "optimizer_update": 200,
+          "val/loss": 0.8938187620377384
+        },
+        {
+          "non_padding_tokens": 4165418.0,
+          "optimizer_update": 250,
+          "val/loss": 0.8480432520431573
+        },
+        {
+          "non_padding_tokens": 4997611.0,
+          "optimizer_update": 300,
+          "val/loss": 0.79756104213461
+        },
+        {
+          "non_padding_tokens": 5829628.0,
+          "optimizer_update": 350,
+          "val/loss": 0.7700052035942687
+        },
+        {
+          "non_padding_tokens": 6663416.0,
+          "optimizer_update": 400,
+          "val/loss": 0.749377942563748
+        },
+        {
+          "non_padding_tokens": 7493813.0,
+          "optimizer_update": 450,
+          "val/loss": 0.7180659782553811
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 492,
+          "val/loss": 0.7115198963112351
+        }
+      ]
+    },
+    {
+      "name": "muon-screen-20261209-h7",
+      "run_id": "2m81g896",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/2m81g896",
+      "config": {
+        "batch_tokens": 16384,
+        "companion_peak": 0.0003,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "muon",
+        "peak_lr": 0.003,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 492,
+        "val/loss": 0.6507031167327292
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 16630,
+          "optimizer_update": 1,
+          "val/loss": 3.6233828582895256
+        },
+        {
+          "non_padding_tokens": 831228,
+          "optimizer_update": 50,
+          "val/loss": 1.4474812223829794
+        },
+        {
+          "non_padding_tokens": 1665082.0,
+          "optimizer_update": 100,
+          "val/loss": 0.960233191966861
+        },
+        {
+          "non_padding_tokens": 2498589.0,
+          "optimizer_update": 150,
+          "val/loss": 0.8265803507892792
+        },
+        {
+          "non_padding_tokens": 3333617.0,
+          "optimizer_update": 200,
+          "val/loss": 0.780271526787041
+        },
+        {
+          "non_padding_tokens": 4165418.0,
+          "optimizer_update": 250,
+          "val/loss": 0.7511153503359953
+        },
+        {
+          "non_padding_tokens": 4997611.0,
+          "optimizer_update": 300,
+          "val/loss": 0.711211840760263
+        },
+        {
+          "non_padding_tokens": 5829628.0,
+          "optimizer_update": 350,
+          "val/loss": 0.6909252798045157
+        },
+        {
+          "non_padding_tokens": 6663416.0,
+          "optimizer_update": 400,
+          "val/loss": 0.6720792653045523
+        },
+        {
+          "non_padding_tokens": 7493813.0,
+          "optimizer_update": 450,
+          "val/loss": 0.6577141766041265
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 492,
+          "val/loss": 0.6507031167327292
+        }
+      ]
+    },
+    {
+      "name": "batch-screen-20261210-adamw-8192",
+      "run_id": "ynkjarm1",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/ynkjarm1",
+      "config": {
+        "batch_tokens": 8192,
+        "companion_peak": null,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "adamw",
+        "peak_lr": 0.00021213203435596425,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 969,
+        "val/loss": 0.6660313800458588
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 8732,
+          "optimizer_update": 1,
+          "val/loss": 3.6210961340362653
+        },
+        {
+          "non_padding_tokens": 423595,
+          "optimizer_update": 50,
+          "val/loss": 1.7480788103051603
+        },
+        {
+          "non_padding_tokens": 845846,
+          "optimizer_update": 100,
+          "val/loss": 1.2338482234574442
+        },
+        {
+          "non_padding_tokens": 1267327.0,
+          "optimizer_update": 150,
+          "val/loss": 1.080661683031742
+        },
+        {
+          "non_padding_tokens": 1692109.0,
+          "optimizer_update": 200,
+          "val/loss": 0.9685726568182272
+        },
+        {
+          "non_padding_tokens": 2116446.0,
+          "optimizer_update": 250,
+          "val/loss": 0.9027080457200821
+        },
+        {
+          "non_padding_tokens": 2540117.0,
+          "optimizer_update": 300,
+          "val/loss": 0.8655304142059895
+        },
+        {
+          "non_padding_tokens": 2964308.0,
+          "optimizer_update": 350,
+          "val/loss": 0.8459574127503793
+        },
+        {
+          "non_padding_tokens": 3387185.0,
+          "optimizer_update": 400,
+          "val/loss": 0.810826077585349
+        },
+        {
+          "non_padding_tokens": 3812622.0,
+          "optimizer_update": 450,
+          "val/loss": 0.8013181457066468
+        },
+        {
+          "non_padding_tokens": 4233600.0,
+          "optimizer_update": 500,
+          "val/loss": 0.7853606946418262
+        },
+        {
+          "non_padding_tokens": 4654691.0,
+          "optimizer_update": 550,
+          "val/loss": 0.7557673986222012
+        },
+        {
+          "non_padding_tokens": 5076913.0,
+          "optimizer_update": 600,
+          "val/loss": 0.7340018378974278
+        },
+        {
+          "non_padding_tokens": 5500894.0,
+          "optimizer_update": 650,
+          "val/loss": 0.719614390969538
+        },
+        {
+          "non_padding_tokens": 5924694.0,
+          "optimizer_update": 700,
+          "val/loss": 0.7180930025228403
+        },
+        {
+          "non_padding_tokens": 6346119.0,
+          "optimizer_update": 750,
+          "val/loss": 0.6967727008304015
+        },
+        {
+          "non_padding_tokens": 6768238.0,
+          "optimizer_update": 800,
+          "val/loss": 0.6901515557048985
+        },
+        {
+          "non_padding_tokens": 7191854.0,
+          "optimizer_update": 850,
+          "val/loss": 0.6816148783727738
+        },
+        {
+          "non_padding_tokens": 7613599.0,
+          "optimizer_update": 900,
+          "val/loss": 0.6929842537381724
+        },
+        {
+          "non_padding_tokens": 8036182.0,
+          "optimizer_update": 950,
+          "val/loss": 0.6673359313553947
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 969,
+          "val/loss": 0.6660313800458588
+        }
+      ]
+    },
+    {
+      "name": "batch-screen-20261210-adamw-32768",
+      "run_id": "6vyg3im4",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/6vyg3im4",
+      "config": {
+        "batch_tokens": 32768,
+        "companion_peak": null,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "adamw",
+        "peak_lr": 0.0004242640687119285,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 248,
+        "val/loss": 0.6859117071431945
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 33219,
+          "optimizer_update": 1,
+          "val/loss": 3.5562903671737147
+        },
+        {
+          "non_padding_tokens": 1652961.0,
+          "optimizer_update": 50,
+          "val/loss": 1.0572362607009136
+        },
+        {
+          "non_padding_tokens": 3303491.0,
+          "optimizer_update": 100,
+          "val/loss": 0.8661809509807562
+        },
+        {
+          "non_padding_tokens": 4956002.0,
+          "optimizer_update": 150,
+          "val/loss": 0.7696848978028846
+        },
+        {
+          "non_padding_tokens": 6607383.0,
+          "optimizer_update": 200,
+          "val/loss": 0.7195033759635682
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 248,
+          "val/loss": 0.6859117071431945
+        }
+      ]
+    },
+    {
+      "name": "batch-screen-20261210-muon-8192",
+      "run_id": "xxmg7wb5",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/xxmg7wb5",
+      "config": {
+        "batch_tokens": 8192,
+        "companion_peak": 0.00021213203435596425,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "muon",
+        "peak_lr": 0.002121320343559643,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 969,
+        "val/loss": 0.6658167606164161
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 8732,
+          "optimizer_update": 1,
+          "val/loss": 3.627751658350818
+        },
+        {
+          "non_padding_tokens": 423595,
+          "optimizer_update": 50,
+          "val/loss": 2.088102483756866
+        },
+        {
+          "non_padding_tokens": 845846,
+          "optimizer_update": 100,
+          "val/loss": 1.2709863923417621
+        },
+        {
+          "non_padding_tokens": 1267327.0,
+          "optimizer_update": 150,
+          "val/loss": 1.0286323158260273
+        },
+        {
+          "non_padding_tokens": 1692109.0,
+          "optimizer_update": 200,
+          "val/loss": 0.9081573336989426
+        },
+        {
+          "non_padding_tokens": 2116446.0,
+          "optimizer_update": 250,
+          "val/loss": 0.855837575990827
+        },
+        {
+          "non_padding_tokens": 2540117.0,
+          "optimizer_update": 300,
+          "val/loss": 0.8182169909984126
+        },
+        {
+          "non_padding_tokens": 2964308.0,
+          "optimizer_update": 350,
+          "val/loss": 0.8004114320002294
+        },
+        {
+          "non_padding_tokens": 3387185.0,
+          "optimizer_update": 400,
+          "val/loss": 0.7812424548257665
+        },
+        {
+          "non_padding_tokens": 3812622.0,
+          "optimizer_update": 450,
+          "val/loss": 0.7598668065292404
+        },
+        {
+          "non_padding_tokens": 4233600.0,
+          "optimizer_update": 500,
+          "val/loss": 0.7472360926236655
+        },
+        {
+          "non_padding_tokens": 4654691.0,
+          "optimizer_update": 550,
+          "val/loss": 0.7323749224270126
+        },
+        {
+          "non_padding_tokens": 5076913.0,
+          "optimizer_update": 600,
+          "val/loss": 0.7299101839210591
+        },
+        {
+          "non_padding_tokens": 5500894.0,
+          "optimizer_update": 650,
+          "val/loss": 0.7101176108226913
+        },
+        {
+          "non_padding_tokens": 5924694.0,
+          "optimizer_update": 700,
+          "val/loss": 0.7121668650125328
+        },
+        {
+          "non_padding_tokens": 6346119.0,
+          "optimizer_update": 750,
+          "val/loss": 0.6943650172959678
+        },
+        {
+          "non_padding_tokens": 6768238.0,
+          "optimizer_update": 800,
+          "val/loss": 0.6898591143653549
+        },
+        {
+          "non_padding_tokens": 7191854.0,
+          "optimizer_update": 850,
+          "val/loss": 0.679157292816698
+        },
+        {
+          "non_padding_tokens": 7613599.0,
+          "optimizer_update": 900,
+          "val/loss": 0.6810164361509944
+        },
+        {
+          "non_padding_tokens": 8036182.0,
+          "optimizer_update": 950,
+          "val/loss": 0.662212388872091
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 969,
+          "val/loss": 0.6658167606164161
+        }
+      ]
+    },
+    {
+      "name": "batch-screen-20261210-muon-32768",
+      "run_id": "mr4qw4lj",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/mr4qw4lj",
+      "config": {
+        "batch_tokens": 32768,
+        "companion_peak": 0.0004242640687119285,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "muon",
+        "peak_lr": 0.004242640687119286,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95
+      },
+      "weight_decay": 0.01,
+      "decay_source": "search.py historical default",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 248,
+        "val/loss": 0.6481040000317425
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 33219,
+          "optimizer_update": 1,
+          "val/loss": 3.611473571248621
+        },
+        {
+          "non_padding_tokens": 1652961.0,
+          "optimizer_update": 50,
+          "val/loss": 1.0778010622877132
+        },
+        {
+          "non_padding_tokens": 3303491.0,
+          "optimizer_update": 100,
+          "val/loss": 0.8116177242727032
+        },
+        {
+          "non_padding_tokens": 4956002.0,
+          "optimizer_update": 150,
+          "val/loss": 0.7177811579743162
+        },
+        {
+          "non_padding_tokens": 6607383.0,
+          "optimizer_update": 200,
+          "val/loss": 0.6800862602882529
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 248,
+          "val/loss": 0.6481040000317425
+        }
+      ]
+    },
+    {
+      "name": "decay-screen-20261210-adamw-32768-wd0",
+      "run_id": "vcg337h5",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/vcg337h5",
+      "config": {
+        "batch_tokens": 32768,
+        "companion_peak": null,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "adamw",
+        "peak_lr": 0.0004242640687119285,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95,
+        "weight_decay": 0
+      },
+      "weight_decay": 0,
+      "decay_source": "recorded config",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 248,
+        "val/loss": 0.68556867435682
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 33219,
+          "optimizer_update": 1,
+          "val/loss": 3.556099421030752
+        },
+        {
+          "non_padding_tokens": 1652961.0,
+          "optimizer_update": 50,
+          "val/loss": 1.057406870856783
+        },
+        {
+          "non_padding_tokens": 3303491.0,
+          "optimizer_update": 100,
+          "val/loss": 0.8667451414279932
+        },
+        {
+          "non_padding_tokens": 4956002.0,
+          "optimizer_update": 150,
+          "val/loss": 0.770010164461378
+        },
+        {
+          "non_padding_tokens": 6607383.0,
+          "optimizer_update": 200,
+          "val/loss": 0.7197059704876874
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 248,
+          "val/loss": 0.68556867435682
+        }
+      ]
+    },
+    {
+      "name": "decay-screen-20261210-muon-32768-wd0",
+      "run_id": "ejcll7a9",
+      "url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/ejcll7a9",
+      "config": {
+        "batch_tokens": 32768,
+        "companion_peak": 0.0004242640687119285,
+        "gpu": "A10",
+        "manifest_sha256": "7330d96ce653387021650d3d901497c4329b6dd08477b1e43dae994838a458b3",
+        "optimizer": "muon",
+        "peak_lr": 0.004242640687119286,
+        "schedule_tokens": 32768000,
+        "seed": 42,
+        "sql_probability": 0.95,
+        "weight_decay": 0
+      },
+      "weight_decay": 0,
+      "decay_source": "recorded config",
+      "screen": {
+        "non_padding_tokens": 8192034.0,
+        "optimizer_update": 248,
+        "val/loss": 0.6475615420286167
+      },
+      "validation_history": [
+        {
+          "non_padding_tokens": 33219,
+          "optimizer_update": 1,
+          "val/loss": 3.611317710018188
+        },
+        {
+          "non_padding_tokens": 1652961.0,
+          "optimizer_update": 50,
+          "val/loss": 1.0777019608652527
+        },
+        {
+          "non_padding_tokens": 3303491.0,
+          "optimizer_update": 100,
+          "val/loss": 0.8121685946798878
+        },
+        {
+          "non_padding_tokens": 4956002.0,
+          "optimizer_update": 150,
+          "val/loss": 0.7182662437312766
+        },
+        {
+          "non_padding_tokens": 6607383.0,
+          "optimizer_update": 200,
+          "val/loss": 0.6801593246673783
+        },
+        {
+          "non_padding_tokens": 8192034.0,
+          "optimizer_update": 248,
+          "val/loss": 0.6475615420286167
+        },
+        {
+          "non_padding_tokens": 8257761.0,
+          "optimizer_update": 250,
+          "val/loss": 0.6439730342969359
+        },
+        {
+          "non_padding_tokens": 9910983.0,
+          "optimizer_update": 300,
+          "val/loss": 0.6079263822267555
+        },
+        {
+          "non_padding_tokens": 11563728.0,
+          "optimizer_update": 350,
+          "val/loss": 0.6054248735799278
+        },
+        {
+          "non_padding_tokens": 13213385.0,
+          "optimizer_update": 400,
+          "val/loss": 0.5830609233785327
+        },
+        {
+          "non_padding_tokens": 14864462.0,
+          "optimizer_update": 450,
+          "val/loss": 0.5620837348144456
+        },
+        {
+          "non_padding_tokens": 16384438.0,
+          "optimizer_update": 496,
+          "val/loss": 0.5358247184274936
+        }
+      ]
+    }
+  ]
+}

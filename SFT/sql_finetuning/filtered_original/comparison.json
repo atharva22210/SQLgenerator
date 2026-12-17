@@ -1,0 +1,98 @@
+{
+  "original_data_original_sampler": {
+    "low": {
+      "prompts": 1343,
+      "correct": 944,
+      "accuracy": 0.702903946388682
+    },
+    "medium": {
+      "prompts": 973,
+      "correct": 563,
+      "accuracy": 0.578622816032888
+    },
+    "high": {
+      "prompts": 745,
+      "correct": 337,
+      "accuracy": 0.45234899328859063
+    },
+    "original": {
+      "prompts": 3061,
+      "correct": 1844,
+      "accuracy": 0.6024175106174453
+    },
+    "zero": {
+      "prompts": 576,
+      "correct": 335,
+      "accuracy": 0.5815972222222222
+    },
+    "all": {
+      "prompts": 3637,
+      "correct": 2179,
+      "accuracy": 0.5991201539730547
+    }
+  },
+  "filtered_token_sampler": {
+    "low": {
+      "prompts": 1343,
+      "correct": 959,
+      "accuracy": 0.7140729709605361
+    },
+    "medium": {
+      "prompts": 973,
+      "correct": 544,
+      "accuracy": 0.5590955806783144
+    },
+    "high": {
+      "prompts": 745,
+      "correct": 329,
+      "accuracy": 0.44161073825503355
+    },
+    "original": {
+      "prompts": 3061,
+      "correct": 1832,
+      "accuracy": 0.5984972231296962
+    },
+    "zero": {
+      "prompts": 576,
+      "correct": 317,
+      "accuracy": 0.5503472222222222
+    },
+    "all": {
+      "prompts": 3637,
+      "correct": 2149,
+      "accuracy": 0.5908715974704427
+    }
+  },
+  "filtered_original_sampler": {
+    "low": {
+      "prompts": 1343,
+      "correct": 939,
+      "accuracy": 0.699180938198064
+    },
+    "medium": {
+      "prompts": 973,
+      "correct": 550,
+      "accuracy": 0.5652620760534429
+    },
+    "high": {
+      "prompts": 745,
+      "correct": 349,
+      "accuracy": 0.4684563758389262
+    },
+    "original": {
+      "prompts": 3061,
+      "correct": 1838,
+      "accuracy": 0.6004573668735708
+    },
+    "zero": {
+      "prompts": 576,
+      "correct": 324,
+      "accuracy": 0.5625
+    },
+    "all": {
+      "prompts": 3637,
+      "correct": 2162,
+      "accuracy": 0.5944459719549079
+    }
+  }
+}

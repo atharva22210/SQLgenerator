@@ -1,0 +1,94 @@
+{
+  "identity": {
+    "manifest_sha256": "76c5d7e1914b17148358030e87400f409facbdf205d79769189dba58666014dc",
+    "analysis_sha256": "c31739bf8d3c7aa5cf59a3453a56b2325cbcced8d8cc8893b4cbd6b8202b9e39",
+    "audit_code_sha256": "604421b283c931af95c447adad4009892ad4e004bfb6b928c2afa50dc9efd9a9",
+    "executor_sha256": "0444042da746da3c735829708219991593712b99c7c35d501d8af406db1f89b6",
+    "selected_ids_sha256": "24d0241fecaa0b2350aa24a5a5e1a7fb9af25276b515262b47df7646cde23812",
+    "limit": 0,
+    "source": "/vol/sft/sft-prep-20261206-v1/qwen_teacher/qwen-coder7b-full-c200",
+    "thresholds": {
+      "low": 55,
+      "medium": 79,
+      "high": 512
+    }
+  },
+  "output": "/vol/sft/sft-prep-20261206-v1/qwen_teacher/qwen-coder7b-full-c200/audits/high-train-7d023470df64d55b",
+  "complete": true,
+  "full_bin": true,
+  "final_bin_rows": 13110,
+  "total": 13110,
+  "statuses": {
+    "compared": 12042,
+    "teacher_execution_error": 1068
+  },
+  "compared": 12042,
+  "matches": 7454,
+  "mismatches": 4588,
+  "errors": 1068,
+  "mismatch_percent_of_all": 34.99618611746758,
+  "mismatch_percent_of_compared": 38.09998339146321,
+  "both_empty_matches": 1404,
+  "all_null_matches": 868,
+  "reasoning_tokens": {
+    "before": {
+      "count": 13110,
+      "total": 1361847,
+      "min": 80,
+      "max": 465,
+      "mean": 103.87848970251716,
+      "p10": 82.0,
+      "p25": 86.0,
+      "p50": 94.0,
+      "p75": 109.0,
+      "p90": 132.0,
+      "p95": 156.0,
+      "p99": 257.0
+    },
+    "matches_only": {
+      "count": 7454,
+      "total": 753333,
+      "min": 80,
+      "max": 454,
+      "mean": 101.0642607995707,
+      "p10": 82.0,
+      "p25": 85.0,
+      "p50": 93.0,
+      "p75": 106.0,
+      "p90": 125.0,
+      "p95": 145.0,
+      "p99": 238.47000000000025
+    },
+    "mismatches": {
+      "count": 4588,
+      "total": 485547,
+      "min": 80,
+      "max": 416,
+      "mean": 105.8297733217088,
+      "p10": 82.0,
+      "p25": 87.0,
+      "p50": 96.0,
+      "p75": 111.0,
+      "p90": 136.0,
+      "p95": 163.0,
+      "p99": 278.0
+    }
+  },
+  "by_original_group": {
+    "low": {
+      "total": 525,
+      "matches": 340,
+      "mismatches": 139
+    },
+    "medium": {
+      "total": 4188,
+      "matches": 2644,
+      "mismatches": 1302
+    },
+    "high": {
+      "total": 8397,
+      "matches": 4470,
+      "mismatches": 3147
+    }
+  }
+}

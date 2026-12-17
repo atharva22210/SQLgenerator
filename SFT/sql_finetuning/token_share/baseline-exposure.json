@@ -1,0 +1,47 @@
+{
+  "verified_against_archived_totals": true,
+  "totals": {
+    "tokens": 8000121,
+    "sql_examples": 41575,
+    "abstention_examples": 2138,
+    "sql_tokens": 7645104,
+    "abstention_tokens": 355017,
+    "zero_examples": 10339
+  },
+  "examples": {
+    "sql/zero": 10339,
+    "abstention/zero": 725,
+    "sql/high": 10355,
+    "sql/low": 10491,
+    "sql/medium": 10390,
+    "abstention/medium": 700,
+    "abstention/low": 713
+  },
+  "input_tokens": {
+    "sql/zero": 1309693,
+    "abstention/zero": 79440,
+    "sql/high": 2659504,
+    "sql/low": 1601663,
+    "sql/medium": 2074244,
+    "abstention/medium": 165894,
+    "abstention/low": 109683
+  },
+  "supervised_tokens": {
+    "sql/zero": 549555,
+    "abstention/zero": 23950,
+    "sql/high": 1795478,
+    "sql/low": 877189,
+    "sql/medium": 1295551,
+    "abstention/medium": 110938,
+    "abstention/low": 53953
+  },
+  "input_shares": {
+    "sql/zero": 0.1637091488991229,
+    "abstention/zero": 0.009929849811021609,
+    "sql/high": 0.3324329719512992,
+    "sql/low": 0.2002048469016906,
+    "sql/medium": 0.25927657844175106,
+    "abstention/medium": 0.020736436361400035,
+    "abstention/low": 0.01371016763371454
+  }
+}

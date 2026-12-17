@@ -1,0 +1,26 @@
+{
+  "reference_join": {
+    "True": {
+      "total": 4240,
+      "kept": 2366,
+      "retention_percent": 55.801886792452834
+    },
+    "False": {
+      "total": 8870,
+      "kept": 5088,
+      "retention_percent": 57.36189402480271
+    }
+  },
+  "reference_group_by": {
+    "True": {
+      "total": 5214,
+      "kept": 2421,
+      "retention_percent": 46.432681242807824
+    },
+    "False": {
+      "total": 7896,
+      "kept": 5033,
+      "retention_percent": 63.741134751773046
+    }
+  }
+}

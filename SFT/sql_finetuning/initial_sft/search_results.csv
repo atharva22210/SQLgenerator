@@ -1,0 +1,14 @@
+run,optimizer,peak_lr,companion_peak,batch_tokens,primary_weight_decay,screen_input_tokens,updates,validation_loss,url
+adamw-2e-05-e11955ca,AdamW,2e-05,,16384,0.01,8192034,492,1.0680895420068781,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/l2nd0r8s
+adamw-screen-20261209-h2,AdamW,5e-05,,16384,0.01,8192034,492,0.8650495403049956,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/nkm4g2it
+adamw-screen-20261209-h3,AdamW,0.0001,,16384,0.01,8192034,492,0.7669738838948512,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/b2qcbua1
+adamw-screen-20261209-h4,AdamW,0.0003,,16384,0.01,8192034,492,0.6692733686147494,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/81wdhswg
+muon-screen-20261209-h5,muon,0.0003,0.0003,16384,0.01,8192034,492,0.8575333645628627,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/jtlvvjq1
+muon-screen-20261209-h6,muon,0.001,0.0003,16384,0.01,8192034,492,0.7115198963112351,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/balt4ryv
+muon-screen-20261209-h7,muon,0.003,0.0003,16384,0.01,8192034,492,0.6507031167327292,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/2m81g896
+batch-screen-20261210-adamw-8192,adamw,0.00021213203435596425,,8192,0.01,8192034,969,0.6660313800458588,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/ynkjarm1
+batch-screen-20261210-adamw-32768,adamw,0.0004242640687119285,,32768,0.01,8192034,248,0.6859117071431945,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/6vyg3im4
+batch-screen-20261210-muon-8192,muon,0.002121320343559643,0.00021213203435596425,8192,0.01,8192034,969,0.6658167606164161,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/xxmg7wb5
+batch-screen-20261210-muon-32768,muon,0.004242640687119286,0.0004242640687119285,32768,0.01,8192034,248,0.6481040000317425,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/mr4qw4lj
+decay-screen-20261210-adamw-32768-wd0,adamw,0.0004242640687119285,,32768,0,8192034,248,0.68556867435682,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/vcg337h5
+decay-screen-20261210-muon-32768-wd0,muon,0.004242640687119286,0.0004242640687119285,32768,0,8192034,248,0.6475615420286167,https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sql-finetuning/runs/ejcll7a9

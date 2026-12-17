@@ -29,6 +29,7 @@ image = (
     .add_local_dir(ROOT / "data", "/root/data")
     .add_local_dir(ROOT / "training", "/root/training")
     .add_local_dir(ROOT / "distributed_training", "/root/distributed_training")
+    .add_local_dir(ROOT / "SFT", "/root/SFT")
     .add_local_dir(ROOT / "pretraining_experiments", "/root/pretraining_experiments")
 )
 

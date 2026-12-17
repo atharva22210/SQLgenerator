@@ -1,0 +1,38 @@
+{
+  "low": {
+    "prompts": 1343,
+    "baseline_correct": 939,
+    "blend_correct": 927,
+    "delta_percentage_points": -0.8935219657483229
+  },
+  "medium": {
+    "prompts": 973,
+    "baseline_correct": 550,
+    "blend_correct": 527,
+    "delta_percentage_points": -2.3638232271325776
+  },
+  "high": {
+    "prompts": 745,
+    "baseline_correct": 349,
+    "blend_correct": 314,
+    "delta_percentage_points": -4.697986577181207
+  },
+  "original": {
+    "prompts": 3061,
+    "baseline_correct": 1838,
+    "blend_correct": 1768,
+    "delta_percentage_points": -2.2868343678536407
+  },
+  "zero": {
+    "prompts": 576,
+    "baseline_correct": 324,
+    "blend_correct": 314,
+    "delta_percentage_points": -1.736111111111116
+  },
+  "all": {
+    "prompts": 3637,
+    "baseline_correct": 2162,
+    "blend_correct": 2082,
+    "delta_percentage_points": -2.199615067363214
+  }
+}
