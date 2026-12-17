@@ -113,4 +113,7 @@ Compare high-only adaptation with replay starting from the same completed
 Stage 1 checkpoint, preserving the panel, token budget and optimizer settings.
 Measure both no/low retention and high-format acquisition. Any replay changes
 SQL/abstention token exposure, so log actual source tokens alongside examples.
-No mitigation run has been launched as part of this baseline experiment.
+No mitigation run was launched as part of this baseline experiment. The
+subsequent [mitigation study](../catastrophic_forgetting_mitigation/results/20261213-mitigation-v2/Takeaways.md)
+is now complete and reported separately; its additional training must not be
+counted as part of the two stages above.
