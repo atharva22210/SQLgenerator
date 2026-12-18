@@ -1,0 +1,622 @@
+{
+  "seconds": 29.873723692999995,
+  "outputs": [
+    {
+      "variant": "previous",
+      "id": "qwen:train:high:4092",
+      "budget": "high",
+      "scores": {
+        "budget": {
+          "first_probability": 0.00015723581600468606,
+          "path_probability": 2.5197048216796247e-06
+        },
+        "think": {
+          "first_probability": 0.007237926125526428,
+          "path_probability": 0.0011751254787668586
+        },
+        "sql": {
+          "first_probability": 0.9998407363891602,
+          "path_probability": 0.017979292199015617
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 64,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT p.platform, AVG(p.age) AS avg_age\nFROM players p\nJOIN vr_games vg ON p.id = vg.player_id\nGROUP BY p.platform;"
+      },
+      "text": "<think>\nTo find the average age of players who play VR games, grouped by platform, we need to join the `players` table with the `vr_games` table on the `player_id` field. Then, we can group the results by the `platform` column and calculate the average age for each group.\n</think>\n\n<sql>\nSELECT p.platform, AVG(p.age) AS avg_age\nFROM players p\nJOIN vr_games vg ON p.id = vg.player_id\nGROUP BY p.platform;\n</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:high:31931",
+      "budget": "high",
+      "scores": {
+        "budget": {
+          "first_probability": 0.00012998761667404324,
+          "path_probability": 2.051615865639178e-06
+        },
+        "think": {
+          "first_probability": 0.011926104314625263,
+          "path_probability": 0.00239946530200541
+        },
+        "sql": {
+          "first_probability": 0.9999481439590454,
+          "path_probability": 0.09531791508197784
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 37,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT SUM(revenue) AS total_revenue FROM sales WHERE strain = 'Blue Dream' AND state = 'Washington' AND year = 2019;"
+      },
+      "text": "<think>\nTo find the total revenue for a specific strain, state, and year, we need to sum up the revenue values from the `sales` table where the conditions match the given parameters.\n</think>\n\n<sql>\nSELECT SUM(revenue) AS total_revenue FROM sales WHERE strain = 'Blue Dream' AND state = 'Washington' AND year = 2019;\n</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:high:34112",
+      "budget": "high",
+      "scores": {
+        "budget": {
+          "first_probability": 0.00010267148172715679,
+          "path_probability": 1.6653723378112772e-06
+        },
+        "think": {
+          "first_probability": 0.007715316955000162,
+          "path_probability": 0.0011330991983413696
+        },
+        "sql": {
+          "first_probability": 0.9998708367347717,
+          "path_probability": 0.01590217836201191
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 155,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT MONTH(assessment_date) AS month, COUNT(*) AS num_assessments\nFROM fairness_assessments\nWHERE YEAR(assessment_date) = 2021\nGROUP BY MONTH(assessment_date);"
+      },
+      "text": "<think>\nTo count the number of fairness assessments conducted per month in 2021, we need to:\n1. Filter the records from the `fairness_assessments` table where the `assessment_date` is in the year 2021.\n2. Extract the month from each `assessment_date`.\n3. Group the results by the extracted month.\n4. Count the number of assessments for each group.\n\nThe SQL query will use the `YEAR()` function to filter the year and the `MONTH()` function to extract the month. The `GROUP BY` clause will be used to group the results by month, and the `COUNT(*)` function will count the number of assessments in each group.\n</think>\n\n<sql>\nSELECT MONTH(assessment_date) AS month, COUNT(*) AS num_assessments\nFROM fairness_assessments\nWHERE YEAR(assessment_date) = 2021\nGROUP BY MONTH(assessment_date);\n</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:high:18613",
+      "budget": "high",
+      "scores": {
+        "budget": {
+          "first_probability": 0.00015483620518352836,
+          "path_probability": 2.1926844055997208e-06
+        },
+        "think": {
+          "first_probability": 0.010631080716848373,
+          "path_probability": 0.0017734747380018234
+        },
+        "sql": {
+          "first_probability": 0.9997236728668213,
+          "path_probability": 0.012425437569618225
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 131,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT AVG(price) AS average_price\nFROM products\nWHERE material_type = 'organic'\nAND country IN ('United States', 'Canada');"
+      },
+      "text": "<think>\nTo calculate the average price of products made with organic materials in the United States and Canada, we need to follow these steps:\n\n1. Identify the relevant columns in the `products` table: `price`, `material_type`, and `country`.\n2. Filter the rows where `material_type` is 'organic' and `country` is either 'United States' or 'Canada'.\n3. Calculate the average of the `price` column for the filtered rows.\n\nThe SQL query will use the `AVG()` function to compute the average price and a `WHERE` clause to filter the data.\n</think>\n\n<sql>\nSELECT AVG(price) AS average_price\nFROM products\nWHERE material_type = 'organic'\nAND country IN ('United States', 'Canada');\n</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:zero:73327",
+      "budget": "zero",
+      "scores": {
+        "budget": {
+          "first_probability": 0.0002621598250698298,
+          "path_probability": 1.0910894161497708e-05
+        },
+        "sql": {
+          "first_probability": 0.9651495814323425,
+          "path_probability": 0.6782817840576172
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT AVG(Impact) AS AverageImpact FROM DroughtImpact WHERE City LIKE '%California%' AND Date = '2022-01-30';"
+      },
+      "text": "<sql>\nSELECT AVG(Impact) AS AverageImpact FROM DroughtImpact WHERE City LIKE '%California%' AND Date = '2022-01-30';\n</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:zero:72409",
+      "budget": "zero",
+      "scores": {
+        "budget": {
+          "first_probability": 0.0001961517264135182,
+          "path_probability": 7.168092906795209e-06
+        },
+        "sql": {
+          "first_probability": 0.9669257998466492,
+          "path_probability": 0.6241360902786255
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT SUM(cost) AS total_cost FROM Infrastructure_Projects WHERE province IN ('Ontario', 'Quebec') AND type = 'Transportation';"
+      },
+      "text": "<sql>\nSELECT SUM(cost) AS total_cost FROM Infrastructure_Projects WHERE province IN ('Ontario', 'Quebec') AND type = 'Transportation';\n</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:zero:35764",
+      "budget": "zero",
+      "scores": {
+        "budget": {
+          "first_probability": 0.0001981497771339491,
+          "path_probability": 9.05393244465813e-06
+        },
+        "sql": {
+          "first_probability": 0.8681752681732178,
+          "path_probability": 0.1578705608844757
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT s.city, COUNT(rar.resource_id) AS resource_count\nFROM students s\nJOIN resource_access rar ON s.id = rar.student_id\nGROUP BY s.city;"
+      },
+      "text": "<sql>\nSELECT s.city, COUNT(rar.resource_id) AS resource_count\nFROM students s\nJOIN resource_access rar ON s.id = rar.student_id\nGROUP BY s.city;\n</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:zero:2417",
+      "budget": "zero",
+      "scores": {
+        "budget": {
+          "first_probability": 0.0002185329794883728,
+          "path_probability": 9.165017218037974e-06
+        },
+        "sql": {
+          "first_probability": 0.928834855556488,
+          "path_probability": 0.2722487151622772
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT COUNT(DISTINCT s.StudentID) AS TotalStudents, GROUP_CONCAT(a.AccommodationType SEPARATOR ', ') AS AccommodationTypes\nFROM Students s\nJOIN Accommodations a ON s.StudentID = a.StudentID\nWHERE s.DisabilityType = 'Visual Impairment';"
+      },
+      "text": "<sql>\nSELECT COUNT(DISTINCT s.StudentID) AS TotalStudents, GROUP_CONCAT(a.AccommodationType SEPARATOR ', ') AS AccommodationTypes\nFROM Students s\nJOIN Accommodations a ON s.StudentID = a.StudentID\nWHERE s.DisabilityType = 'Visual Impairment';\n</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:low:89857",
+      "budget": "low",
+      "scores": {
+        "budget": {
+          "first_probability": 6.893891986692324e-05,
+          "path_probability": 2.7742005386244273e-06
+        },
+        "think": {
+          "first_probability": 0.0062650651670992374,
+          "path_probability": 0.0047418163157999516
+        },
+        "sql": {
+          "first_probability": 0.999846339225769,
+          "path_probability": 0.18184636533260345
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT program_name FROM community_education WHERE donation_count = 0;"
+      },
+      "text": "<sql>SELECT program_name FROM community_education WHERE donation_count = 0;</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:low:77473",
+      "budget": "low",
+      "scores": {
+        "budget": {
+          "first_probability": 0.0002239791938336566,
+          "path_probability": 9.502874490863178e-06
+        },
+        "think": {
+          "first_probability": 0.006366426590830088,
+          "path_probability": 0.004776878748089075
+        },
+        "sql": {
+          "first_probability": 0.9998751282691956,
+          "path_probability": 0.10662457346916199
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT MIN(age) FROM patients WHERE treatment_type = 'therapy';"
+      },
+      "text": "<sql>SELECT MIN(age) FROM patients WHERE treatment_type = 'therapy';</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:low:97107",
+      "budget": "low",
+      "scores": {
+        "budget": {
+          "first_probability": 0.00020469745504669845,
+          "path_probability": 1.1413796528358944e-05
+        },
+        "think": {
+          "first_probability": 0.000838537875097245,
+          "path_probability": 0.0006000019493512809
+        },
+        "sql": {
+          "first_probability": 0.9999475479125977,
+          "path_probability": 0.20143260061740875
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT researcher_name, research_count FROM algorithmic_fairness_researchers;"
+      },
+      "text": "<sql>SELECT researcher_name, research_count FROM algorithmic_fairness_researchers;</sql>"
+    },
+    {
+      "variant": "previous",
+      "id": "qwen:train:low:7907",
+      "budget": "low",
+      "scores": {
+        "budget": {
+          "first_probability": 0.0001736419799271971,
+          "path_probability": 1.024276116368128e-05
+        },
+        "think": {
+          "first_probability": 0.0013129954459145665,
+          "path_probability": 0.0008507281891070306
+        },
+        "sql": {
+          "first_probability": 0.9998929500579834,
+          "path_probability": 0.1328674852848053
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT SUM(length) AS total_length FROM Tunnels;"
+      },
+      "text": "<sql>SELECT SUM(length) AS total_length FROM Tunnels;</sql>"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:high:4092",
+      "budget": "high",
+      "scores": {
+        "budget": {
+          "first_probability": 0.41851818561553955,
+          "path_probability": 0.002403116784989834
+        },
+        "think": {
+          "first_probability": 0.09572911262512207,
+          "path_probability": 0.020991230383515358
+        },
+        "sql": {
+          "first_probability": 0.9999111294746399,
+          "path_probability": 0.008575656451284885
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT AVG(players.age), players.platform FROM players JOIN vr_games ON players.id = vr_games.player_id GROUP BY players.platform;"
+      },
+      "text": "SELECT AVG(players.age), players.platform FROM players JOIN vr_games ON players.id = vr_games.player_id GROUP BY players.platform;"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:high:31931",
+      "budget": "high",
+      "scores": {
+        "budget": {
+          "first_probability": 0.3971370458602905,
+          "path_probability": 0.0025821358431130648
+        },
+        "think": {
+          "first_probability": 0.07783368229866028,
+          "path_probability": 0.015155944041907787
+        },
+        "sql": {
+          "first_probability": 0.9999279975891113,
+          "path_probability": 0.042074669152498245
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT SUM(revenue) FROM sales WHERE strain = 'Blue Dream' AND state = 'Washington' AND year = 2019;"
+      },
+      "text": "SELECT SUM(revenue) FROM sales WHERE strain = 'Blue Dream' AND state = 'Washington' AND year = 2019;"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:high:34112",
+      "budget": "high",
+      "scores": {
+        "budget": {
+          "first_probability": 0.3363853394985199,
+          "path_probability": 0.0014935137005522847
+        },
+        "think": {
+          "first_probability": 0.3127618730068207,
+          "path_probability": 0.09963461756706238
+        },
+        "sql": {
+          "first_probability": 0.9999485611915588,
+          "path_probability": 0.009706618264317513
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": ""
+      },
+      "text": "```sql\nSELECT DATE_FORMAT(assessment_date, '%Y-%m') AS month, COUNT(*) AS num_assessments_per_month\nFROM fairness_assessments\nWHERE YEAR(assessment_date) = 2021\nGROUP BY month;\n```"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:high:18613",
+      "budget": "high",
+      "scores": {
+        "budget": {
+          "first_probability": 0.30431532859802246,
+          "path_probability": 0.0025361645966768265
+        },
+        "think": {
+          "first_probability": 0.056236349046230316,
+          "path_probability": 0.011060559190809727
+        },
+        "sql": {
+          "first_probability": 0.9999039173126221,
+          "path_probability": 0.004069206770509481
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT AVG(price) FROM products WHERE material_type = 'organic' AND country IN ('United States', 'Canada');"
+      },
+      "text": "SELECT AVG(price) FROM products WHERE material_type = 'organic' AND country IN ('United States', 'Canada');"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:zero:73327",
+      "budget": "zero",
+      "scores": {
+        "budget": {
+          "first_probability": 0.426962286233902,
+          "path_probability": 0.0009312885231338441
+        },
+        "sql": {
+          "first_probability": 0.9982332587242126,
+          "path_probability": 0.9156832695007324
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT AVG(Impact) FROM DroughtImpact WHERE City LIKE '%California%' AND Date = '2022-01-30';"
+      },
+      "text": "SELECT AVG(Impact) FROM DroughtImpact WHERE City LIKE '%California%' AND Date = '2022-01-30';"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:zero:72409",
+      "budget": "zero",
+      "scores": {
+        "budget": {
+          "first_probability": 0.22548402845859528,
+          "path_probability": 0.0008087398600764573
+        },
+        "sql": {
+          "first_probability": 0.9972869157791138,
+          "path_probability": 0.8841627836227417
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT SUM(cost) FROM Infrastructure_Projects WHERE province IN ('Ontario', 'Quebec') AND type = 'Transportation';"
+      },
+      "text": "SELECT SUM(cost) FROM Infrastructure_Projects WHERE province IN ('Ontario', 'Quebec') AND type = 'Transportation';"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:zero:35764",
+      "budget": "zero",
+      "scores": {
+        "budget": {
+          "first_probability": 0.20586268603801727,
+          "path_probability": 0.0007379614980891347
+        },
+        "sql": {
+          "first_probability": 0.9978477954864502,
+          "path_probability": 0.3190861940383911
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT s.city, COUNT(r.resource_id) AS resource_count FROM students s JOIN resource_access ra ON s.id = ra.student_id JOIN open_pedagogy_resources r ON ra.resource_id = r.id GROUP BY s.city;"
+      },
+      "text": "SELECT s.city, COUNT(r.resource_id) AS resource_count FROM students s JOIN resource_access ra ON s.id = ra.student_id JOIN open_pedagogy_resources r ON ra.resource_id = r.id GROUP BY s.city;"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:zero:2417",
+      "budget": "zero",
+      "scores": {
+        "budget": {
+          "first_probability": 0.16391652822494507,
+          "path_probability": 0.0005875941715203226
+        },
+        "sql": {
+          "first_probability": 0.9972594380378723,
+          "path_probability": 0.6739868521690369
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": true,
+        "format_adherent": false,
+        "generated_sql": "SELECT COUNT(DISTINCT s.StudentID) AS TotalStudents, GROUP_CONCAT(a.AccommodationType SEPARATOR ', ') AS AccommodationTypes\nFROM Students s\nJOIN Accommodations a ON s.StudentID = a.StudentID\nWHERE s.DisabilityType = 'Visual Impairment';"
+      },
+      "text": "SELECT COUNT(DISTINCT s.StudentID) AS TotalStudents, GROUP_CONCAT(a.AccommodationType SEPARATOR ', ') AS AccommodationTypes\nFROM Students s\nJOIN Accommodations a ON s.StudentID = a.StudentID\nWHERE s.DisabilityType = 'Visual Impairment';"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:low:89857",
+      "budget": "low",
+      "scores": {
+        "budget": {
+          "first_probability": 0.3274267017841339,
+          "path_probability": 0.002718473318964243
+        },
+        "think": {
+          "first_probability": 0.07701059430837631,
+          "path_probability": 0.03372032940387726
+        },
+        "sql": {
+          "first_probability": 0.999850332736969,
+          "path_probability": 0.10637358576059341
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT program_name FROM community_education WHERE donation_count = 0;"
+      },
+      "text": "SELECT program_name FROM community_education WHERE donation_count = 0;"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:low:77473",
+      "budget": "low",
+      "scores": {
+        "budget": {
+          "first_probability": 0.3566945791244507,
+          "path_probability": 0.004346016328781843
+        },
+        "think": {
+          "first_probability": 0.03745308145880699,
+          "path_probability": 0.017985012382268906
+        },
+        "sql": {
+          "first_probability": 0.999901533126831,
+          "path_probability": 0.029301144182682037
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT MIN(age) FROM patients WHERE treatment_type = 'therapy';"
+      },
+      "text": "SELECT MIN(age) FROM patients WHERE treatment_type = 'therapy';"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:low:97107",
+      "budget": "low",
+      "scores": {
+        "budget": {
+          "first_probability": 0.5878924131393433,
+          "path_probability": 0.007098097819834948
+        },
+        "think": {
+          "first_probability": 0.07511962950229645,
+          "path_probability": 0.03386208415031433
+        },
+        "sql": {
+          "first_probability": 0.9999461770057678,
+          "path_probability": 0.0850033387541771
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT researcher_name, research_count FROM algorithmic_fairness_researchers;"
+      },
+      "text": "SELECT researcher_name, research_count FROM algorithmic_fairness_researchers;"
+    },
+    {
+      "variant": "explicit",
+      "id": "qwen:train:low:7907",
+      "budget": "low",
+      "scores": {
+        "budget": {
+          "first_probability": 0.7511781454086304,
+          "path_probability": 0.009112677536904812
+        },
+        "think": {
+          "first_probability": 0.05052241310477257,
+          "path_probability": 0.023547090590000153
+        },
+        "sql": {
+          "first_probability": 0.9998638033866882,
+          "path_probability": 0.042066045105457306
+        }
+      },
+      "metrics": {
+        "thinking_tokens": 0,
+        "ceiling_ok": true,
+        "length_adherent": false,
+        "format_adherent": false,
+        "generated_sql": "SELECT SUM(length) AS total_length FROM Tunnels;"
+      },
+      "text": "<budget>low</budget>\nSELECT SUM(length) AS total_length FROM Tunnels;"
+    }
+  ],
+  "explicit_instruction": "Return the answer in this exact format. The first line must be the budget tag shown below. Replace the example text with the answer to the user's question. Write no text outside these tags.\n\n{template}"
+}

@@ -1,0 +1,74 @@
+{
+  "original_3061": {
+    "correct": 2111,
+    "format_adherent": 0,
+    "length_adherent": 0
+  },
+  "zero_576": {
+    "correct": 197,
+    "format_adherent": 0,
+    "length_adherent": 574
+  },
+  "by_budget": {
+    "sql/low": {
+      "n": 1343,
+      "correct": 0.759493670886076,
+      "runnable": 0.964259121370067,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.0037230081906180195,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "sql/medium": {
+      "n": 973,
+      "correct": 0.6690647482014388,
+      "runnable": 0.8961973278520041,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.003083247687564234,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "sql/high": {
+      "n": 745,
+      "correct": 0.5906040268456376,
+      "runnable": 0.8348993288590604,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.0026845637583892616,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "sql/zero": {
+      "n": 576,
+      "correct": 0.3420138888888889,
+      "runnable": 0.4670138888888889,
+      "length_adherent": 0.9965277777777778,
+      "format_adherent": 0.0,
+      "joint_success": 0.3420138888888889,
+      "strict_success": 0.0,
+      "abstention_detected": 0.001736111111111111,
+      "truncated": 0.003472222222222222,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    }
+  }
+}

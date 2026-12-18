@@ -1,0 +1,192 @@
+[
+  {
+    "label": "qwen-common-teacher-off-policy-forward-2m-v1",
+    "generation": {
+      "checkpoint": "/vol/sft/distillation/qwen_off_policy_forward_kl/qwen-common-teacher-off-policy-forward-2m-v1/model",
+      "prompts": 3637,
+      "panel_path": "/vol/sft/evaluations/qwen-c200-zero-8m-val-576-v2",
+      "prompt_sha256": "44a9534ba9efcff974011726db23838179b6670c6f079af1a0a3e601038db9a4",
+      "fixture_sha256": "9407a2e75f3b0061357c6f18b9eb708bd064267d9605122d8ab7314394e0cd1b",
+      "output_tokens": 261631,
+      "seconds": 207.989000986
+    },
+    "scores": {
+      "original_3061": {
+        "correct": 2563,
+        "format_adherent": 3053,
+        "length_adherent": 3052
+      },
+      "zero_576": {
+        "correct": 491,
+        "format_adherent": 575,
+        "length_adherent": 575
+      },
+      "by_budget": {
+        "sql/low": {
+          "n": 1343,
+          "correct": 0.8875651526433358,
+          "runnable": 0.9769173492181683,
+          "length_adherent": 0.9977661950856291,
+          "format_adherent": 0.9977661950856291,
+          "joint_success": 0.8875651526433358,
+          "strict_success": 0.8875651526433358,
+          "abstention_detected": 0.0,
+          "truncated": 0.0022338049143708115,
+          "unexpected_thinking": 0.0,
+          "unparseable_thinking_fraction": 0.0,
+          "thinking_tokens_median": 16,
+          "thinking_tokens_p90": 28
+        },
+        "sql/medium": {
+          "n": 973,
+          "correct": 0.8119218910585817,
+          "runnable": 0.9331963001027749,
+          "length_adherent": 0.9948612538540597,
+          "format_adherent": 0.9958890030832477,
+          "joint_success": 0.8119218910585817,
+          "strict_success": 0.8119218910585817,
+          "abstention_detected": 0.0,
+          "truncated": 0.0041109969167523125,
+          "unexpected_thinking": 0.0,
+          "unparseable_thinking_fraction": 0.0,
+          "thinking_tokens_median": 23,
+          "thinking_tokens_p90": 38
+        },
+        "sql/high": {
+          "n": 745,
+          "correct": 0.7798657718120805,
+          "runnable": 0.9302013422818792,
+          "length_adherent": 0.9986577181208054,
+          "format_adherent": 0.9986577181208054,
+          "joint_success": 0.7798657718120805,
+          "strict_success": 0.7798657718120805,
+          "abstention_detected": 0.0,
+          "truncated": 0.0013422818791946308,
+          "unexpected_thinking": 0.0,
+          "unparseable_thinking_fraction": 0.0,
+          "thinking_tokens_median": 47,
+          "thinking_tokens_p90": 74
+        },
+        "sql/zero": {
+          "n": 576,
+          "correct": 0.8524305555555556,
+          "runnable": 0.9635416666666666,
+          "length_adherent": 0.9982638888888888,
+          "format_adherent": 0.9982638888888888,
+          "joint_success": 0.8524305555555556,
+          "strict_success": 0.8524305555555556,
+          "abstention_detected": 0.0,
+          "truncated": 0.001736111111111111,
+          "unexpected_thinking": 0.0,
+          "unparseable_thinking_fraction": 0.0,
+          "thinking_tokens_median": 0,
+          "thinking_tokens_p90": 0
+        }
+      }
+    },
+    "training": {
+      "input_tokens": 2000164,
+      "updates": 242,
+      "seconds": 1622.0170136030001,
+      "peak_gib": 24.680889129638672,
+      "response_positions": 1071573,
+      "examples": 10356,
+      "rollout_seconds": 0.0
+    }
+  },
+  {
+    "label": "qwen-common-teacher-on-policy-forward-2m-v1",
+    "generation": {
+      "checkpoint": "/vol/sft/distillation/qwen_off_policy_forward_kl/qwen-common-teacher-on-policy-forward-2m-v1/model",
+      "prompts": 3637,
+      "panel_path": "/vol/sft/evaluations/qwen-c200-zero-8m-val-576-v2",
+      "prompt_sha256": "44a9534ba9efcff974011726db23838179b6670c6f079af1a0a3e601038db9a4",
+      "fixture_sha256": "9407a2e75f3b0061357c6f18b9eb708bd064267d9605122d8ab7314394e0cd1b",
+      "output_tokens": 237063,
+      "seconds": 202.705962296
+    },
+    "scores": {
+      "original_3061": {
+        "correct": 2673,
+        "format_adherent": 3049,
+        "length_adherent": 3049
+      },
+      "zero_576": {
+        "correct": 495,
+        "format_adherent": 575,
+        "length_adherent": 575
+      },
+      "by_budget": {
+        "sql/low": {
+          "n": 1343,
+          "correct": 0.9106478034251675,
+          "runnable": 0.9888309754281459,
+          "length_adherent": 0.9992553983618764,
+          "format_adherent": 0.9992553983618764,
+          "joint_success": 0.9106478034251675,
+          "strict_success": 0.9106478034251675,
+          "abstention_detected": 0.0,
+          "truncated": 0.0007446016381236039,
+          "unexpected_thinking": 0.0,
+          "unparseable_thinking_fraction": 0.0,
+          "thinking_tokens_median": 14,
+          "thinking_tokens_p90": 22
+        },
+        "sql/medium": {
+          "n": 973,
+          "correct": 0.8468653648509764,
+          "runnable": 0.959917780061665,
+          "length_adherent": 0.9948612538540597,
+          "format_adherent": 0.9948612538540597,
+          "joint_success": 0.8468653648509764,
+          "strict_success": 0.8468653648509764,
+          "abstention_detected": 0.0,
+          "truncated": 0.0051387461459403904,
+          "unexpected_thinking": 0.0,
+          "unparseable_thinking_fraction": 0.0,
+          "thinking_tokens_median": 19,
+          "thinking_tokens_p90": 29
+        },
+        "sql/high": {
+          "n": 745,
+          "correct": 0.8402684563758389,
+          "runnable": 0.9422818791946309,
+          "length_adherent": 0.9919463087248322,
+          "format_adherent": 0.9919463087248322,
+          "joint_success": 0.8402684563758389,
+          "strict_success": 0.8402684563758389,
+          "abstention_detected": 0.0,
+          "truncated": 0.008053691275167786,
+          "unexpected_thinking": 0.0,
+          "unparseable_thinking_fraction": 0.0,
+          "thinking_tokens_median": 27,
+          "thinking_tokens_p90": 44
+        },
+        "sql/zero": {
+          "n": 576,
+          "correct": 0.859375,
+          "runnable": 0.9739583333333334,
+          "length_adherent": 0.9982638888888888,
+          "format_adherent": 0.9982638888888888,
+          "joint_success": 0.859375,
+          "strict_success": 0.859375,
+          "abstention_detected": 0.0,
+          "truncated": 0.001736111111111111,
+          "unexpected_thinking": 0.0,
+          "unparseable_thinking_fraction": 0.0,
+          "thinking_tokens_median": 0,
+          "thinking_tokens_p90": 0
+        }
+      }
+    },
+    "training": {
+      "input_tokens": 2000122,
+      "updates": 242,
+      "seconds": 6095.164188029,
+      "peak_gib": 24.753284454345703,
+      "response_positions": 896153,
+      "examples": 12304,
+      "rollout_seconds": 4331.581429983004
+    }
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "metrics": {
+    "sql/zero": {
+      "format_adherent": 0.0,
+      "length_adherent": 0.0,
+      "n": 576,
+      "sql_execution_accuracy": 0.0,
+      "false_abstention": 0.0,
+      "reasoning_tokens_median": 0,
+      "reasoning_tokens_p90": 0,
+      "correct_to_wrong": 337,
+      "wrong_to_correct": 0
+    },
+    "sql/low": {
+      "format_adherent": 0.0,
+      "length_adherent": 0.0,
+      "n": 576,
+      "sql_execution_accuracy": 0.0,
+      "false_abstention": 0.0,
+      "reasoning_tokens_median": 0,
+      "reasoning_tokens_p90": 0,
+      "correct_to_wrong": 338,
+      "wrong_to_correct": 0
+    },
+    "sql/high": {
+      "format_adherent": 0.0,
+      "length_adherent": 0.0,
+      "n": 576,
+      "sql_execution_accuracy": 0.0,
+      "false_abstention": 0.0,
+      "reasoning_tokens_median": 0,
+      "reasoning_tokens_p90": 0,
+      "correct_to_wrong": 324,
+      "wrong_to_correct": 0
+    },
+    "abstention/zero": {
+      "format_adherent": 0.0,
+      "length_adherent": 0.0,
+      "n": 300,
+      "abstention_correctness_proxy": 0.0,
+      "reasoning_tokens_median": 0,
+      "reasoning_tokens_p90": 0,
+      "correct_to_wrong": 266,
+      "wrong_to_correct": 0
+    },
+    "abstention/low": {
+      "format_adherent": 0.0,
+      "length_adherent": 0.0,
+      "n": 300,
+      "abstention_correctness_proxy": 0.0,
+      "reasoning_tokens_median": 0,
+      "reasoning_tokens_p90": 0,
+      "correct_to_wrong": 298,
+      "wrong_to_correct": 0
+    }
+  },
+  "initializer": "/vol/sft/runs/qwen-filtered-high-token-share-8m-20261215-v1/latest.pt",
+  "source_evaluation": "/vol/sft/evaluations/d2-d2-filtered-high-20261216-v1-tokens-2000000",
+  "baseline_evaluation": "qwen-filtered-high-token-share-8m-20261215-v1-d2-frozen-panel-baseline",
+  "pass4_evaluated": false,
+  "pass4_sampling": null
+}

@@ -1,4 +1,4 @@
-# D2 off-policy distillation
+# Off-policy GOLD with the custom 50M student
 
 ## Question
 
@@ -41,46 +41,64 @@ See [pilot measurements](validation/gpu-pilot.json).
 These are optimization measurements, not SQL quality results. The final LR
 remains positive because this is the 2M stop on an 8M-token schedule.
 
-Evaluation initially stopped on reuse of a MySQL temporary data directory;
-the scorer now gives every invocation its own directory and socket and closes
-the server on failure. Two real sequential worker checks verified startup and
-cleanup. Sampled malformed SQL also triggered an internal SQLGlot
-`AttributeError`; this is now recorded as a failed candidate, scoped to candidate
-validation, rather than aborting the panel. Completed scoring shards are reused.
-The initializer greedy and pass@4 scoring have completed; D2 generation/scoring
-is running. **D2 quality results are still pending.** Current evaluation app:
-[Modal evaluation resume](https://modal.com/apps/ansh251/main/ap-wl3QXRkK2ptjoUGkGOhGO3).
+### Greedy evaluation
 
-The fingerprint-verified real student tokenizer (32,768 entries) and pinned
-Qwen tokenizer (151,665 entries, revision
-`c03e6d358207e414f1eca0bb1891e29f1db0e242`) passed three CPU-only representative
-pairing checks: zero SQL, low SQL including split Unicode bytes, and low
-abstention. Each had full completion coverage. The explicit vocabulary mapping
-contains 24,996 entries including the semantic EOS alias. This is vocabulary
-entry overlap, not teacher probability mass or whole-dataset coverage.
-See [verification artifact](validation/tokenizer-compatibility.json).
+| SQL budget | Starting accuracy | After GOLD | Starting length adherence | After GOLD |
+|---|---:|---:|---:|---:|
+| Zero | 337 / 576 | 0 / 576 | 99.31% | 0% |
+| Low | 338 / 576 | 0 / 576 | 80.03% | 0% |
+| High | 324 / 576 | 0 / 576 | 98.09% | 0% |
 
-Evaluation is restricted to SQL execution accuracy, separate format/length
-adherence, reasoning median/p90, abstention correctness proxy/false abstention,
-and paired correctness transitions versus the selected initializer. SQL pass@4 was additionally requested: four sampled candidates at temperature
-0.8/top-p 0.95/seed 42, scored by any completed execution-correct candidate. No
-strict score or training-loss diagnostic is included in evaluation reports.
+Format adherence was zero in every group. Both abstention groups scored zero
+on the abstention proxy. The full panel had 2,328 prompts. The final evaluation
+used greedy decoding. Sampled pass@4 was skipped for the trained checkpoint.
+[Starting checkpoint metrics](baseline-greedy-results.json) ·
+[Final checkpoint metrics](full-greedy-results.json) ·
+[Final evaluation run](https://modal.com/apps/ansh251/main/ap-EOizyOnArIIZNRFiZlDrkU)
 
 ## Explanation
 
-Tests establish boundary/gradient/resume invariants for the implementation.
-The GPU pilot and completed screen establish memory fit and finite optimization
-for this configuration. They do not establish teacher competence or quality
-improvement; that requires the paired evaluation.
+All 256 outputs in the first shard closed the budget tag and repeated `>`.
+On three prompts, the original weights gave the needed newline over 99.99%
+probability. The GOLD weights gave `>` over 99.7% on those same prompts when
+scored directly in PyTorch. [Native checkpoint probe](https://modal.com/apps/ansh251/main/ap-glBJgMZ7EBaBlX0i0VgL89)
+
+Here is a worked example with made-up probabilities. Qwen emits `>\n` as
+one token. The 50M model emits `>` and then a newline. Suppose the student
+gives those steps 90% and 80%. Multiplication gives a 72% probability for
+the whole sequence. If Qwen gives the same sequence 80%, a direct comparison
+of those two sequences would compare 80% with 72%.
+
+| What GOLD compares | Qwen side | Student side |
+|---|---|---|
+| Shared newline entry | A newline before closing the tag | The 72% score for closing the tag and then emitting a newline |
+| Shared `>` entry | A single closing `>` | The score for emitting `>>` |
+| Unmatched entries | Qwen's 80% for `>\n` | A probability at the same rank among the student's unmatched entries |
+
+GOLD groups the correct byte spans, then scales the last student's token
+distribution by the probability of the first `>`. The entries keep their old
+token names. The multiplication itself gives the right probability for the
+observed token path. Comparing the scaled entries by those names is where
+different continuations get paired. See [the merge and loss code](gold_reference.py).
+
+On 20 training examples, lowering the loss pushed the correct newline logit
+down at that position every time. The direct push toward `>` was substantial
+on one example and negligible on the other 19. During fixed-prefix training,
+the dataset supplies the next correct prefix even when the student predicts
+the wrong token. At generation time, a wrong `>` changes what the model sees
+next. [Gradient probe](https://modal.com/apps/ansh251/main/ap-Ik7F8shDKDmxDADGDoHplk)
 
 ## Limitations
 
-The matched GOLD term operates on subprobabilities and may be negative; the
-overall hybrid loss is not exact KL over the original vocabularies. Teacher
-prompting differs from the student's native role format. The representative tokenizer check does not cover the entire dataset; a real
-quality comparison is still required before any improvement claim.
+The probe isolated one loss group at the starting checkpoint. It did not track
+all the parameter updates that led to repetition. The run used pure GOLD,
+with zero hard-target cross-entropy, and one seed. The results leave open how
+much underlying SQL knowledge survived. The tokenizer checks covered three
+representative cases and mapped 24,996 shared entries including EOS.
+[Tokenizer checks](validation/tokenizer-compatibility.json)
 
 ## Next experiment
 
-Finish the saved 2M snapshot's paired evaluation, including sampled SQL pass@4,
-and inspect correctness transitions and behavioral retention before continuing.
+Use the [shared-tokenizer Qwen pair and 50M verified-rollout plan](../README.md).
+The Qwen pair lets us change prefix source and KL direction independently.
+The 50M experiments compare predictions within our existing tokenizer.

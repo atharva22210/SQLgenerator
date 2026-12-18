@@ -1,0 +1,30 @@
+{
+  "input_tokens": 16590,
+  "updates": 2,
+  "seconds": 27.019154336000003,
+  "peak_gib": 24.30329990386963,
+  "history": [
+    {
+      "update": 1,
+      "input_tokens": 8363,
+      "batch_tokens": 8363,
+      "targets": 3377,
+      "forward_kl": 0.30252984166145325,
+      "grad_norm": 8.727178573608398,
+      "lr": 2.787666666666667e-06,
+      "seconds": 4.740520129,
+      "peak_gib": 23.466960906982422
+    },
+    {
+      "update": 2,
+      "input_tokens": 16590,
+      "batch_tokens": 8227,
+      "targets": 3605,
+      "forward_kl": 0.2964933514595032,
+      "grad_norm": 7.462409496307373,
+      "lr": 5.530000000000001e-06,
+      "seconds": 3.670746422999997,
+      "peak_gib": 24.30329990386963
+    }
+  ]
+}

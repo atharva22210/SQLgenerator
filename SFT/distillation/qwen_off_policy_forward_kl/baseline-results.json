@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "sql/zero": {
+      "n": 576,
+      "correct": 0.5069444444444444,
+      "runnable": 0.6909722222222222,
+      "length_adherent": 0.9947916666666666,
+      "format_adherent": 0.0,
+      "joint_success": 0.5069444444444444,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.005208333333333333,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "sql/low": {
+      "n": 576,
+      "correct": 0.6336805555555556,
+      "runnable": 0.8888888888888888,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.010416666666666666,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "sql/high": {
+      "n": 576,
+      "correct": 0.6232638888888888,
+      "runnable": 0.8802083333333334,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.006944444444444444,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "abstention/zero": {
+      "n": 300,
+      "correct": 0.0,
+      "runnable": 0.0,
+      "length_adherent": 0.99,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.01,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    },
+    "abstention/low": {
+      "n": 300,
+      "correct": 0.0,
+      "runnable": 0.0,
+      "length_adherent": 0.0,
+      "format_adherent": 0.0,
+      "joint_success": 0.0,
+      "strict_success": 0.0,
+      "abstention_detected": 0.0,
+      "truncated": 0.02,
+      "unexpected_thinking": 0.0,
+      "unparseable_thinking_fraction": 0.0,
+      "thinking_tokens_median": 0,
+      "thinking_tokens_p90": 0
+    }
+  },
+  "stage_tokens": 0,
+  "abstention_metric": "Explicit missing-context response proxy; raw answers saved for review.",
+  "tracking_mode": "disabled",
+  "wandb_url": null
+}

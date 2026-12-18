@@ -1,13 +1,11 @@
-# D2: all-example off-policy GOLD distillation
+# Historical off-policy GOLD experiment
 
-The two-update A10 pilot and the separate 2M-token training screen completed.
-The screen reached **2,000,096 input tokens / 61 updates**, with finite losses
-and gradients and peak allocated memory **15.423 GiB**. Greedy and SQL pass@4
-[evaluation is running](https://modal.com/apps/ansh251/main/ap-wl3QXRkK2ptjoUGkGOhGO3);
-D2 quality results are pending. The latest repository suite passed 318 tests,
-with one CUDA-only skip. See [measured status and limitations](Takeaways.md).
-The selected checkpoint and data identity are recorded in
-[initializer provenance](validation/student-initializer.json).
+The two-update A10 pilot and 2M-token screen completed. The screen reached
+**2,000,096 input tokens in 61 updates**, with peak allocated memory of
+**15.423 GiB**. The greedy evaluation found **0% SQL accuracy** across all
+three budgets. See [results and failure analysis](Takeaways.md) and the
+[replacement plan](../README.md). The commands below preserve the historical
+run configuration.
 
 ## Frozen behavior
 
@@ -225,7 +223,7 @@ three representative CPU pairings with full completion coverage and 24,996
 mapped vocabulary entries including EOS. These counts are not probability
 mass and do not establish whole-dataset alignment coverage.
 
-No SQL-quality result is claimed until the initializer and D2 evaluations finish. Approximate
+Approximate
 cross-tokenizer matching and inherited teacher errors remain limitations; old
 replay now relies on teacher probabilities rather than gold-label CE.
 The next step is the paired 2M quality comparison before any training extension.

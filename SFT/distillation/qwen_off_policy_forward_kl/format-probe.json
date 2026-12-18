@@ -1,0 +1,830 @@
+[
+  {
+    "model": "teacher",
+    "budget": "high",
+    "example": "qwen:train:high:4092",
+    "budget_tag": {
+      "path_prob": 2.5197046493041416e-06,
+      "first_prob": 0.00015723581600468606,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.1758877000602871,
+      "first_prob": 0.8756722211837769,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "high",
+    "example": "qwen:train:high:31931",
+    "budget_tag": {
+      "path_prob": 2.051615923148777e-06,
+      "first_prob": 0.00012998761667404324,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.32833224588463605,
+      "first_prob": 0.929534375667572,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "high",
+    "example": "qwen:train:high:34112",
+    "budget_tag": {
+      "path_prob": 1.665372254000588e-06,
+      "first_prob": 0.00010267148172715679,
+      "top": [
+        "<",
+        "To",
+        "In"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.2020233669915362,
+      "first_prob": 0.8319553136825562,
+      "top": [
+        "<",
+        "To",
+        "In"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "high",
+    "example": "qwen:train:high:18613",
+    "budget_tag": {
+      "path_prob": 2.1926842851316487e-06,
+      "first_prob": 0.00015483620518352836,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.17194247227091627,
+      "first_prob": 0.9179224967956543,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "zero",
+    "example": "qwen:train:zero:73327",
+    "budget_tag": {
+      "path_prob": 1.0910893926152979e-05,
+      "first_prob": 0.0002621598250698298,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.5484167057014352,
+      "first_prob": 0.8855414390563965,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "zero",
+    "example": "qwen:train:zero:72409",
+    "budget_tag": {
+      "path_prob": 7.168092543863907e-06,
+      "first_prob": 0.0001961517264135182,
+      "top": [
+        "<",
+        "To",
+        "sql"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.5327016206323902,
+      "first_prob": 0.9056322574615479,
+      "top": [
+        "<",
+        "To",
+        "sql"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "zero",
+    "example": "qwen:train:zero:35764",
+    "budget_tag": {
+      "path_prob": 9.053932509293615e-06,
+      "first_prob": 0.0001981497771339491,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.11663821634973026,
+      "first_prob": 0.7124917507171631,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "zero",
+    "example": "qwen:train:zero:2417",
+    "budget_tag": {
+      "path_prob": 9.165017843688356e-06,
+      "first_prob": 0.0002185329794883728,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.21593326173556235,
+      "first_prob": 0.7381758093833923,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "low",
+    "example": "qwen:train:low:89857",
+    "budget_tag": {
+      "path_prob": 2.7742006791359866e-06,
+      "first_prob": 6.893891986692324e-05,
+      "top": [
+        "<",
+        "To",
+        "Select"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.6912829218716389,
+      "first_prob": 0.9210052490234375,
+      "top": [
+        "<",
+        "To",
+        "Select"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "low",
+    "example": "qwen:train:low:77473",
+    "budget_tag": {
+      "path_prob": 9.502874688331056e-06,
+      "first_prob": 0.0002239791938336566,
+      "top": [
+        "<",
+        "To",
+        "Find"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.6719791318570135,
+      "first_prob": 0.9126006364822388,
+      "top": [
+        "<",
+        "To",
+        "Find"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "low",
+    "example": "qwen:train:low:97107",
+    "budget_tag": {
+      "path_prob": 1.141379651560952e-05,
+      "first_prob": 0.00020469745504669845,
+      "top": [
+        "<",
+        "To",
+        "Select"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.7646335205684731,
+      "first_prob": 0.8878278732299805,
+      "top": [
+        "<",
+        "To",
+        "Select"
+      ]
+    }
+  },
+  {
+    "model": "teacher",
+    "budget": "low",
+    "example": "qwen:train:low:7907",
+    "budget_tag": {
+      "path_prob": 1.0242761619806725e-05,
+      "first_prob": 0.0001736419799271971,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.7377417856098166,
+      "first_prob": 0.9084503650665283,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "high",
+    "example": "qwen:train:high:4092",
+    "budget_tag": {
+      "path_prob": 1.098284441014148e-05,
+      "first_prob": 0.0016427405644208193,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.025441863291207702,
+      "first_prob": 0.5494216084480286,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "high",
+    "example": "qwen:train:high:31931",
+    "budget_tag": {
+      "path_prob": 1.2794712753418713e-05,
+      "first_prob": 0.0008043171837925911,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.037710767323657905,
+      "first_prob": 0.569488525390625,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "high",
+    "example": "qwen:train:high:34112",
+    "budget_tag": {
+      "path_prob": 1.6870766182989625e-05,
+      "first_prob": 0.0015892466763034463,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.03424697799448827,
+      "first_prob": 0.6023028492927551,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "high",
+    "example": "qwen:train:high:18613",
+    "budget_tag": {
+      "path_prob": 1.55315431812651e-05,
+      "first_prob": 0.0014455373166128993,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.025653097759922555,
+      "first_prob": 0.6207826137542725,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "zero",
+    "example": "qwen:train:zero:73327",
+    "budget_tag": {
+      "path_prob": 1.9075168277238664e-06,
+      "first_prob": 0.0007656798115931451,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.025961683556792417,
+      "first_prob": 0.44944295287132263,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "zero",
+    "example": "qwen:train:zero:72409",
+    "budget_tag": {
+      "path_prob": 2.3943311046453487e-06,
+      "first_prob": 0.001101048430427909,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.028545797106033367,
+      "first_prob": 0.39200034737586975,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "zero",
+    "example": "qwen:train:zero:35764",
+    "budget_tag": {
+      "path_prob": 1.8816867423700559e-06,
+      "first_prob": 0.0012774193892255425,
+      "top": [
+        "Let",
+        "<",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.020319763038615334,
+      "first_prob": 0.3541930019855499,
+      "top": [
+        "Let",
+        "<",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "zero",
+    "example": "qwen:train:zero:2417",
+    "budget_tag": {
+      "path_prob": 4.969631433549089e-06,
+      "first_prob": 0.0015120968455448747,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.025429140398027482,
+      "first_prob": 0.39386069774627686,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "low",
+    "example": "qwen:train:low:89857",
+    "budget_tag": {
+      "path_prob": 1.9866131379301924e-05,
+      "first_prob": 0.0029474745970219374,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.040314355830371136,
+      "first_prob": 0.7677381038665771,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "low",
+    "example": "qwen:train:low:77473",
+    "budget_tag": {
+      "path_prob": 2.594572880130905e-05,
+      "first_prob": 0.0030203990172594786,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.028093079672296548,
+      "first_prob": 0.4771777391433716,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "low",
+    "example": "qwen:train:low:97107",
+    "budget_tag": {
+      "path_prob": 4.623182977099982e-05,
+      "first_prob": 0.006421532016247511,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.05046348517885141,
+      "first_prob": 0.697258710861206,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "starting_student",
+    "budget": "low",
+    "example": "qwen:train:low:7907",
+    "budget_tag": {
+      "path_prob": 3.111023925350036e-05,
+      "first_prob": 0.0027682690415531397,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.0413227041385537,
+      "first_prob": 0.5275388360023499,
+      "top": [
+        "<",
+        "Let",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "high",
+    "example": "qwen:train:high:4092",
+    "budget_tag": {
+      "path_prob": 8.632383823518043e-07,
+      "first_prob": 6.058709186618216e-05,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.12693162760558147,
+      "first_prob": 0.8616306185722351,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "high",
+    "example": "qwen:train:high:31931",
+    "budget_tag": {
+      "path_prob": 4.743323985919857e-07,
+      "first_prob": 2.985048013215419e-05,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.3116411688103163,
+      "first_prob": 0.8986964821815491,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "high",
+    "example": "qwen:train:high:34112",
+    "budget_tag": {
+      "path_prob": 2.3951509899255554e-06,
+      "first_prob": 0.00013158672663848847,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.15069626523284924,
+      "first_prob": 0.8304029107093811,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "high",
+    "example": "qwen:train:high:18613",
+    "budget_tag": {
+      "path_prob": 4.756710036123371e-07,
+      "first_prob": 3.368393663549796e-05,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.1794334199533433,
+      "first_prob": 0.8949485421180725,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "zero",
+    "example": "qwen:train:zero:73327",
+    "budget_tag": {
+      "path_prob": 1.916023894245536e-06,
+      "first_prob": 4.724020618596114e-05,
+      "top": [
+        "<",
+        "The",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.5075245177052365,
+      "first_prob": 0.8626337051391602,
+      "top": [
+        "<",
+        "The",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "zero",
+    "example": "qwen:train:zero:72409",
+    "budget_tag": {
+      "path_prob": 2.0777684144617564e-06,
+      "first_prob": 5.47718045709189e-05,
+      "top": [
+        "<",
+        "The",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.41224134719039773,
+      "first_prob": 0.8291662335395813,
+      "top": [
+        "<",
+        "The",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "zero",
+    "example": "qwen:train:zero:35764",
+    "budget_tag": {
+      "path_prob": 3.4089716398809816e-06,
+      "first_prob": 9.85727965598926e-05,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.16137549871388124,
+      "first_prob": 0.662181556224823,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "zero",
+    "example": "qwen:train:zero:2417",
+    "budget_tag": {
+      "path_prob": 1.876006715748271e-06,
+      "first_prob": 5.2521292673191056e-05,
+      "top": [
+        "<",
+        "The",
+        "To"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.24269038696482598,
+      "first_prob": 0.7016698122024536,
+      "top": [
+        "<",
+        "The",
+        "To"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "low",
+    "example": "qwen:train:low:89857",
+    "budget_tag": {
+      "path_prob": 1.1354642803381785e-06,
+      "first_prob": 2.4639628463773988e-05,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.7533805528516612,
+      "first_prob": 0.8948006629943848,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "low",
+    "example": "qwen:train:low:77473",
+    "budget_tag": {
+      "path_prob": 1.1730338070854095e-06,
+      "first_prob": 2.4905000827857293e-05,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.8018326169312503,
+      "first_prob": 0.9044374227523804,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "low",
+    "example": "qwen:train:low:97107",
+    "budget_tag": {
+      "path_prob": 5.377651412228557e-06,
+      "first_prob": 0.00011423014802858233,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.6970776279703697,
+      "first_prob": 0.8695364594459534,
+      "top": [
+        "<",
+        "To",
+        "The"
+      ]
+    }
+  },
+  {
+    "model": "trained_student",
+    "budget": "low",
+    "example": "qwen:train:low:7907",
+    "budget_tag": {
+      "path_prob": 2.115954063948704e-06,
+      "first_prob": 4.3994979932904243e-05,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    },
+    "direct_sql": {
+      "path_prob": 0.7695601065739878,
+      "first_prob": 0.9103421568870544,
+      "top": [
+        "<",
+        "To",
+        "Let"
+      ]
+    }
+  }
+]

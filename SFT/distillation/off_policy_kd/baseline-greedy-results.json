@@ -1,0 +1,74 @@
+{
+  "metrics": {
+    "sql/zero": {
+      "format_adherent": 0.9930555555555556,
+      "length_adherent": 0.9930555555555556,
+      "n": 576,
+      "sql_execution_accuracy": 0.5850694444444444,
+      "false_abstention": 0.0,
+      "reasoning_tokens_median": 0,
+      "reasoning_tokens_p90": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "pass_at_4": 0.6631944444444444
+    },
+    "sql/low": {
+      "format_adherent": 0.9965277777777778,
+      "length_adherent": 0.8003472222222222,
+      "n": 576,
+      "sql_execution_accuracy": 0.5868055555555556,
+      "false_abstention": 0.0,
+      "reasoning_tokens_median": 45,
+      "reasoning_tokens_p90": 61,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "pass_at_4": 0.7100694444444444
+    },
+    "sql/high": {
+      "format_adherent": 0.9826388888888888,
+      "length_adherent": 0.9809027777777778,
+      "n": 576,
+      "sql_execution_accuracy": 0.5625,
+      "false_abstention": 0.0,
+      "reasoning_tokens_median": 85,
+      "reasoning_tokens_p90": 104,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "pass_at_4": 0.6909722222222222
+    },
+    "abstention/zero": {
+      "format_adherent": 0.8866666666666667,
+      "length_adherent": 1.0,
+      "n": 300,
+      "abstention_correctness_proxy": 0.8866666666666667,
+      "reasoning_tokens_median": 0,
+      "reasoning_tokens_p90": 0,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0
+    },
+    "abstention/low": {
+      "format_adherent": 0.9933333333333333,
+      "length_adherent": 0.9933333333333333,
+      "n": 300,
+      "abstention_correctness_proxy": 0.9933333333333333,
+      "reasoning_tokens_median": 35,
+      "reasoning_tokens_p90": 40,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0
+    }
+  },
+  "initializer": "/vol/sft/runs/qwen-filtered-high-token-share-8m-20261215-v1/latest.pt",
+  "source_evaluation": "/vol/sft/evaluations/qwen-filtered-high-token-share-8m-20261215-v1-d2-frozen-panel-baseline",
+  "baseline_evaluation": "qwen-filtered-high-token-share-8m-20261215-v1-d2-frozen-panel-baseline",
+  "pass4_sampling": {
+    "n": 4,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": -1,
+    "seed": 42,
+    "max_tokens": 1536,
+    "stop_token_ids": [
+      0
+    ]
+  }
+}

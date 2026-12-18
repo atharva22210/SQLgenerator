@@ -49,8 +49,14 @@ def judge(evaluation_name: str, baseline_name: str = '', stage_tokens: int = 0,
     for start in range(0, len(panel), 256):
         generations = json.loads((out/f'generations-{start}.json').read_text())
         for row, generated in zip(panel[start:start+256], generations, strict=True):
-            ids = generated['ids']
-            text = row.get('response_prefix','')+raw.decode([x for x in ids if x != 0], skip_special_tokens=False)
+            # External-tokenizer runs store decoded text. The common native
+            # tokenizer still measures reasoning length for every checkpoint.
+            if "text" in generated:
+                completion = generated["text"]
+            else:
+                ids = generated["ids"]
+                completion = raw.decode([x for x in ids if x != 0], skip_special_tokens=False)
+            text = row.get("response_prefix", "") + completion
             # EOS is the only configured stop; finish_reason is authoritative
             # even when an engine version omits the terminal stop ID from ids.
             stopped = generated['finish_reason'] == 'stop'

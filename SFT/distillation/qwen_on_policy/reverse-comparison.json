@@ -1,0 +1,274 @@
+{
+  "prepare": {
+    "paths": [
+      "/cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-0.5B-Instruct/snapshots/ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+      "/cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242"
+    ],
+    "seconds": 0.26202712600000133
+  },
+  "baseline_generation": {
+    "checkpoint": "/vol/sft/distillation/qwen_off_policy_forward_kl/qwen-common-teacher-250k-v1/model",
+    "prompts": 128,
+    "output_tokens": 12760,
+    "seconds": 88.224651612
+  },
+  "before": {
+    "summary": {
+      "sql/zero": {
+        "n": 32,
+        "correct": 0.8125,
+        "runnable": 1.0,
+        "length_adherent": 1.0,
+        "format_adherent": 1.0,
+        "joint_success": 0.8125,
+        "strict_success": 0.8125,
+        "abstention_detected": 0.0,
+        "truncated": 0.0,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 0,
+        "thinking_tokens_p90": 0
+      },
+      "sql/low": {
+        "n": 32,
+        "correct": 0.625,
+        "runnable": 0.90625,
+        "length_adherent": 0.875,
+        "format_adherent": 1.0,
+        "joint_success": 0.53125,
+        "strict_success": 0.53125,
+        "abstention_detected": 0.0,
+        "truncated": 0.0,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 28,
+        "thinking_tokens_p90": 57
+      },
+      "sql/medium": {
+        "n": 32,
+        "correct": 0.5625,
+        "runnable": 0.875,
+        "length_adherent": 0.9375,
+        "format_adherent": 0.96875,
+        "joint_success": 0.5625,
+        "strict_success": 0.5625,
+        "abstention_detected": 0.0,
+        "truncated": 0.03125,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.03125,
+        "thinking_tokens_median": 32,
+        "thinking_tokens_p90": 60
+      },
+      "sql/high": {
+        "n": 32,
+        "correct": 0.71875,
+        "runnable": 0.875,
+        "length_adherent": 0.96875,
+        "format_adherent": 0.96875,
+        "joint_success": 0.71875,
+        "strict_success": 0.71875,
+        "abstention_detected": 0.0,
+        "truncated": 0.03125,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.03125,
+        "thinking_tokens_median": 38,
+        "thinking_tokens_p90": 65
+      }
+    },
+    "stage_tokens": 250058,
+    "abstention_metric": "Explicit missing-context response proxy; raw answers saved for review.",
+    "forgetting": {
+      "sql/zero": {
+        "drop_pp": {
+          "correct": -37.5,
+          "length_adherent": 0.0,
+          "joint_success": -37.5,
+          "format_adherent": -100.0,
+          "abstention_detected": 0.0
+        },
+        "previously_correct": 14,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 12,
+        "previously_correct_lost_fraction": 0.0
+      },
+      "sql/low": {
+        "drop_pp": {
+          "correct": -3.125,
+          "length_adherent": -87.5,
+          "joint_success": -53.125,
+          "format_adherent": -100.0,
+          "abstention_detected": 0.0
+        },
+        "previously_correct": 19,
+        "correct_to_wrong": 4,
+        "wrong_to_correct": 5,
+        "previously_correct_lost_fraction": 0.21052631578947367
+      },
+      "sql/medium": {
+        "drop_pp": {
+          "correct": 3.125,
+          "length_adherent": -93.75,
+          "joint_success": -56.25,
+          "format_adherent": -96.875,
+          "abstention_detected": 0.0
+        },
+        "previously_correct": 19,
+        "correct_to_wrong": 5,
+        "wrong_to_correct": 4,
+        "previously_correct_lost_fraction": 0.2631578947368421
+      },
+      "sql/high": {
+        "drop_pp": {
+          "correct": -15.625,
+          "length_adherent": -96.875,
+          "joint_success": -71.875,
+          "format_adherent": -96.875,
+          "abstention_detected": 0.0
+        },
+        "previously_correct": 18,
+        "correct_to_wrong": 3,
+        "wrong_to_correct": 8,
+        "previously_correct_lost_fraction": 0.16666666666666666
+      }
+    },
+    "tracking_mode": "disabled",
+    "wandb_url": null
+  },
+  "training": {
+    "input_tokens": 250009,
+    "updates": 31,
+    "seconds": 749.6355518209999,
+    "peak_gib": 24.611902236938477
+  },
+  "post_generation": {
+    "checkpoint": "/vol/sft/distillation/qwen_off_policy_forward_kl/qwen-on-policy-reverse-250k-v1/model",
+    "prompts": 128,
+    "output_tokens": 8173,
+    "seconds": 89.348645731
+  },
+  "after": {
+    "summary": {
+      "sql/zero": {
+        "n": 32,
+        "correct": 0.71875,
+        "runnable": 0.96875,
+        "length_adherent": 1.0,
+        "format_adherent": 1.0,
+        "joint_success": 0.71875,
+        "strict_success": 0.71875,
+        "abstention_detected": 0.0,
+        "truncated": 0.0,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 0,
+        "thinking_tokens_p90": 0
+      },
+      "sql/low": {
+        "n": 32,
+        "correct": 0.71875,
+        "runnable": 0.875,
+        "length_adherent": 1.0,
+        "format_adherent": 1.0,
+        "joint_success": 0.71875,
+        "strict_success": 0.71875,
+        "abstention_detected": 0.0,
+        "truncated": 0.0,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 19,
+        "thinking_tokens_p90": 29
+      },
+      "sql/medium": {
+        "n": 32,
+        "correct": 0.65625,
+        "runnable": 0.78125,
+        "length_adherent": 1.0,
+        "format_adherent": 1.0,
+        "joint_success": 0.65625,
+        "strict_success": 0.65625,
+        "abstention_detected": 0.0,
+        "truncated": 0.0,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 21,
+        "thinking_tokens_p90": 35
+      },
+      "sql/high": {
+        "n": 32,
+        "correct": 0.71875,
+        "runnable": 0.84375,
+        "length_adherent": 1.0,
+        "format_adherent": 1.0,
+        "joint_success": 0.71875,
+        "strict_success": 0.71875,
+        "abstention_detected": 0.0,
+        "truncated": 0.0,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 23,
+        "thinking_tokens_p90": 40
+      }
+    },
+    "stage_tokens": 250009,
+    "abstention_metric": "Explicit missing-context response proxy; raw answers saved for review.",
+    "forgetting": {
+      "sql/zero": {
+        "drop_pp": {
+          "correct": 9.375,
+          "length_adherent": 0.0,
+          "joint_success": 9.375,
+          "format_adherent": 0.0,
+          "abstention_detected": 0.0
+        },
+        "previously_correct": 26,
+        "correct_to_wrong": 4,
+        "wrong_to_correct": 1,
+        "previously_correct_lost_fraction": 0.15384615384615385
+      },
+      "sql/low": {
+        "drop_pp": {
+          "correct": -9.375,
+          "length_adherent": -12.5,
+          "joint_success": -18.75,
+          "format_adherent": 0.0,
+          "abstention_detected": 0.0
+        },
+        "previously_correct": 20,
+        "correct_to_wrong": 2,
+        "wrong_to_correct": 5,
+        "previously_correct_lost_fraction": 0.1
+      },
+      "sql/medium": {
+        "drop_pp": {
+          "correct": -9.375,
+          "length_adherent": -6.25,
+          "joint_success": -9.375,
+          "format_adherent": -3.125,
+          "abstention_detected": 0.0
+        },
+        "previously_correct": 18,
+        "correct_to_wrong": 4,
+        "wrong_to_correct": 7,
+        "previously_correct_lost_fraction": 0.2222222222222222
+      },
+      "sql/high": {
+        "drop_pp": {
+          "correct": 0.0,
+          "length_adherent": -3.125,
+          "joint_success": 0.0,
+          "format_adherent": -3.125,
+          "abstention_detected": 0.0
+        },
+        "previously_correct": 23,
+        "correct_to_wrong": 2,
+        "wrong_to_correct": 2,
+        "previously_correct_lost_fraction": 0.08695652173913043
+      }
+    },
+    "tracking_mode": "disabled",
+    "wandb_url": null
+  },
+  "before_judge_wall_seconds": 5.202816429000002,
+  "after_judge_wall_seconds": 24.43948474399997,
+  "wall_seconds": 929.44926022
+}
