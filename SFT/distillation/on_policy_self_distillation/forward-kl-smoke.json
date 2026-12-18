@@ -1,0 +1,59 @@
+{
+  "panel": {
+    "source": "/vol/sft/distillation/self_distillation/on-policy-hints-128-v1/panel.json",
+    "source_sha256": "1cf1c06cdf15c53605b4e1972997b03094523e1413bc49eea6a80b2de3a46e57",
+    "sha256": "1c0e749a2fa17caf0db095763681e6123b3b8884a12a336de5e5dc8a67989183",
+    "budgets": {
+      "zero": 23,
+      "low": 18,
+      "medium": 21,
+      "high": 18
+    }
+  },
+  "training": {
+    "settings": {
+      "input_budget": 250000,
+      "peak_lr": 0.0003,
+      "rows_per_budget": 4,
+      "max_updates": 2,
+      "prompt_sha256": "1c0e749a2fa17caf0db095763681e6123b3b8884a12a336de5e5dc8a67989183",
+      "initializer": "/vol/sft/runs/qwen-filtered-high-token-share-8m-20261215-v1/latest.pt"
+    },
+    "tokens": 6170,
+    "updates": 2,
+    "history": [
+      {
+        "optimizer_update": 1,
+        "train/loss": 0.0321265310049057,
+        "train/lr": 0.00012596,
+        "train/grad_norm": 0.44512295722961426,
+        "data/input_tokens": 3149,
+        "data/answer_tokens": 1838,
+        "data/truncated": 0,
+        "perf/rollout_seconds": 13.297601819
+      },
+      {
+        "optimizer_update": 2,
+        "train/loss": 0.014555493369698524,
+        "train/lr": 0.0002468,
+        "train/grad_norm": 0.31366029381752014,
+        "data/input_tokens": 6170,
+        "data/answer_tokens": 1760,
+        "data/truncated": 0,
+        "perf/rollout_seconds": 11.710399758000001
+      }
+    ],
+    "seconds": 38.716839039999996,
+    "peak_gib": 2.361985683441162,
+    "decoder_parity_max_error": 0.125,
+    "wandb_path": "dkbsingh7-iit-delhi/sqlgen-sequential-behavioral-forgetting/5892a3f4fdf5c8060b65b5c8",
+    "wandb_url": "https://forge.coreweave.com/wandb/dkbsingh7-iit-delhi/sqlgen-sequential-behavioral-forgetting/runs/5892a3f4fdf5c8060b65b5c8",
+    "wandb_mode": "online"
+  },
+  "tracking": {
+    "verified": true,
+    "updates": 2,
+    "table_rows": 2
+  },
+  "seconds": 155.456535565
+}

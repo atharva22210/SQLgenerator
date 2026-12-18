@@ -106,8 +106,10 @@ forward KL run used a frozen copy of the student with reference SQL
 in its prompt. The cross-entropy run used the saved response tokens as
 targets and the ordinary student prompt. Cross-entropy improved over
 the matched baseline, while this reference-conditioned KL run regressed
-on the main panel. An online 50M variant and 50M reverse KL were discussed
-and remain unrun.
+on the main panel. The
+[50M on-policy self-distillation walkthrough](on_policy_self_distillation/README.md)
+follows the hint pilots through forward KL training, held-out evaluation
+and the wider 2M run. The 50M reverse KL variant remains untested.
 
 ## Evaluation and reporting
 

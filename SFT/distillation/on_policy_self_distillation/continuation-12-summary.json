@@ -1,0 +1,1681 @@
+{
+  "panel": {
+    "source": "on-policy-hints-128-v1",
+    "cuts": [
+      25,
+      50,
+      75
+    ],
+    "draws": 8,
+    "selected": [
+      {
+        "id": "qwen:train:high:7294",
+        "budget": "high",
+        "sql_tokens": 68,
+        "cut_lengths": {
+          "25": 128,
+          "50": 145,
+          "75": 162
+        }
+      },
+      {
+        "id": "qwen:train:high:51210",
+        "budget": "high",
+        "sql_tokens": 66,
+        "cut_lengths": {
+          "25": 113,
+          "50": 130,
+          "75": 146
+        }
+      },
+      {
+        "id": "qwen:train:medium:34351",
+        "budget": "medium",
+        "sql_tokens": 51,
+        "cut_lengths": {
+          "25": 89,
+          "50": 102,
+          "75": 115
+        }
+      },
+      {
+        "id": "qwen:train:high:6451",
+        "budget": "high",
+        "sql_tokens": 67,
+        "cut_lengths": {
+          "25": 119,
+          "50": 136,
+          "75": 153
+        }
+      },
+      {
+        "id": "qwen:train:low:98846",
+        "budget": "low",
+        "sql_tokens": 44,
+        "cut_lengths": {
+          "25": 68,
+          "50": 79,
+          "75": 90
+        }
+      },
+      {
+        "id": "qwen:train:zero:19085",
+        "budget": "zero",
+        "sql_tokens": 48,
+        "cut_lengths": {
+          "25": 21,
+          "50": 33,
+          "75": 45
+        }
+      },
+      {
+        "id": "qwen:train:low:67409",
+        "budget": "low",
+        "sql_tokens": 23,
+        "cut_lengths": {
+          "25": 65,
+          "50": 71,
+          "75": 77
+        }
+      },
+      {
+        "id": "qwen:train:zero:53584",
+        "budget": "zero",
+        "sql_tokens": 65,
+        "cut_lengths": {
+          "25": 25,
+          "50": 41,
+          "75": 57
+        }
+      },
+      {
+        "id": "qwen:train:medium:32864",
+        "budget": "medium",
+        "sql_tokens": 70,
+        "cut_lengths": {
+          "25": 105,
+          "50": 123,
+          "75": 140
+        }
+      },
+      {
+        "id": "qwen:train:medium:51586",
+        "budget": "medium",
+        "sql_tokens": 57,
+        "cut_lengths": {
+          "25": 110,
+          "50": 124,
+          "75": 138
+        }
+      },
+      {
+        "id": "qwen:train:low:15632",
+        "budget": "low",
+        "sql_tokens": 41,
+        "cut_lengths": {
+          "25": 85,
+          "50": 95,
+          "75": 105
+        }
+      },
+      {
+        "id": "qwen:train:zero:30083",
+        "budget": "zero",
+        "sql_tokens": 40,
+        "cut_lengths": {
+          "25": 19,
+          "50": 29,
+          "75": 39
+        }
+      }
+    ],
+    "eligible_by_budget": {
+      "high": 14,
+      "medium": 15,
+      "low": 5,
+      "zero": 11
+    }
+  },
+  "audit": {
+    "rows": [
+      {
+        "id": "qwen:train:zero:31910",
+        "status": "equal",
+        "original_rows": 4,
+        "reduced_rows": 4,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:98782",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:35423",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:16735",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:6683",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:50339",
+        "status": "equal",
+        "original_rows": 5,
+        "reduced_rows": 5,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:77121",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 3,
+        "reduced_columns": 3
+      },
+      {
+        "id": "qwen:train:zero:33704",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:79363",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:53584",
+        "status": "equal",
+        "original_rows": 5,
+        "reduced_rows": 5,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:52053",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:30083",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:77771",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:10239",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:95879",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 3,
+        "reduced_columns": 3
+      },
+      {
+        "id": "qwen:train:zero:54201",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:89810",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:99422",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:56105",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:51421",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:19085",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:zero:75595",
+        "status": "equal",
+        "original_rows": 4,
+        "reduced_rows": 4,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:zero:15326",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:low:21523",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:98846",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:31286",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:5591",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:43275",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:low:15632",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:67409",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 3,
+        "reduced_columns": 3
+      },
+      {
+        "id": "qwen:train:low:95640",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:55839",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:4911",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:13404",
+        "status": "equal",
+        "original_rows": 3,
+        "reduced_rows": 3,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:low:97732",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:low:33447",
+        "status": "equal",
+        "original_rows": 3,
+        "reduced_rows": 3,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:low:16705",
+        "status": "equal",
+        "original_rows": 3,
+        "reduced_rows": 3,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:low:38418",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:18965",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:low:66943",
+        "status": "equal",
+        "original_rows": 4,
+        "reduced_rows": 4,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:low:67146",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:31490",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:75612",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:96494",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:31942",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:77394",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:16988",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:29201",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 3,
+        "reduced_columns": 3
+      },
+      {
+        "id": "qwen:train:medium:12385",
+        "status": "equal",
+        "original_rows": 12,
+        "reduced_rows": 12,
+        "original_columns": 3,
+        "reduced_columns": 3
+      },
+      {
+        "id": "qwen:train:medium:3455",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:74927",
+        "status": "equal",
+        "original_rows": 3,
+        "reduced_rows": 3,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:medium:52828",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:2372",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:98449",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 3,
+        "reduced_columns": 3
+      },
+      {
+        "id": "qwen:train:medium:51586",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:medium:32864",
+        "status": "equal",
+        "original_rows": 6,
+        "reduced_rows": 6,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:medium:34351",
+        "status": "equal",
+        "original_rows": 3,
+        "reduced_rows": 3,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:medium:9712",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:medium:13353",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:medium:31611",
+        "status": "equal",
+        "original_rows": 3,
+        "reduced_rows": 3,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:78845",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:medium:6892",
+        "status": "equal",
+        "original_rows": 2,
+        "reduced_rows": 2,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:36515",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:6451",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:27623",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:high:15541",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:high:51210",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:50825",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:high:66831",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:high:7294",
+        "status": "equal",
+        "original_rows": 0,
+        "reduced_rows": 0,
+        "original_columns": 4,
+        "reduced_columns": 4
+      },
+      {
+        "id": "qwen:train:high:90782",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:high:77202",
+        "status": "equal",
+        "original_rows": 5,
+        "reduced_rows": 5,
+        "original_columns": 3,
+        "reduced_columns": 3
+      },
+      {
+        "id": "qwen:train:high:11267",
+        "status": "equal",
+        "original_rows": 3,
+        "reduced_rows": 3,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:15759",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:11538",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:48881",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:51653",
+        "status": "equal",
+        "original_rows": 3,
+        "reduced_rows": 3,
+        "original_columns": 2,
+        "reduced_columns": 2
+      },
+      {
+        "id": "qwen:train:high:2304",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:high:33079",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      },
+      {
+        "id": "qwen:train:high:67133",
+        "status": "equal",
+        "original_rows": 1,
+        "reduced_rows": 1,
+        "original_columns": 1,
+        "reduced_columns": 1
+      }
+    ],
+    "counts": {
+      "equal": 80
+    }
+  },
+  "recovery": {
+    "by_cut": {
+      "25": {
+        "ordinary": {
+          "draws": 96,
+          "sql": 6,
+          "informative": 4,
+          "accepted": 5,
+          "format": 96,
+          "length": 80,
+          "truncated": 0,
+          "prefixes": 12,
+          "any_sql": 3,
+          "any_informative": 1
+        },
+        "schema": {
+          "draws": 96,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 96,
+          "length": 80,
+          "truncated": 0,
+          "prefixes": 12,
+          "any_sql": 1,
+          "any_informative": 1
+        },
+        "paired": {
+          "gains": 0,
+          "losses": 2,
+          "informative_gains": 0,
+          "informative_losses": 0
+        }
+      },
+      "50": {
+        "ordinary": {
+          "draws": 96,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 96,
+          "length": 80,
+          "truncated": 0,
+          "prefixes": 12,
+          "any_sql": 1,
+          "any_informative": 1
+        },
+        "schema": {
+          "draws": 96,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 96,
+          "length": 80,
+          "truncated": 0,
+          "prefixes": 12,
+          "any_sql": 1,
+          "any_informative": 1
+        },
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "informative_gains": 0,
+          "informative_losses": 0
+        }
+      },
+      "75": {
+        "ordinary": {
+          "draws": 96,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 96,
+          "length": 80,
+          "truncated": 0,
+          "prefixes": 12,
+          "any_sql": 1,
+          "any_informative": 1
+        },
+        "schema": {
+          "draws": 96,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 96,
+          "length": 80,
+          "truncated": 0,
+          "prefixes": 12,
+          "any_sql": 1,
+          "any_informative": 1
+        },
+        "paired": {
+          "gains": 0,
+          "losses": 0,
+          "informative_gains": 0,
+          "informative_losses": 0
+        }
+      }
+    },
+    "prefixes": [
+      {
+        "source_id": "qwen:train:high:51210",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 1,
+          "informative": 0,
+          "accepted": 1,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:high:6451",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 4,
+          "informative": 4,
+          "accepted": 4,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:high:7294",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:15632",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 1,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:67409",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:98846",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:32864",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:34351",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:51586",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:19085",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:30083",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:53584",
+        "cut": 25,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:high:51210",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:high:6451",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:high:7294",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:15632",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:67409",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:98846",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:32864",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:34351",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:51586",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:19085",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:30083",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:53584",
+        "cut": 50,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:high:51210",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:high:6451",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 1,
+          "informative": 1,
+          "accepted": 1,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:high:7294",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:15632",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:67409",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:low:98846",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:32864",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:34351",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:medium:51586",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 0,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:19085",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:30083",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      },
+      {
+        "source_id": "qwen:train:zero:53584",
+        "cut": 75,
+        "ordinary": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        },
+        "schema": {
+          "draws": 8,
+          "sql": 0,
+          "informative": 0,
+          "accepted": 0,
+          "format": 8,
+          "length": 8,
+          "truncated": 0
+        }
+      }
+    ]
+  },
+  "seconds": 201.38257754199998
+}

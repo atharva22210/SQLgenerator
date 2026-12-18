@@ -1,4 +1,5 @@
 """GPU sampling for the original and hint-assisted prompts."""
+from functools import lru_cache
 import time
 
 import modal
@@ -18,11 +19,36 @@ image = (modal.Image.debian_slim(python_version="3.12")
               volumes=VOLUMES, gpu="A10", cpu=4, memory=16384, timeout=1800, scaledown_window=2)
 def generate(label, stage):
     """Generate one deterministic seeded sample per eligible prompt."""
-    import os
-    from tokenizers import Tokenizer
-    from vllm import LLM, SamplingParams
-
     volume.reload()
+    return _generate(label, stage, _load_engine)
+
+
+@app.function(image=image, volumes=VOLUMES, gpu="A10", cpu=4, memory=16384,
+              timeout=1800, scaledown_window=2)
+def generate_first_samples(labels):
+    """Sample independent contexts in sequence on one GPU with one model load."""
+    volume.reload()
+    engine = lru_cache(maxsize=1)(_load_engine)
+    return {label: _generate(label, "first", engine)["seconds"] for label in labels}
+
+
+def _load_engine(limit, head_dim):
+    import os
+    from vllm import LLM
+
+    if head_dim not in (32, 64, 96, 128, 160, 192, 224, 256):
+        os.environ["VLLM_ATTENTION_BACKEND"] = "FLEX_ATTENTION"
+    return LLM(model=str(EXPORT / "model"), skip_tokenizer_init=True, dtype="bfloat16",
+               max_model_len=limit, max_num_seqs=32, block_size=16,
+               num_gpu_blocks_override=4096, max_num_batched_tokens=4096,
+               gpu_memory_utilization=.5, enforce_eager=True, seed=SEED,
+               enable_prefix_caching=False, generation_config="vllm")
+
+
+def _generate(label, stage, load_engine):
+    from tokenizers import Tokenizer
+    from vllm import SamplingParams
+
     out = ROOT / label
     path = out / f"{stage}-generation.json"
     if path.exists():
@@ -46,8 +72,6 @@ def generate(label, stage):
                     if r["stop"] == "stop" and r["verdict"].get("equal")}
         panel = [r for r in panel if r["id"] in verified]
     config = read(EXPORT / "model/config.json")
-    if config["head_dim"] not in (32, 64, 96, 128, 160, 192, 224, 256):
-        os.environ["VLLM_ATTENTION_BACKEND"] = "FLEX_ATTENTION"
     limit = config["max_position_embeddings"]
     prompts, params, queued, rows = [], [], [], []
     for row in panel:
@@ -97,11 +121,7 @@ def generate(label, stage):
         params.append(SamplingParams(temperature=.8, top_p=.95, seed=seed,
                                      max_tokens=max_tokens, stop_token_ids=stop_ids, detokenize=False))
     if prompts:
-        engine = LLM(model=str(EXPORT / "model"), skip_tokenizer_init=True, dtype="bfloat16",
-                     max_model_len=limit, max_num_seqs=32, block_size=16,
-                     num_gpu_blocks_override=4096, max_num_batched_tokens=4096,
-                     gpu_memory_utilization=.5, enforce_eager=True, seed=SEED,
-                     enable_prefix_caching=False, generation_config="vllm")
+        engine = load_engine(limit, config["head_dim"])
         for row, result in zip(queued, engine.generate(prompts, params, use_tqdm=False), strict=True):
             sample = result.outputs[0]
             ids = list(sample.token_ids)

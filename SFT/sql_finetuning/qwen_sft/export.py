@@ -12,6 +12,41 @@ app = modal.App('sqlgen-qwen-val-execution')
 frozen = Path('/vol/sft/evaluations/qwen-c200-zero-8m-val-576-v2')
 
 
+def native_hf_weights(c, weights):
+    """Map native config and state tensors to the equivalent cached HF decoder.
+
+    The mapping also works on CUDA tensors. Online rollouts can refresh the
+    decoder from the student weights without a disk checkpoint between updates.
+    """
+    # Qwen3 and Llama share this block layout. Qwen3 also implements optional per-head Q/K norms.
+    arch = 'Qwen3' if c.use_qk_norm else 'Llama'
+    config = dict(model_type=arch.lower(), architectures=[arch+'ForCausalLM'],
+                  vocab_size=c.vocab_size, hidden_size=c.d_model, intermediate_size=c.ffn_dim,
+                  num_hidden_layers=c.n_layers, num_attention_heads=c.n_heads,
+                  num_key_value_heads=c.n_kv_heads, head_dim=c.head_dim, max_position_embeddings=c.max_seq_len,
+                  rms_norm_eps=c.norm_eps, rope_theta=c.rope_theta, hidden_act='silu',
+                  attention_bias=False, tie_word_embeddings=False, eos_token_id=0)
+    emb = weights['token_embedding.weight']
+    hf = {'model.embed_tokens.weight': emb, 'model.norm.weight': weights['final_norm.weight'],
+          'lm_head.weight': emb * ((c.readout_base_width or c.d_model) / c.d_model)}
+    for i in range(c.n_layers):
+        for old, new in [('attention_norm','input_layernorm'), ('ffn_norm','post_attention_layernorm'),
+                         ('attention.q_proj','self_attn.q_proj'), ('attention.k_proj','self_attn.k_proj'),
+                         ('attention.v_proj','self_attn.v_proj'), ('attention.out_proj','self_attn.o_proj'),
+                         ('ffn.gate','mlp.gate_proj'), ('ffn.up','mlp.up_proj'), ('ffn.down','mlp.down_proj'),
+                         ('attention.q_norm','self_attn.q_norm'), ('attention.k_norm','self_attn.k_norm')]:
+            key = f'blocks.{i}.{old}.weight'
+            if key not in weights:
+                assert not c.use_qk_norm and old.endswith('_norm') and old.startswith('attention.')
+                continue
+            w = weights[key]
+            if old in ('attention.q_proj','attention.k_proj','attention.q_norm','attention.k_norm'):
+                # Native RoPE pairs adjacent coordinates. HF pairs coordinates half a head apart.
+                w = w.reshape(-1,c.head_dim//2,2,*w.shape[1:]).transpose(1,2).reshape_as(w).contiguous()
+            hf[f'model.layers.{i}.{new}.weight'] = w
+    return config, hf
+
+
 @app.function(image=image, volumes={'/vol': volume}, cpu=2, memory=4096, timeout=1800)
 def prepare(attempt: str, panel_directory: str = "", minimum_tokens: int = 8000000, evaluation_name: str = "", checkpoint_path: str = ""):
     """Extract prompts at the loss-mask boundary and export weights for cached decoding."""
@@ -38,33 +73,8 @@ def prepare(attempt: str, panel_directory: str = "", minimum_tokens: int = 80000
     c = TransformerConfig(**state['model_config'])
     weights = state['model']
     export.mkdir(exist_ok=True, parents=True)
-    # Qwen3 and Llama share this block layout. Qwen3 also implements optional per-head Q/K norms.
-    arch = 'Qwen3' if c.use_qk_norm else 'Llama'
-    config = dict(model_type=arch.lower(), architectures=[arch+'ForCausalLM'],
-                  vocab_size=c.vocab_size, hidden_size=c.d_model, intermediate_size=c.ffn_dim,
-                  num_hidden_layers=c.n_layers, num_attention_heads=c.n_heads,
-                  num_key_value_heads=c.n_kv_heads, head_dim=c.head_dim, max_position_embeddings=c.max_seq_len,
-                  rms_norm_eps=c.norm_eps, rope_theta=c.rope_theta, hidden_act='silu',
-                  attention_bias=False, tie_word_embeddings=False, eos_token_id=0)
+    config, hf = native_hf_weights(c, weights)
     (export/'config.json').write_text(json.dumps(config))
-    emb = weights['token_embedding.weight']
-    hf = {'model.embed_tokens.weight': emb, 'model.norm.weight': weights['final_norm.weight'],
-          'lm_head.weight': emb * ((c.readout_base_width or c.d_model) / c.d_model)}
-    for i in range(c.n_layers):
-        for old, new in [('attention_norm','input_layernorm'), ('ffn_norm','post_attention_layernorm'),
-                         ('attention.q_proj','self_attn.q_proj'), ('attention.k_proj','self_attn.k_proj'),
-                         ('attention.v_proj','self_attn.v_proj'), ('attention.out_proj','self_attn.o_proj'),
-                         ('ffn.gate','mlp.gate_proj'), ('ffn.up','mlp.up_proj'), ('ffn.down','mlp.down_proj'),
-                         ('attention.q_norm','self_attn.q_norm'), ('attention.k_norm','self_attn.k_norm')]:
-            key = f'blocks.{i}.{old}.weight'
-            if key not in weights:
-                assert not c.use_qk_norm and old.endswith('_norm') and old.startswith('attention.')
-                continue
-            w = weights[key]
-            if old in ('attention.q_proj','attention.k_proj','attention.q_norm','attention.k_norm'):
-                # Native RoPE pairs adjacent coordinates. HF pairs coordinates half a head apart.
-                w = w.reshape(-1,c.head_dim//2,2,*w.shape[1:]).transpose(1,2).reshape_as(w).contiguous()
-            hf[f'model.layers.{i}.{new}.weight'] = w
     save_file(hf,str(export/'model.safetensors'))
     from shutil import copyfile
     # All arms read the same prompt IDs and fixture bytes saved by the B evaluation.

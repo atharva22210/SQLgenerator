@@ -22,8 +22,10 @@ LIMIT_PER_BUDGET = 24
 
 
 @app.function(name="prepare_self_distillation_panel", image=recipe.image, volumes=VOLUMES, cpu=4, memory=8192, timeout=1800)
-def prepare(label, per_budget=LIMIT_PER_BUDGET):
+def prepare(label, per_budget=LIMIT_PER_BUDGET, unique_families=None, all_sources=False):
     """Join frozen training prompts to original benchmark references and fixtures."""
+    if unique_families is None:
+        unique_families = per_budget == LIMIT_PER_BUDGET
     import pyarrow.parquet as pq
     from tokenizers import Tokenizer
     from training.sft_dataset import iter_examples
@@ -34,8 +36,10 @@ def prepare(label, per_budget=LIMIT_PER_BUDGET):
     manifest = out / "manifest.json"
     if manifest.exists():
         prior = read(manifest)
-        if prior["prompts"] != per_budget * len(CAPS):
+        if prior.get("all_sources", False) != all_sources or (not all_sources and prior["prompts"] != per_budget * len(CAPS)):
             raise ValueError("Existing panel belongs to a different requested size")
+        if unique_families and prior["unique_source_families"] != prior["prompts"]:
+            raise ValueError("Existing panel repeats source families")
         return prior
     export = read(EXPORT / "export.json")
     if Path(export["checkpoint_path"]) != INIT:
@@ -47,7 +51,13 @@ def prepare(label, per_budget=LIMIT_PER_BUDGET):
                       key=lambda row: selection_key(row["example_id"]))
         # A bounded reservoir leaves room to skip absent fixtures and families
         # already sampled in another budget without changing the seed.
-        candidates[budget] = rows[:512] if per_budget == LIMIT_PER_BUDGET else rows
+        candidates[budget] = rows[:max(512, 16 * per_budget)] if unique_families else rows
+    if all_sources:
+        # A source often has both direct and reasoning versions. Reserve
+        # roughly one in four for zero so the first budget cannot take all IDs.
+        reasoning = {str(r["source_id"]) for b in CAPS if b != "zero" for r in candidates[b]}
+        candidates["zero"] = [r for r in candidates["zero"] if str(r["source_id"]) not in reasoning
+                              or selection_key(str(r["source_id"]))[0] < 64]
     wanted = {str(row["source_id"]) for rows in candidates.values() for row in rows}
     fixtures = {}
     source = read(ANALYSIS / "manifest.json")
@@ -73,7 +83,7 @@ def prepare(label, per_budget=LIMIT_PER_BUDGET):
             family = row["source_group"]
             if key not in fixtures or key in used_ids:
                 continue
-            if per_budget == LIMIT_PER_BUDGET and family in used_families:
+            if unique_families and family in used_families:
                 continue
             prompt_ids = row["input_ids"][:row["assistant_spans"][0]["start"]]
             text = tok.decode(prompt_ids, skip_special_tokens=False)
@@ -89,12 +99,12 @@ def prepare(label, per_budget=LIMIT_PER_BUDGET):
             used_ids.add(key)
             used_families.add(family)
             count += 1
-            if count == per_budget:
+            if not all_sources and count == per_budget:
                 break
-        if count != per_budget:
+        if not all_sources and count != per_budget:
             raise ValueError(f"Could not select {per_budget} unique fixtures for {budget}")
     save(out / "panel.json", panel)
-    metadata = dict(prompts=len(panel), split="train", checkpoint=str(INIT),
+    metadata = dict(all_sources=all_sources, candidate_sources=len(wanted), prompts=len(panel), split="train", checkpoint=str(INIT),
                     exported_checkpoint=export, sql_manifest_sha256=recipe.digest(recipe.shared.SQL / "manifest.json"),
                     reference_manifest_sha256=recipe.digest(ANALYSIS / "manifest.json"),
                     panel_sha256=recipe.digest(out / "panel.json"), attempts=1,

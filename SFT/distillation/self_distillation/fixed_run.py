@@ -103,6 +103,34 @@ def predictors(hidden, rows, prefix_key, torch):
     ]).unsqueeze(0)
 
 
+def forward_kl_sum(student, teacher, batch):
+    """Sum forward KL over actual shared response positions in one microbatch.
+
+    batch rows carry prompt_ids, teacher_ids, and the same response_ids.
+    The two predictor slices account for different prompt lengths. Projecting
+    chunks and recomputing them in backward bounds vocabulary-logit memory.
+    """
+    import torch
+    from torch.utils.checkpoint import checkpoint
+    from SFT.distillation.shared_token_kl import shared_token_kl
+
+    sids = stack_inputs(batch, "prompt_ids", torch)
+    with torch.autocast("cuda", dtype=torch.bfloat16):
+        h_student = predictors(student.forward_hidden(sids), batch, "prompt_ids", torch)
+    tids = stack_inputs(batch, "teacher_ids", torch)
+    with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+        h_teacher = predictors(teacher.forward_hidden(tids), batch, "teacher_ids", torch)
+    def project(sh, th):
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            sl = student._vocabulary_logits(sh)
+            with torch.no_grad():
+                tl = teacher._vocabulary_logits(th)
+        mask = torch.ones(sl.shape[:-1], device=sl.device, dtype=torch.bool)
+        return shared_token_kl(sl, tl, mask, "forward") * sh.shape[1]
+    return sum(checkpoint(project, a, b, use_reentrant=False)
+               for a, b in zip(h_student.split(128, dim=1), h_teacher.split(128, dim=1), strict=True))
+
+
 @app.function(image=recipe.image, volumes=VOLUMES, gpu="A10", cpu=4,
               memory=16384, timeout=14400, max_containers=1, scaledown_window=2)
 def train(label, loss_type="forward-kl"):
@@ -114,8 +142,6 @@ def train(label, loss_type="forward-kl"):
     from types import SimpleNamespace
     from model.transformer_35m import Transformer, TransformerConfig
     from training.optimizers import build_optimizer
-    from SFT.distillation.shared_token_kl import shared_token_kl
-
     started = time.perf_counter()
     volume.reload()
     root = ROOT / label
@@ -176,10 +202,10 @@ def train(label, loss_type="forward-kl"):
         del restored
 
     def objective(batch):
-        sids = stack_inputs(batch, "prompt_ids", torch)
-        with torch.autocast("cuda", dtype=torch.bfloat16):
-            h_student = predictors(student.forward_hidden(sids), batch, "prompt_ids", torch)
         if teacher is None:
+            sids = stack_inputs(batch, "prompt_ids", torch)
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                h_student = predictors(student.forward_hidden(sids), batch, "prompt_ids", torch)
             # Answer IDs are in the same row order as predictors, including
             # each real EOS. Prompt positions and padding never contribute.
             targets = torch.tensor(
@@ -194,18 +220,7 @@ def train(label, loss_type="forward-kl"):
                        for hidden, labels in zip(h_student.split(128, dim=1),
                                                  targets.split(128), strict=True))
 
-        tids = stack_inputs(batch, "teacher_ids", torch)
-        with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
-            h_teacher = predictors(teacher.forward_hidden(tids), batch, "teacher_ids", torch)
-        def project(sh, th):
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                sl = student._vocabulary_logits(sh)
-                with torch.no_grad():
-                    tl = teacher._vocabulary_logits(th)
-            mask = torch.ones(sl.shape[:-1], device=sl.device, dtype=torch.bool)
-            return shared_token_kl(sl, tl, mask, "forward") * sh.shape[1]
-        return sum(checkpoint(project, a, b, use_reentrant=False)
-                   for a, b in zip(h_student.split(128, dim=1), h_teacher.split(128, dim=1), strict=True))
+        return forward_kl_sum(student, teacher, batch)
 
     while seen < BUDGET:
         update_rows, amount = [], 0

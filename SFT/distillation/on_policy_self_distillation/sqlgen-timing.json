@@ -1,0 +1,110 @@
+{
+  "A10": {
+    "distinct_prompts": 192,
+    "settings": {
+      "input_budget": 2000000,
+      "peak_lr": 0.0003,
+      "rows_per_budget": 16,
+      "max_updates": 3,
+      "prompt_sha256": "c5529aeb14dc35d6a9aa2a822575a6862c9b352426dff397410ff4d6ac17ed53",
+      "initializer": "/vol/sft/runs/qwen-filtered-high-token-share-8m-20261215-v1/latest.pt"
+    },
+    "tokens": 36200,
+    "updates": 3,
+    "history": [
+      {
+        "optimizer_update": 1,
+        "train/loss": 0.029248489066958427,
+        "train/lr": 6.348499999999999e-05,
+        "train/grad_norm": 0.23850643634796143,
+        "data/input_tokens": 12697,
+        "data/answer_tokens": 7725,
+        "data/truncated": 1,
+        "perf/rollout_seconds": 27.965794992000003,
+        "perf/update_seconds": 29.336720297
+      },
+      {
+        "optimizer_update": 2,
+        "train/loss": 0.01992977410554886,
+        "train/lr": 0.0001234,
+        "train/grad_norm": 0.20051677525043488,
+        "data/input_tokens": 24680,
+        "data/answer_tokens": 7164,
+        "data/truncated": 1,
+        "perf/rollout_seconds": 26.246335631000008,
+        "perf/update_seconds": 27.401338945
+      },
+      {
+        "optimizer_update": 3,
+        "train/loss": 0.03486105054616928,
+        "train/lr": 0.000181,
+        "train/grad_norm": 0.2873770594596863,
+        "data/input_tokens": 36200,
+        "data/answer_tokens": 6653,
+        "data/truncated": 0,
+        "perf/rollout_seconds": 13.368119974999999,
+        "perf/update_seconds": 14.399976589999994
+      }
+    ],
+    "seconds": 76.32536308099999,
+    "peak_gib": 4.269787311553955,
+    "decoder_parity_max_error": 0.09375,
+    "wandb_path": "dkbsingh7-iit-delhi/sqlgen-sequential-behavioral-forgetting/9411067b8328843e2f7d42b0",
+    "wandb_url": null,
+    "wandb_mode": "disabled"
+  },
+  "H100": {
+    "distinct_prompts": 192,
+    "settings": {
+      "input_budget": 2000000,
+      "peak_lr": 0.0003,
+      "rows_per_budget": 16,
+      "max_updates": 3,
+      "prompt_sha256": "c5529aeb14dc35d6a9aa2a822575a6862c9b352426dff397410ff4d6ac17ed53",
+      "initializer": "/vol/sft/runs/qwen-filtered-high-token-share-8m-20261215-v1/latest.pt"
+    },
+    "tokens": 35105,
+    "updates": 3,
+    "history": [
+      {
+        "optimizer_update": 1,
+        "train/loss": 0.029440775513648987,
+        "train/lr": 5.958499999999999e-05,
+        "train/grad_norm": 0.24868004024028778,
+        "data/input_tokens": 11917,
+        "data/answer_tokens": 6945,
+        "data/truncated": 0,
+        "perf/rollout_seconds": 13.371272155000002,
+        "perf/update_seconds": 14.967808400000001
+      },
+      {
+        "optimizer_update": 2,
+        "train/loss": 0.025196168571710587,
+        "train/lr": 0.000118045,
+        "train/grad_norm": 0.23363158106803894,
+        "data/input_tokens": 23609,
+        "data/answer_tokens": 6873,
+        "data/truncated": 0,
+        "perf/rollout_seconds": 14.923366275,
+        "perf/update_seconds": 16.05503707
+      },
+      {
+        "optimizer_update": 3,
+        "train/loss": 0.025609955191612244,
+        "train/lr": 0.00017552499999999997,
+        "train/grad_norm": 0.2260465770959854,
+        "data/input_tokens": 35105,
+        "data/answer_tokens": 6629,
+        "data/truncated": 0,
+        "perf/rollout_seconds": 13.607630295999996,
+        "perf/update_seconds": 14.665185314999995
+      }
+    ],
+    "seconds": 50.855073967,
+    "peak_gib": 2.6407713890075684,
+    "decoder_parity_max_error": 0.125,
+    "wandb_path": "dkbsingh7-iit-delhi/sqlgen-sequential-behavioral-forgetting/e0c5c82c8d3db75446338e3c",
+    "wandb_url": null,
+    "wandb_mode": "disabled"
+  }
+}
