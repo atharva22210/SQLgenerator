@@ -1,0 +1,226 @@
+[
+  {
+    "id": "qwen:train:zero:31910",
+    "budget": "zero",
+    "ordinary": {
+      "response_nll": 0.08322790265083313,
+      "sql_nll": 0.14861345291137695,
+      "opening_prob": 0.9999855756759644
+    },
+    "reference": {
+      "response_nll": 0.18592073023319244,
+      "sql_nll": 0.31743961572647095,
+      "opening_prob": 0.9999570846557617
+    }
+  },
+  {
+    "id": "qwen:train:zero:98782",
+    "budget": "zero",
+    "ordinary": {
+      "response_nll": 0.0032581076957285404,
+      "sql_nll": 0.005356899928301573,
+      "opening_prob": 0.9999873638153076
+    },
+    "reference": {
+      "response_nll": 0.005594911519438028,
+      "sql_nll": 0.0016841939650475979,
+      "opening_prob": 0.9999692440032959
+    }
+  },
+  {
+    "id": "qwen:train:zero:50339",
+    "budget": "zero",
+    "ordinary": {
+      "response_nll": 0.0293714739382267,
+      "sql_nll": 0.04179023951292038,
+      "opening_prob": 0.9999880790710449
+    },
+    "reference": {
+      "response_nll": 0.22483836114406586,
+      "sql_nll": 0.31941744685173035,
+      "opening_prob": 0.9999524354934692
+    }
+  },
+  {
+    "id": "qwen:train:zero:33704",
+    "budget": "zero",
+    "ordinary": {
+      "response_nll": 0.08797738701105118,
+      "sql_nll": 0.1094791516661644,
+      "opening_prob": 0.99996018409729
+    },
+    "reference": {
+      "response_nll": 0.13411548733711243,
+      "sql_nll": 0.1659386157989502,
+      "opening_prob": 0.9998533725738525
+    }
+  },
+  {
+    "id": "qwen:train:low:17799",
+    "budget": "low",
+    "ordinary": {
+      "response_nll": 0.030399667099118233,
+      "sql_nll": 0.03202191740274429,
+      "opening_prob": 0.9999850988388062
+    },
+    "reference": {
+      "response_nll": 0.08606307208538055,
+      "sql_nll": 0.16518153250217438,
+      "opening_prob": 0.9999732971191406
+    }
+  },
+  {
+    "id": "qwen:train:low:21523",
+    "budget": "low",
+    "ordinary": {
+      "response_nll": 0.0366353765130043,
+      "sql_nll": 0.0022483684588223696,
+      "opening_prob": 0.9999929666519165
+    },
+    "reference": {
+      "response_nll": 0.04459991678595543,
+      "sql_nll": 0.006156213581562042,
+      "opening_prob": 0.999982476234436
+    }
+  },
+  {
+    "id": "qwen:train:low:11279",
+    "budget": "low",
+    "ordinary": {
+      "response_nll": 0.08117494732141495,
+      "sql_nll": 0.010553226806223392,
+      "opening_prob": 0.9999929666519165
+    },
+    "reference": {
+      "response_nll": 0.09952398389577866,
+      "sql_nll": 0.07367099821567535,
+      "opening_prob": 0.9999865293502808
+    }
+  },
+  {
+    "id": "qwen:train:low:5591",
+    "budget": "low",
+    "ordinary": {
+      "response_nll": 0.022486895322799683,
+      "sql_nll": 0.005907068494707346,
+      "opening_prob": 0.9999872446060181
+    },
+    "reference": {
+      "response_nll": 0.01665184646844864,
+      "sql_nll": 0.0025876215659081936,
+      "opening_prob": 0.9999674558639526
+    }
+  },
+  {
+    "id": "qwen:train:medium:77394",
+    "budget": "medium",
+    "ordinary": {
+      "response_nll": 0.08355748653411865,
+      "sql_nll": 0.04222986474633217,
+      "opening_prob": 0.9999853372573853
+    },
+    "reference": {
+      "response_nll": 0.13409166038036346,
+      "sql_nll": 0.10359117388725281,
+      "opening_prob": 0.9999210834503174
+    }
+  },
+  {
+    "id": "qwen:train:medium:98389",
+    "budget": "medium",
+    "ordinary": {
+      "response_nll": 0.11392997950315475,
+      "sql_nll": 0.13623692095279694,
+      "opening_prob": 0.9999872446060181
+    },
+    "reference": {
+      "response_nll": 0.135230153799057,
+      "sql_nll": 0.1522754579782486,
+      "opening_prob": 0.999940037727356
+    }
+  },
+  {
+    "id": "qwen:train:medium:3455",
+    "budget": "medium",
+    "ordinary": {
+      "response_nll": 0.1072058156132698,
+      "sql_nll": 0.015155112370848656,
+      "opening_prob": 0.9999775886535645
+    },
+    "reference": {
+      "response_nll": 0.12392601370811462,
+      "sql_nll": 0.040121253579854965,
+      "opening_prob": 0.9999440908432007
+    }
+  },
+  {
+    "id": "qwen:train:medium:52828",
+    "budget": "medium",
+    "ordinary": {
+      "response_nll": 0.0349566787481308,
+      "sql_nll": 0.036954738199710846,
+      "opening_prob": 0.9999822378158569
+    },
+    "reference": {
+      "response_nll": 0.0667325109243393,
+      "sql_nll": 0.11117927730083466,
+      "opening_prob": 0.9999600648880005
+    }
+  },
+  {
+    "id": "qwen:train:high:6451",
+    "budget": "high",
+    "ordinary": {
+      "response_nll": 0.24234700202941895,
+      "sql_nll": 0.0995246171951294,
+      "opening_prob": 0.9999712705612183
+    },
+    "reference": {
+      "response_nll": 0.3286191523075104,
+      "sql_nll": 0.14088262617588043,
+      "opening_prob": 0.9998812675476074
+    }
+  },
+  {
+    "id": "qwen:train:high:50825",
+    "budget": "high",
+    "ordinary": {
+      "response_nll": 0.05949912220239639,
+      "sql_nll": 0.012259635142982006,
+      "opening_prob": 0.9999747276306152
+    },
+    "reference": {
+      "response_nll": 0.07227669656276703,
+      "sql_nll": 0.0075732991099357605,
+      "opening_prob": 0.9999526739120483
+    }
+  },
+  {
+    "id": "qwen:train:high:66831",
+    "budget": "high",
+    "ordinary": {
+      "response_nll": 0.04976668953895569,
+      "sql_nll": 0.009898729622364044,
+      "opening_prob": 0.9999842643737793
+    },
+    "reference": {
+      "response_nll": 0.09745615720748901,
+      "sql_nll": 0.02060040831565857,
+      "opening_prob": 0.9999301433563232
+    }
+  },
+  {
+    "id": "qwen:train:high:74737",
+    "budget": "high",
+    "ordinary": {
+      "response_nll": 0.13056634366512299,
+      "sql_nll": 0.1760280877351761,
+      "opening_prob": 0.9999829530715942
+    },
+    "reference": {
+      "response_nll": 0.1494893729686737,
+      "sql_nll": 0.21378737688064575,
+      "opening_prob": 0.9999427795410156
+    }
+  }
+]

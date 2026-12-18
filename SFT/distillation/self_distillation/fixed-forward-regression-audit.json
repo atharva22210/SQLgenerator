@@ -1,0 +1,941 @@
+{
+  "seconds": 17.908124482999998,
+  "rows": [
+    {
+      "id": "sft-sql:2473",
+      "budget": "high",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9898086190223694,
+        "eos_prob": 0.9999951124191284,
+        "sql_nll": 0.03866707161068916,
+        "think_close_logp": -0.01024369802325964,
+        "eos_logp": -4.887569048150908e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9751958250999451,
+        "eos_prob": 0.999994158744812,
+        "sql_nll": 0.022257385775446892,
+        "think_close_logp": -0.025117000564932823,
+        "eos_logp": -5.8412379075889476e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9613254070281982,
+        "eos_prob": 0.9999926090240479,
+        "sql_nll": 0.035009853541851044,
+        "think_close_logp": -0.039442334324121475,
+        "eos_logp": -7.390948667307384e-06
+      }
+    },
+    {
+      "id": "sft-sql:3044",
+      "budget": "high",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9889167547225952,
+        "eos_prob": 0.9999967813491821,
+        "sql_nll": 0.022260796278715134,
+        "think_close_logp": -0.011145123280584812,
+        "eos_logp": -3.2186455882765586e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9221531748771667,
+        "eos_prob": 0.9999970197677612,
+        "sql_nll": 0.03630694001913071,
+        "think_close_logp": -0.08104392886161804,
+        "eos_logp": -2.9802276912960224e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9687029123306274,
+        "eos_prob": 0.9999953508377075,
+        "sql_nll": 0.03855336830019951,
+        "think_close_logp": -0.03179728612303734,
+        "eos_logp": -4.6491513785440475e-06
+      }
+    },
+    {
+      "id": "sft-sql:2952",
+      "budget": "high",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9938662648200989,
+        "eos_prob": 0.9999942779541016,
+        "sql_nll": 0.057119160890579224,
+        "think_close_logp": -0.006152617745101452,
+        "eos_logp": -5.722029527532868e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9859325289726257,
+        "eos_prob": 0.9999920129776001,
+        "sql_nll": 0.14223729074001312,
+        "think_close_logp": -0.01416732743382454,
+        "eos_logp": -7.986990567587782e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9775411486625671,
+        "eos_prob": 0.9999898672103882,
+        "sql_nll": 0.09396634995937347,
+        "think_close_logp": -0.022714901715517044,
+        "eos_logp": -1.0132738680113107e-05
+      }
+    },
+    {
+      "id": "sft-sql:2333",
+      "budget": "high",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9884418249130249,
+        "eos_prob": 0.9999969005584717,
+        "sql_nll": 0.10775847733020782,
+        "think_close_logp": -0.011625519022345543,
+        "eos_logp": -3.099436753473128e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9854487776756287,
+        "eos_prob": 0.9999972581863403,
+        "sql_nll": 0.09779618680477142,
+        "think_close_logp": -0.014658140018582344,
+        "eos_logp": -2.7418097943154862e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9856936931610107,
+        "eos_prob": 0.9999953508377075,
+        "sql_nll": 0.12520363926887512,
+        "think_close_logp": -0.01440965011715889,
+        "eos_logp": -4.6491513785440475e-06
+      }
+    },
+    {
+      "id": "sft-sql:2594",
+      "budget": "high",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.996595561504364,
+        "eos_prob": 0.9999972581863403,
+        "sql_nll": 0.02175193838775158,
+        "think_close_logp": -0.00341023993678391,
+        "eos_logp": -2.7418097943154862e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9877433776855469,
+        "eos_prob": 0.9999972581863403,
+        "sql_nll": 0.057640191167593,
+        "think_close_logp": -0.012332376092672348,
+        "eos_logp": -2.7418097943154862e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9908477067947388,
+        "eos_prob": 0.9999959468841553,
+        "sql_nll": 0.022821346297860146,
+        "think_close_logp": -0.009194414131343365,
+        "eos_logp": -4.0531076592742465e-06
+      }
+    },
+    {
+      "id": "sft-sql:2389",
+      "budget": "high",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.9895641803741455,
+        "eos_prob": 0.999995231628418,
+        "sql_nll": 0.02281348593533039,
+        "think_close_logp": -0.010490629822015762,
+        "eos_logp": -4.768360213347478e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9676995277404785,
+        "eos_prob": 0.9999948740005493,
+        "sql_nll": 0.07268223911523819,
+        "think_close_logp": -0.03283362835645676,
+        "eos_logp": -5.125986263010418e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9787691831588745,
+        "eos_prob": 0.999992847442627,
+        "sql_nll": 0.0702502429485321,
+        "think_close_logp": -0.021459413692355156,
+        "eos_logp": -7.152531907195225e-06
+      }
+    },
+    {
+      "id": "sft-sql:2950",
+      "budget": "high",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.9110639691352844,
+        "eos_prob": 0.9999960660934448,
+        "sql_nll": 0.11419113725423813,
+        "think_close_logp": -0.09314214438199997,
+        "eos_logp": -3.933898824470816e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.8123950958251953,
+        "eos_prob": 0.9999959468841553,
+        "sql_nll": 0.19166682660579681,
+        "think_close_logp": -0.2077684998512268,
+        "eos_logp": -4.0531076592742465e-06
+      },
+      "trained": {
+        "think_close_prob": 0.8444293737411499,
+        "eos_prob": 0.9999939203262329,
+        "sql_nll": 0.14879238605499268,
+        "think_close_logp": -0.16909416019916534,
+        "eos_logp": -6.079655122448457e-06
+      }
+    },
+    {
+      "id": "sft-sql:2492",
+      "budget": "high",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.8526409864425659,
+        "eos_prob": 0.9999970197677612,
+        "sql_nll": 0.03624331206083298,
+        "think_close_logp": -0.15941667556762695,
+        "eos_logp": -2.9802276912960224e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.7491009831428528,
+        "eos_prob": 0.9999967813491821,
+        "sql_nll": 0.052745431661605835,
+        "think_close_logp": -0.28888148069381714,
+        "eos_logp": -3.2186455882765586e-06
+      },
+      "trained": {
+        "think_close_prob": 0.5925703644752502,
+        "eos_prob": 0.9999963045120239,
+        "sql_nll": 0.04163730517029762,
+        "think_close_logp": -0.5232856273651123,
+        "eos_logp": -3.6954811548639555e-06
+      }
+    },
+    {
+      "id": "sft-sql:2408",
+      "budget": "high",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.4588733911514282,
+        "eos_prob": 0.9999953508377075,
+        "sql_nll": 0.04459183290600777,
+        "think_close_logp": -0.7789809107780457,
+        "eos_logp": -4.6491513785440475e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.7209028005599976,
+        "eos_prob": 0.9999935626983643,
+        "sql_nll": 0.13912276923656464,
+        "think_close_logp": -0.32725098729133606,
+        "eos_logp": -6.437280717364047e-06
+      },
+      "trained": {
+        "think_close_prob": 0.6649171113967896,
+        "eos_prob": 0.9999926090240479,
+        "sql_nll": 0.05179823189973831,
+        "think_close_logp": -0.4080929160118103,
+        "eos_logp": -7.390948667307384e-06
+      }
+    },
+    {
+      "id": "sft-sql:2400",
+      "budget": "high",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.9961116909980774,
+        "eos_prob": 0.9999958276748657,
+        "sql_nll": 0.006514170207083225,
+        "think_close_logp": -0.0038959092926234007,
+        "eos_logp": -4.172316494077677e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9972699284553528,
+        "eos_prob": 0.9999959468841553,
+        "sql_nll": 0.0133699094876647,
+        "think_close_logp": -0.002733781933784485,
+        "eos_logp": -4.0531076592742465e-06
+      },
+      "trained": {
+        "think_close_prob": 0.995511531829834,
+        "eos_prob": 0.999994158744812,
+        "sql_nll": 0.015839142724871635,
+        "think_close_logp": -0.004498600028455257,
+        "eos_logp": -5.8412379075889476e-06
+      }
+    },
+    {
+      "id": "sft-sql:2461",
+      "budget": "high",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.9903073310852051,
+        "eos_prob": 0.9999914169311523,
+        "sql_nll": 0.0650012418627739,
+        "think_close_logp": -0.009739971719682217,
+        "eos_logp": -8.583032467868179e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9874647855758667,
+        "eos_prob": 0.9999923706054688,
+        "sql_nll": 0.02930690348148346,
+        "think_close_logp": -0.012614460662007332,
+        "eos_logp": -7.629365427419543e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9814637303352356,
+        "eos_prob": 0.9999860525131226,
+        "sql_nll": 0.05145307630300522,
+        "think_close_logp": -0.018710196018218994,
+        "eos_logp": -1.3947389561508317e-05
+      }
+    },
+    {
+      "id": "sft-sql:2774",
+      "budget": "high",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.6563768982887268,
+        "eos_prob": 0.9999958276748657,
+        "sql_nll": 0.06293445080518723,
+        "think_close_logp": -0.42102015018463135,
+        "eos_logp": -4.172316494077677e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.8308219909667969,
+        "eos_prob": 0.9999955892562866,
+        "sql_nll": 0.17521879076957703,
+        "think_close_logp": -0.18533968925476074,
+        "eos_logp": -4.410734163684538e-06
+      },
+      "trained": {
+        "think_close_prob": 0.8445543050765991,
+        "eos_prob": 0.9999943971633911,
+        "sql_nll": 0.11309436708688736,
+        "think_close_logp": -0.1689462661743164,
+        "eos_logp": -5.602820692729438e-06
+      }
+    },
+    {
+      "id": "sft-sql:1305",
+      "budget": "low",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9997010827064514,
+        "eos_prob": 0.9999960660934448,
+        "sql_nll": 0.05350332334637642,
+        "think_close_logp": -0.0002989322238136083,
+        "eos_logp": -3.933898824470816e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9993444085121155,
+        "eos_prob": 0.9999963045120239,
+        "sql_nll": 0.15976542234420776,
+        "think_close_logp": -0.000655793643090874,
+        "eos_logp": -3.6954811548639555e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9990813732147217,
+        "eos_prob": 0.9999947547912598,
+        "sql_nll": 0.06747744977474213,
+        "think_close_logp": -0.0009190387791022658,
+        "eos_logp": -5.245195097813848e-06
+      }
+    },
+    {
+      "id": "sft-sql:890",
+      "budget": "low",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9995842576026917,
+        "eos_prob": 0.9999979734420776,
+        "sql_nll": 0.011790227144956589,
+        "think_close_logp": -0.0004158347437623888,
+        "eos_logp": -2.0265558760002023e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.999330997467041,
+        "eos_prob": 0.9999973773956299,
+        "sql_nll": 0.027132656425237656,
+        "think_close_logp": -0.0006692553870379925,
+        "eos_logp": -2.622600959512056e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9991807341575623,
+        "eos_prob": 0.9999971389770508,
+        "sql_nll": 0.022615183144807816,
+        "think_close_logp": -0.0008195855189114809,
+        "eos_logp": -2.861018856492592e-06
+      }
+    },
+    {
+      "id": "sft-sql:992",
+      "budget": "low",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9994919300079346,
+        "eos_prob": 0.9999974966049194,
+        "sql_nll": 0.06708817183971405,
+        "think_close_logp": -0.0005081792478449643,
+        "eos_logp": -2.50339189733495e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9989892840385437,
+        "eos_prob": 0.9999955892562866,
+        "sql_nll": 0.10109207034111023,
+        "think_close_logp": -0.0010112178279086947,
+        "eos_logp": -4.410734163684538e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9992013573646545,
+        "eos_prob": 0.999996542930603,
+        "sql_nll": 0.12427997589111328,
+        "think_close_logp": -0.0007989790174178779,
+        "eos_logp": -3.4570634852570947e-06
+      }
+    },
+    {
+      "id": "sft-sql:960",
+      "budget": "low",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9836621880531311,
+        "eos_prob": 0.9999964237213135,
+        "sql_nll": 0.01564178243279457,
+        "think_close_logp": -0.016472768038511276,
+        "eos_logp": -3.576272320060525e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.7025180459022522,
+        "eos_prob": 0.9999966621398926,
+        "sql_nll": 0.1703353226184845,
+        "think_close_logp": -0.35308417677879333,
+        "eos_logp": -3.3378546504536644e-06
+      },
+      "trained": {
+        "think_close_prob": 0.6918812394142151,
+        "eos_prob": 0.9999963045120239,
+        "sql_nll": 0.036609165370464325,
+        "think_close_logp": -0.36834099888801575,
+        "eos_logp": -3.6954811548639555e-06
+      }
+    },
+    {
+      "id": "sft-sql:1212",
+      "budget": "low",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.999745786190033,
+        "eos_prob": 0.9999959468841553,
+        "sql_nll": 0.012730838730931282,
+        "think_close_logp": -0.000254241080256179,
+        "eos_logp": -4.0531076592742465e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9996442794799805,
+        "eos_prob": 0.999993085861206,
+        "sql_nll": 0.04833462834358215,
+        "think_close_logp": -0.00035577642847783864,
+        "eos_logp": -6.9141146923357155e-06
+      },
+      "trained": {
+        "think_close_prob": 0.999666690826416,
+        "eos_prob": 0.9999938011169434,
+        "sql_nll": 0.03872367739677429,
+        "think_close_logp": -0.0003333727945573628,
+        "eos_logp": -6.198863957251888e-06
+      }
+    },
+    {
+      "id": "sft-sql:477",
+      "budget": "low",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.9997144341468811,
+        "eos_prob": 0.9999951124191284,
+        "sql_nll": 0.01864412985742092,
+        "think_close_logp": -0.000285584683297202,
+        "eos_logp": -4.887569048150908e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9995846152305603,
+        "eos_prob": 0.9999914169311523,
+        "sql_nll": 0.023327866569161415,
+        "think_close_logp": -0.00041547726141288877,
+        "eos_logp": -8.583032467868179e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9992731213569641,
+        "eos_prob": 0.9999934434890747,
+        "sql_nll": 0.02599390223622322,
+        "think_close_logp": -0.0007271506474353373,
+        "eos_logp": -6.556489552167477e-06
+      }
+    },
+    {
+      "id": "sft-sql:1115",
+      "budget": "low",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.9996567964553833,
+        "eos_prob": 0.9999940395355225,
+        "sql_nll": 0.028493955731391907,
+        "think_close_logp": -0.0003432638186495751,
+        "eos_logp": -5.960446742392378e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9994677901268005,
+        "eos_prob": 0.9999887943267822,
+        "sql_nll": 0.03221547231078148,
+        "think_close_logp": -0.0005323661607690156,
+        "eos_logp": -1.1205610462639015e-05
+      },
+      "trained": {
+        "think_close_prob": 0.9993464350700378,
+        "eos_prob": 0.9999920129776001,
+        "sql_nll": 0.029338505119085312,
+        "think_close_logp": -0.0006537684239447117,
+        "eos_logp": -7.986990567587782e-06
+      }
+    },
+    {
+      "id": "sft-sql:1194",
+      "budget": "low",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.999708354473114,
+        "eos_prob": 0.9999924898147583,
+        "sql_nll": 0.031768105924129486,
+        "think_close_logp": -0.000291662581730634,
+        "eos_logp": -7.510157047363464e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9997331500053406,
+        "eos_prob": 0.999990701675415,
+        "sql_nll": 0.044273801147937775,
+        "think_close_logp": -0.0002668739762157202,
+        "eos_logp": -9.298280929215252e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9994620680809021,
+        "eos_prob": 0.9999902248382568,
+        "sql_nll": 0.06029610335826874,
+        "think_close_logp": -0.0005380851216614246,
+        "eos_logp": -9.775113539944869e-06
+      }
+    },
+    {
+      "id": "sft-sql:524",
+      "budget": "low",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.999690055847168,
+        "eos_prob": 0.9999934434890747,
+        "sql_nll": 0.005459275562316179,
+        "think_close_logp": -0.00031001531169749796,
+        "eos_logp": -6.556489552167477e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9997221827507019,
+        "eos_prob": 0.9999926090240479,
+        "sql_nll": 0.021327130496501923,
+        "think_close_logp": -0.00027783826226368546,
+        "eos_logp": -7.390948667307384e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9996188879013062,
+        "eos_prob": 0.9999909400939941,
+        "sql_nll": 0.0269559845328331,
+        "think_close_logp": -0.00038115866482257843,
+        "eos_logp": -9.059865078597795e-06
+      }
+    },
+    {
+      "id": "sft-sql:467",
+      "budget": "low",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.9996055960655212,
+        "eos_prob": 0.9999955892562866,
+        "sql_nll": 0.01942123845219612,
+        "think_close_logp": -0.00039450492477044463,
+        "eos_logp": -4.410734163684538e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.99788898229599,
+        "eos_prob": 0.9999947547912598,
+        "sql_nll": 0.006061561405658722,
+        "think_close_logp": -0.002113253576681018,
+        "eos_logp": -5.245195097813848e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9974409341812134,
+        "eos_prob": 0.9999939203262329,
+        "sql_nll": 0.019390517845749855,
+        "think_close_logp": -0.0025623366236686707,
+        "eos_logp": -6.079655122448457e-06
+      }
+    },
+    {
+      "id": "sft-sql:553",
+      "budget": "low",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.9996182918548584,
+        "eos_prob": 0.9999936819076538,
+        "sql_nll": 0.0092918761074543,
+        "think_close_logp": -0.0003817544784396887,
+        "eos_logp": -6.318072337307967e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9994288086891174,
+        "eos_prob": 0.999992847442627,
+        "sql_nll": 0.030627034604549408,
+        "think_close_logp": -0.000571326119825244,
+        "eos_logp": -7.152531907195225e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9994686245918274,
+        "eos_prob": 0.9999918937683105,
+        "sql_nll": 0.033749278634786606,
+        "think_close_logp": -0.0005315321614034474,
+        "eos_logp": -8.106198947643861e-06
+      }
+    },
+    {
+      "id": "sft-sql:950",
+      "budget": "low",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.999681830406189,
+        "eos_prob": 0.9999955892562866,
+        "sql_nll": 0.007478475570678711,
+        "think_close_logp": -0.0003182381624355912,
+        "eos_logp": -4.410734163684538e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9989475607872009,
+        "eos_prob": 0.999992847442627,
+        "sql_nll": 0.00982771534472704,
+        "think_close_logp": -0.0010530170984566212,
+        "eos_logp": -7.152531907195225e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9989784955978394,
+        "eos_prob": 0.9999940395355225,
+        "sql_nll": 0.011032306589186192,
+        "think_close_logp": -0.0010220548138022423,
+        "eos_logp": -5.960446742392378e-06
+      }
+    },
+    {
+      "id": "sft-sql:1580",
+      "budget": "medium",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9996453523635864,
+        "eos_prob": 0.999997615814209,
+        "sql_nll": 0.13861332833766937,
+        "think_close_logp": -0.00035470392322167754,
+        "eos_logp": -2.3841830625315197e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9988848567008972,
+        "eos_prob": 0.9999963045120239,
+        "sql_nll": 0.1912321150302887,
+        "think_close_logp": -0.0011157722910866141,
+        "eos_logp": -3.6954811548639555e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9986989498138428,
+        "eos_prob": 0.9999961853027344,
+        "sql_nll": 0.06753690540790558,
+        "think_close_logp": -0.001301871263422072,
+        "eos_logp": -3.814689989667386e-06
+      }
+    },
+    {
+      "id": "sft-sql:1518",
+      "budget": "medium",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9864808320999146,
+        "eos_prob": 0.9999867677688599,
+        "sql_nll": 0.10026257485151291,
+        "think_close_logp": -0.013611363247036934,
+        "eos_logp": -1.3232143828645349e-05
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9948187470436096,
+        "eos_prob": 0.9999845027923584,
+        "sql_nll": 0.07745962589979172,
+        "think_close_logp": -0.005194738041609526,
+        "eos_logp": -1.549708758830093e-05
+      },
+      "trained": {
+        "think_close_prob": 0.9875631332397461,
+        "eos_prob": 0.9999829530715942,
+        "sql_nll": 0.10503167659044266,
+        "think_close_logp": -0.012514868751168251,
+        "eos_logp": -1.7046782886609435e-05
+      }
+    },
+    {
+      "id": "sft-sql:1651",
+      "budget": "medium",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9857681393623352,
+        "eos_prob": 0.9999966621398926,
+        "sql_nll": 0.024275019764900208,
+        "think_close_logp": -0.014334091916680336,
+        "eos_logp": -3.3378546504536644e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9831265807151794,
+        "eos_prob": 0.9999970197677612,
+        "sql_nll": 0.008874185383319855,
+        "think_close_logp": -0.017017416656017303,
+        "eos_logp": -2.9802276912960224e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9768344759941101,
+        "eos_prob": 0.9999959468841553,
+        "sql_nll": 0.029835179448127747,
+        "think_close_logp": -0.023438069969415665,
+        "eos_logp": -4.0531076592742465e-06
+      }
+    },
+    {
+      "id": "sft-sql:2272",
+      "budget": "medium",
+      "group": "adherence_regression",
+      "original": {
+        "think_close_prob": 0.9630104899406433,
+        "eos_prob": 0.9999959468841553,
+        "sql_nll": 0.006194090470671654,
+        "think_close_logp": -0.03769099339842796,
+        "eos_logp": -4.0531076592742465e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9201322197914124,
+        "eos_prob": 0.999996542930603,
+        "sql_nll": 0.006458826828747988,
+        "think_close_logp": -0.0832379087805748,
+        "eos_logp": -3.4570634852570947e-06
+      },
+      "trained": {
+        "think_close_prob": 0.8429630994796753,
+        "eos_prob": 0.9999943971633911,
+        "sql_nll": 0.009953528642654419,
+        "think_close_logp": -0.17083211243152618,
+        "eos_logp": -5.602820692729438e-06
+      }
+    },
+    {
+      "id": "sft-sql:1347",
+      "budget": "medium",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.9998445510864258,
+        "eos_prob": 0.9999945163726807,
+        "sql_nll": 0.05866505205631256,
+        "think_close_logp": -0.0001554368354845792,
+        "eos_logp": -5.483612312673358e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9997608065605164,
+        "eos_prob": 0.9999948740005493,
+        "sql_nll": 0.03800118342041969,
+        "think_close_logp": -0.00023922442051116377,
+        "eos_logp": -5.125986263010418e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9997125267982483,
+        "eos_prob": 0.9999909400939941,
+        "sql_nll": 0.06813585758209229,
+        "think_close_logp": -0.0002874914789572358,
+        "eos_logp": -9.059865078597795e-06
+      }
+    },
+    {
+      "id": "sft-sql:2049",
+      "budget": "medium",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.8977926969528198,
+        "eos_prob": 0.9999967813491821,
+        "sql_nll": 0.05665417015552521,
+        "think_close_logp": -0.10781605541706085,
+        "eos_logp": -3.2186455882765586e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9462845325469971,
+        "eos_prob": 0.9999963045120239,
+        "sql_nll": 0.04719676449894905,
+        "think_close_logp": -0.055211979895830154,
+        "eos_logp": -3.6954811548639555e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9082972407341003,
+        "eos_prob": 0.9999953508377075,
+        "sql_nll": 0.07753561437129974,
+        "think_close_logp": -0.09618362784385681,
+        "eos_logp": -4.6491513785440475e-06
+      }
+    },
+    {
+      "id": "sft-sql:2011",
+      "budget": "medium",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.9997647404670715,
+        "eos_prob": 0.9999955892562866,
+        "sql_nll": 0.006171076558530331,
+        "think_close_logp": -0.00023529145983047783,
+        "eos_logp": -4.410734163684538e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.999231219291687,
+        "eos_prob": 0.9999964237213135,
+        "sql_nll": 0.009535154327750206,
+        "think_close_logp": -0.00076908094342798,
+        "eos_logp": -3.576272320060525e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9995088577270508,
+        "eos_prob": 0.9999942779541016,
+        "sql_nll": 0.01309552974998951,
+        "think_close_logp": -0.0004912600270472467,
+        "eos_logp": -5.722029527532868e-06
+      }
+    },
+    {
+      "id": "sft-sql:2212",
+      "budget": "medium",
+      "group": "runnable_sql_regression",
+      "original": {
+        "think_close_prob": 0.9997406601905823,
+        "eos_prob": 0.9999951124191284,
+        "sql_nll": 0.07250437885522842,
+        "think_close_logp": -0.000259365770034492,
+        "eos_logp": -4.887569048150908e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9995396137237549,
+        "eos_prob": 0.9999947547912598,
+        "sql_nll": 0.15630216896533966,
+        "think_close_logp": -0.0004605186404660344,
+        "eos_logp": -5.245195097813848e-06
+      },
+      "trained": {
+        "think_close_prob": 0.999427855014801,
+        "eos_prob": 0.9999934434890747,
+        "sql_nll": 0.059257470071315765,
+        "think_close_logp": -0.0005722792120650411,
+        "eos_logp": -6.556489552167477e-06
+      }
+    },
+    {
+      "id": "sft-sql:2081",
+      "budget": "medium",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.9995887875556946,
+        "eos_prob": 0.999992847442627,
+        "sql_nll": 0.0018199270125478506,
+        "think_close_logp": -0.00041130665340460837,
+        "eos_logp": -7.152531907195225e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9991102814674377,
+        "eos_prob": 0.9999909400939941,
+        "sql_nll": 0.001170507282949984,
+        "think_close_logp": -0.000890097115188837,
+        "eos_logp": -9.059865078597795e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9987315535545349,
+        "eos_prob": 0.9999901056289673,
+        "sql_nll": 0.0017041205428540707,
+        "think_close_logp": -0.0012692499440163374,
+        "eos_logp": -9.894321920000948e-06
+      }
+    },
+    {
+      "id": "sft-sql:1577",
+      "budget": "medium",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.9994693398475647,
+        "eos_prob": 0.999995231628418,
+        "sql_nll": 0.018902836367487907,
+        "think_close_logp": -0.0005308172549121082,
+        "eos_logp": -4.768360213347478e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9992489218711853,
+        "eos_prob": 0.999993085861206,
+        "sql_nll": 0.027839595451951027,
+        "think_close_logp": -0.0007513322634622455,
+        "eos_logp": -6.9141146923357155e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9991374015808105,
+        "eos_prob": 0.9999936819076538,
+        "sql_nll": 0.024361221119761467,
+        "think_close_logp": -0.0008629412623122334,
+        "eos_logp": -6.318072337307967e-06
+      }
+    },
+    {
+      "id": "sft-sql:2277",
+      "budget": "medium",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.9997631907463074,
+        "eos_prob": 0.9999939203262329,
+        "sql_nll": 0.007760835345834494,
+        "think_close_logp": -0.00023684080224484205,
+        "eos_logp": -6.079655122448457e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.9989151954650879,
+        "eos_prob": 0.9999886751174927,
+        "sql_nll": 0.007589526474475861,
+        "think_close_logp": -0.0010854073334485292,
+        "eos_logp": -1.1324817933200393e-05
+      },
+      "trained": {
+        "think_close_prob": 0.9989935755729675,
+        "eos_prob": 0.999990701675415,
+        "sql_nll": 0.006140423472970724,
+        "think_close_logp": -0.0010069306008517742,
+        "eos_logp": -9.298280929215252e-06
+      }
+    },
+    {
+      "id": "sft-sql:1450",
+      "budget": "medium",
+      "group": "stable",
+      "original": {
+        "think_close_prob": 0.999168872833252,
+        "eos_prob": 0.9999942779541016,
+        "sql_nll": 0.03302439674735069,
+        "think_close_logp": -0.0008314966107718647,
+        "eos_logp": -5.722029527532868e-06
+      },
+      "reference_teacher": {
+        "think_close_prob": 0.8807111382484436,
+        "eos_prob": 0.9999936819076538,
+        "sql_nll": 0.024765165522694588,
+        "think_close_logp": -0.12702558934688568,
+        "eos_logp": -6.318072337307967e-06
+      },
+      "trained": {
+        "think_close_prob": 0.9408594965934753,
+        "eos_prob": 0.999990701675415,
+        "sql_nll": 0.02289755642414093,
+        "think_close_logp": -0.060961492359638214,
+        "eos_logp": -9.298280929215252e-06
+      }
+    }
+  ]
+}

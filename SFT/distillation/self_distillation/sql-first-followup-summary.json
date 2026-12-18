@@ -1,0 +1,70 @@
+{
+  "by_budget": {
+    "zero": {
+      "failures": 14,
+      "unhinted_accepted": 4,
+      "hinted_accepted": 2,
+      "sql_first_match": 2,
+      "sql_first_accepted": 2
+    },
+    "low": {
+      "failures": 12,
+      "unhinted_accepted": 3,
+      "hinted_accepted": 1,
+      "sql_first_match": 1,
+      "sql_first_accepted": 0
+    },
+    "medium": {
+      "failures": 17,
+      "unhinted_accepted": 3,
+      "hinted_accepted": 0,
+      "sql_first_match": 4,
+      "sql_first_accepted": 4
+    },
+    "high": {
+      "failures": 19,
+      "unhinted_accepted": 3,
+      "hinted_accepted": 2,
+      "sql_first_match": 2,
+      "sql_first_accepted": 2
+    }
+  },
+  "accepted_ids": {
+    "unhinted": [
+      "qwen:train:high:15541",
+      "qwen:train:high:58692",
+      "qwen:train:high:73933",
+      "qwen:train:low:49543",
+      "qwen:train:low:55839",
+      "qwen:train:low:78516",
+      "qwen:train:medium:29201",
+      "qwen:train:medium:52363",
+      "qwen:train:medium:77855",
+      "qwen:train:zero:51911",
+      "qwen:train:zero:53584",
+      "qwen:train:zero:6683",
+      "qwen:train:zero:77771"
+    ],
+    "hinted": [
+      "qwen:train:high:11267",
+      "qwen:train:high:15541",
+      "qwen:train:low:90011",
+      "qwen:train:zero:6683",
+      "qwen:train:zero:89810"
+    ],
+    "sql_first": [
+      "qwen:train:high:15541",
+      "qwen:train:high:24658",
+      "qwen:train:medium:29201",
+      "qwen:train:medium:34351",
+      "qwen:train:medium:52363",
+      "qwen:train:medium:77855",
+      "qwen:train:zero:35423",
+      "qwen:train:zero:89810"
+    ]
+  },
+  "failures": 62,
+  "extra_generations": 131,
+  "explanation_attempts": 9,
+  "wall_seconds": 162.37643164099998
+}

@@ -1,0 +1,30 @@
+{
+  "zero": {
+    "prompts": 24,
+    "first_accepted": 10,
+    "second_accepted": 4,
+    "third_attempted": 10,
+    "third_accepted": 1
+  },
+  "low": {
+    "prompts": 24,
+    "first_accepted": 12,
+    "second_accepted": 3,
+    "third_attempted": 9,
+    "third_accepted": 1
+  },
+  "medium": {
+    "prompts": 24,
+    "first_accepted": 7,
+    "second_accepted": 3,
+    "third_attempted": 14,
+    "third_accepted": 0
+  },
+  "high": {
+    "prompts": 24,
+    "first_accepted": 5,
+    "second_accepted": 3,
+    "third_attempted": 16,
+    "third_accepted": 3
+  }
+}

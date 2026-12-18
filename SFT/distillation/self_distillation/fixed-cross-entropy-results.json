@@ -1,0 +1,793 @@
+{
+  "training": {
+    "tokens": 2000097,
+    "updates": 122,
+    "examples": 12068,
+    "seconds": 117.959955603,
+    "peak_gib": 2.6630325317382812,
+    "loss_type": "cross-entropy",
+    "dataset_sha256": "a09619b8462f1551ec44176d0203d22110bb68453849a3226877459b0a5f2dc5"
+  },
+  "dataset": {
+    "input_tokens": 2162404,
+    "accepted": 13050,
+    "shards": [
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-00",
+        "accepted": 623,
+        "input_tokens": 103216,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 474
+          },
+          "unhinted": {
+            "attempted": 550,
+            "accepted": 112
+          },
+          "third": {
+            "attempted": 438,
+            "accepted": 37
+          }
+        },
+        "by_budget": {
+          "zero": 162,
+          "low": 201,
+          "medium": 148,
+          "high": 112
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-01",
+        "accepted": 589,
+        "input_tokens": 96494,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 445
+          },
+          "unhinted": {
+            "attempted": 579,
+            "accepted": 99
+          },
+          "third": {
+            "attempted": 480,
+            "accepted": 45
+          }
+        },
+        "by_budget": {
+          "zero": 158,
+          "low": 188,
+          "medium": 135,
+          "high": 108
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-02",
+        "accepted": 597,
+        "input_tokens": 99233,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 452
+          },
+          "unhinted": {
+            "attempted": 572,
+            "accepted": 97
+          },
+          "third": {
+            "attempted": 475,
+            "accepted": 48
+          }
+        },
+        "by_budget": {
+          "zero": 155,
+          "low": 187,
+          "medium": 144,
+          "high": 111
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-03",
+        "accepted": 580,
+        "input_tokens": 95905,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 432
+          },
+          "unhinted": {
+            "attempted": 592,
+            "accepted": 100
+          },
+          "third": {
+            "attempted": 492,
+            "accepted": 48
+          }
+        },
+        "by_budget": {
+          "zero": 137,
+          "low": 187,
+          "medium": 142,
+          "high": 114
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-04",
+        "accepted": 598,
+        "input_tokens": 99629,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 445
+          },
+          "unhinted": {
+            "attempted": 579,
+            "accepted": 96
+          },
+          "third": {
+            "attempted": 483,
+            "accepted": 57
+          }
+        },
+        "by_budget": {
+          "zero": 139,
+          "low": 189,
+          "medium": 151,
+          "high": 119
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-05",
+        "accepted": 595,
+        "input_tokens": 97596,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 446
+          },
+          "unhinted": {
+            "attempted": 578,
+            "accepted": 109
+          },
+          "third": {
+            "attempted": 469,
+            "accepted": 40
+          }
+        },
+        "by_budget": {
+          "zero": 158,
+          "low": 186,
+          "medium": 139,
+          "high": 112
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-06",
+        "accepted": 604,
+        "input_tokens": 101378,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 454
+          },
+          "unhinted": {
+            "attempted": 570,
+            "accepted": 105
+          },
+          "third": {
+            "attempted": 465,
+            "accepted": 45
+          }
+        },
+        "by_budget": {
+          "zero": 148,
+          "low": 188,
+          "medium": 143,
+          "high": 125
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-07",
+        "accepted": 585,
+        "input_tokens": 96151,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 447
+          },
+          "unhinted": {
+            "attempted": 577,
+            "accepted": 96
+          },
+          "third": {
+            "attempted": 481,
+            "accepted": 42
+          }
+        },
+        "by_budget": {
+          "zero": 137,
+          "low": 190,
+          "medium": 144,
+          "high": 114
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-08",
+        "accepted": 588,
+        "input_tokens": 97688,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 444
+          },
+          "unhinted": {
+            "attempted": 580,
+            "accepted": 92
+          },
+          "third": {
+            "attempted": 488,
+            "accepted": 52
+          }
+        },
+        "by_budget": {
+          "zero": 135,
+          "low": 184,
+          "medium": 148,
+          "high": 121
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-09",
+        "accepted": 576,
+        "input_tokens": 93794,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 441
+          },
+          "unhinted": {
+            "attempted": 583,
+            "accepted": 98
+          },
+          "third": {
+            "attempted": 485,
+            "accepted": 37
+          }
+        },
+        "by_budget": {
+          "zero": 143,
+          "low": 190,
+          "medium": 135,
+          "high": 108
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-10",
+        "accepted": 598,
+        "input_tokens": 98246,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 434
+          },
+          "unhinted": {
+            "attempted": 590,
+            "accepted": 113
+          },
+          "third": {
+            "attempted": 477,
+            "accepted": 51
+          }
+        },
+        "by_budget": {
+          "zero": 154,
+          "low": 181,
+          "medium": 140,
+          "high": 123
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-11",
+        "accepted": 588,
+        "input_tokens": 97306,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 443
+          },
+          "unhinted": {
+            "attempted": 581,
+            "accepted": 99
+          },
+          "third": {
+            "attempted": 482,
+            "accepted": 46
+          }
+        },
+        "by_budget": {
+          "zero": 150,
+          "low": 176,
+          "medium": 144,
+          "high": 118
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-12",
+        "accepted": 581,
+        "input_tokens": 96736,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 447
+          },
+          "unhinted": {
+            "attempted": 577,
+            "accepted": 88
+          },
+          "third": {
+            "attempted": 489,
+            "accepted": 46
+          }
+        },
+        "by_budget": {
+          "zero": 151,
+          "low": 179,
+          "medium": 136,
+          "high": 115
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-13",
+        "accepted": 608,
+        "input_tokens": 100853,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 465
+          },
+          "unhinted": {
+            "attempted": 559,
+            "accepted": 89
+          },
+          "third": {
+            "attempted": 470,
+            "accepted": 54
+          }
+        },
+        "by_budget": {
+          "zero": 166,
+          "low": 178,
+          "medium": 137,
+          "high": 127
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-14",
+        "accepted": 584,
+        "input_tokens": 97586,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 436
+          },
+          "unhinted": {
+            "attempted": 588,
+            "accepted": 102
+          },
+          "third": {
+            "attempted": 486,
+            "accepted": 46
+          }
+        },
+        "by_budget": {
+          "zero": 141,
+          "low": 183,
+          "medium": 140,
+          "high": 120
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-15",
+        "accepted": 571,
+        "input_tokens": 94074,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 444
+          },
+          "unhinted": {
+            "attempted": 580,
+            "accepted": 97
+          },
+          "third": {
+            "attempted": 483,
+            "accepted": 30
+          }
+        },
+        "by_budget": {
+          "zero": 142,
+          "low": 181,
+          "medium": 140,
+          "high": 108
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-16",
+        "accepted": 575,
+        "input_tokens": 97060,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 444
+          },
+          "unhinted": {
+            "attempted": 580,
+            "accepted": 83
+          },
+          "third": {
+            "attempted": 497,
+            "accepted": 48
+          }
+        },
+        "by_budget": {
+          "zero": 131,
+          "low": 190,
+          "medium": 125,
+          "high": 129
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-17",
+        "accepted": 580,
+        "input_tokens": 96153,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 445
+          },
+          "unhinted": {
+            "attempted": 579,
+            "accepted": 89
+          },
+          "third": {
+            "attempted": 490,
+            "accepted": 46
+          }
+        },
+        "by_budget": {
+          "zero": 140,
+          "low": 184,
+          "medium": 144,
+          "high": 112
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-18",
+        "accepted": 633,
+        "input_tokens": 104064,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 477
+          },
+          "unhinted": {
+            "attempted": 547,
+            "accepted": 92
+          },
+          "third": {
+            "attempted": 455,
+            "accepted": 64
+          }
+        },
+        "by_budget": {
+          "zero": 169,
+          "low": 191,
+          "medium": 149,
+          "high": 124
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-19",
+        "accepted": 610,
+        "input_tokens": 102062,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 455
+          },
+          "unhinted": {
+            "attempted": 569,
+            "accepted": 107
+          },
+          "third": {
+            "attempted": 462,
+            "accepted": 48
+          }
+        },
+        "by_budget": {
+          "zero": 153,
+          "low": 188,
+          "medium": 138,
+          "high": 131
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-20",
+        "accepted": 575,
+        "input_tokens": 95677,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 435
+          },
+          "unhinted": {
+            "attempted": 589,
+            "accepted": 90
+          },
+          "third": {
+            "attempted": 499,
+            "accepted": 50
+          }
+        },
+        "by_budget": {
+          "zero": 154,
+          "low": 173,
+          "medium": 133,
+          "high": 115
+        }
+      },
+      {
+        "label": "fixed-plain-three-draw-2m-v1-shard-21",
+        "accepted": 612,
+        "input_tokens": 101503,
+        "by_attempt": {
+          "first": {
+            "attempted": 1024,
+            "accepted": 460
+          },
+          "unhinted": {
+            "attempted": 564,
+            "accepted": 97
+          },
+          "third": {
+            "attempted": 467,
+            "accepted": 55
+          }
+        },
+        "by_budget": {
+          "zero": 150,
+          "low": 189,
+          "medium": 143,
+          "high": 130
+        }
+      }
+    ],
+    "dataset_sha256": "a09619b8462f1551ec44176d0203d22110bb68453849a3226877459b0a5f2dc5",
+    "weak_matches": 3501
+  },
+  "before": {
+    "original_3061": {
+      "correct": 1869,
+      "format_adherent": 3031,
+      "length_adherent": 2824
+    },
+    "zero_576": {
+      "correct": 324,
+      "format_adherent": 572,
+      "length_adherent": 572
+    },
+    "by_budget": {
+      "sql/low": {
+        "n": 1343,
+        "correct": 0.720029784065525,
+        "runnable": 0.9002233804914371,
+        "length_adherent": 0.9262844378257632,
+        "format_adherent": 0.996276991809382,
+        "joint_success": 0.6850335070737156,
+        "strict_success": 0.6850335070737156,
+        "abstention_detected": 0.0,
+        "truncated": 0.0037230081906180195,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0014892032762472078,
+        "thinking_tokens_median": 40,
+        "thinking_tokens_p90": 54
+      },
+      "sql/medium": {
+        "n": 973,
+        "correct": 0.5817060637204522,
+        "runnable": 0.8242548818088387,
+        "length_adherent": 0.8756423432682425,
+        "format_adherent": 0.9917780061664954,
+        "joint_success": 0.5282631038026722,
+        "strict_success": 0.5282631038026722,
+        "abstention_detected": 0.0,
+        "truncated": 0.008221993833504625,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0020554984583761563,
+        "thinking_tokens_median": 68,
+        "thinking_tokens_p90": 80
+      },
+      "sql/high": {
+        "n": 745,
+        "correct": 0.45100671140939597,
+        "runnable": 0.7100671140939597,
+        "length_adherent": 0.9771812080536912,
+        "format_adherent": 0.9771812080536912,
+        "joint_success": 0.45100671140939597,
+        "strict_success": 0.45100671140939597,
+        "abstention_detected": 0.0,
+        "truncated": 0.022818791946308724,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.01476510067114094,
+        "thinking_tokens_median": 89,
+        "thinking_tokens_p90": 111
+      },
+      "sql/zero": {
+        "n": 576,
+        "correct": 0.5625,
+        "runnable": 0.7951388888888888,
+        "length_adherent": 0.9930555555555556,
+        "format_adherent": 0.9930555555555556,
+        "joint_success": 0.5625,
+        "strict_success": 0.5625,
+        "abstention_detected": 0.0,
+        "truncated": 0.006944444444444444,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 0,
+        "thinking_tokens_p90": 0
+      }
+    }
+  },
+  "after": {
+    "original_3061": {
+      "correct": 1940,
+      "format_adherent": 3035,
+      "length_adherent": 2857
+    },
+    "zero_576": {
+      "correct": 351,
+      "format_adherent": 574,
+      "length_adherent": 574
+    },
+    "by_budget": {
+      "sql/low": {
+        "n": 1343,
+        "correct": 0.7304542069992555,
+        "runnable": 0.8987341772151899,
+        "length_adherent": 0.939687267311988,
+        "format_adherent": 0.9955323901712584,
+        "joint_success": 0.7021593447505584,
+        "strict_success": 0.7021593447505584,
+        "abstention_detected": 0.0,
+        "truncated": 0.0037230081906180195,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0029784065524944155,
+        "thinking_tokens_median": 39,
+        "thinking_tokens_p90": 52
+      },
+      "sql/medium": {
+        "n": 973,
+        "correct": 0.6094552929085303,
+        "runnable": 0.8335046248715313,
+        "length_adherent": 0.8869475847893115,
+        "format_adherent": 0.9928057553956835,
+        "joint_success": 0.5570400822199383,
+        "strict_success": 0.5570400822199383,
+        "abstention_detected": 0.0,
+        "truncated": 0.007194244604316547,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0020554984583761563,
+        "thinking_tokens_median": 68,
+        "thinking_tokens_p90": 80
+      },
+      "sql/high": {
+        "n": 745,
+        "correct": 0.4912751677852349,
+        "runnable": 0.7395973154362416,
+        "length_adherent": 0.9825503355704698,
+        "format_adherent": 0.9825503355704698,
+        "joint_success": 0.4912751677852349,
+        "strict_success": 0.4912751677852349,
+        "abstention_detected": 0.0,
+        "truncated": 0.0174496644295302,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.008053691275167786,
+        "thinking_tokens_median": 90,
+        "thinking_tokens_p90": 113
+      },
+      "sql/zero": {
+        "n": 576,
+        "correct": 0.609375,
+        "runnable": 0.8298611111111112,
+        "length_adherent": 0.9965277777777778,
+        "format_adherent": 0.9965277777777778,
+        "joint_success": 0.609375,
+        "strict_success": 0.609375,
+        "abstention_detected": 0.0,
+        "truncated": 0.003472222222222222,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 0,
+        "thinking_tokens_p90": 0
+      }
+    }
+  },
+  "prior_forward_kl": {
+    "original_3061": {
+      "correct": 1759,
+      "format_adherent": 2927,
+      "length_adherent": 2607
+    },
+    "zero_576": {
+      "correct": 346,
+      "format_adherent": 571,
+      "length_adherent": 571
+    },
+    "by_budget": {
+      "sql/low": {
+        "n": 1343,
+        "correct": 0.684288905435592,
+        "runnable": 0.8838421444527178,
+        "length_adherent": 0.8481012658227848,
+        "format_adherent": 0.9784065524944154,
+        "joint_success": 0.6075949367088608,
+        "strict_success": 0.6075949367088608,
+        "abstention_detected": 0.0022338049143708115,
+        "truncated": 0.018615040953090096,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.017870439314966492,
+        "thinking_tokens_median": 41,
+        "thinking_tokens_p90": 58
+      },
+      "sql/medium": {
+        "n": 973,
+        "correct": 0.5426515930113053,
+        "runnable": 0.7852004110996916,
+        "length_adherent": 0.8036998972250771,
+        "format_adherent": 0.9527235354573484,
+        "joint_success": 0.4686536485097636,
+        "strict_success": 0.4686536485097636,
+        "abstention_detected": 0.0,
+        "truncated": 0.041109969167523124,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.041109969167523124,
+        "thinking_tokens_median": 69,
+        "thinking_tokens_p90": 83
+      },
+      "sql/high": {
+        "n": 745,
+        "correct": 0.41879194630872485,
+        "runnable": 0.6563758389261745,
+        "length_adherent": 0.9208053691275168,
+        "format_adherent": 0.9208053691275168,
+        "joint_success": 0.41879194630872485,
+        "strict_success": 0.41879194630872485,
+        "abstention_detected": 0.01476510067114094,
+        "truncated": 0.052348993288590606,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.06308724832214765,
+        "thinking_tokens_median": 86,
+        "thinking_tokens_p90": 107
+      },
+      "sql/zero": {
+        "n": 576,
+        "correct": 0.6006944444444444,
+        "runnable": 0.859375,
+        "length_adherent": 0.9913194444444444,
+        "format_adherent": 0.9913194444444444,
+        "joint_success": 0.6006944444444444,
+        "strict_success": 0.6006944444444444,
+        "abstention_detected": 0.0,
+        "truncated": 0.008680555555555556,
+        "unexpected_thinking": 0.0,
+        "unparseable_thinking_fraction": 0.0,
+        "thinking_tokens_median": 0,
+        "thinking_tokens_p90": 0
+      }
+    }
+  },
+  "evaluation_wall_seconds": 655.7136852250001,
+  "wall_seconds": 781.0309213700001
+}
