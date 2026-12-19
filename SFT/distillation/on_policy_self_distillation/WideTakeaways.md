@@ -1,4 +1,4 @@
-# C · Wider training pool at 2M tokens
+# Does a wider training pool help at 2M tokens?
 
 ## Question and prediction
 

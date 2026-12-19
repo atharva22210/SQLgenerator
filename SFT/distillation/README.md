@@ -13,6 +13,33 @@ that a larger teacher can transfer both the response format and SQL skills.
 The two families have different sizes, initial training and tokenizers.
 Compare each student with its own starting point.
 
+## Which checkpoint did each run start from?
+
+Each arrow represents a separate training stage of about 2M student input
+tokens. Follow arrows from left to right. Branches with the same parent
+are independent. The percentages are final greedy SQL accuracy.
+
+```mermaid
+flowchart LR
+    subgraph Native["Our 50M model"]
+        S["After 8M supervised tokens<br/>61.06%"]
+        S -->|Verified answers| CE["Cross-entropy<br/>63.38%"]
+        S -->|Same verified answers| KL["Reference-conditioned KL<br/>57.46%"]
+        S -->|Fresh answers| W["Pruned-schema KL<br/>60.31%"]
+    end
+    subgraph Qwen["Qwen 0.5B student with a frozen 7B teacher"]
+        Q["Original Instruct<br/>68.96%"] -->|Fixed answers| F["Forward KL<br/>83.73%"]
+        F -->|Fresh answers| A["Forward KL<br/>87.32%"]
+        F -->|Fresh answers| B["Reverse KL<br/>87.32%"]
+    end
+```
+
+For the training curves and evaluation breakdowns, see the
+[50M fixed-answer comparison](self_distillation/README.md),
+[50M fresh-answer run](on_policy_self_distillation/WideTakeaways.md)
+and [Qwen stages](qwen_off_policy_forward_kl/FullSeries.md).
+[Figure sources and reproduction](Figures.md) explains how to rebuild them offline.
+
 ## How to read the results
 
 The main score counts correct results on **3,061 held-out questions**.
@@ -22,7 +49,7 @@ pass. Agreement on one database cannot prove equivalence on every database.
 Format and reasoning length are scored separately.
 
 - **Reasoning budget** controls the answer. Low, medium and high allow
-  55, 79 and 512 reasoning tokens. The main panel contains 1,343 low,
+  55, 79 and 512 reasoning tokens, respectively. These are upper limits. The main panel contains 1,343 low,
   973 medium and 745 high prompts. Zero skips reasoning and uses a separate
   set of 576 prompts. We never add it to the main score.
 - **Training budget** counts student input tokens, including the prompt

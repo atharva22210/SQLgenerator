@@ -21,7 +21,7 @@ student receives the ordinary user prompt. Off-policy forward KL starts
 from the original student and scores saved answer prefixes. On-policy
 forward KL starts from the completed off-policy checkpoint and scores
 fresh student prefixes. Each stage uses 2M additional student input tokens
-and all four training budgets. See the [full run plan](FullSeries.md).
+and all four training budgets. See the [full run record](FullSeries.md).
 
 All scores below use the original frozen SFT fixtures and prompts,
 greedy decoding, and the shared MySQL judge. The original 576 zero-budget
@@ -55,6 +55,12 @@ On-policy rollout generation took 1 hr 12 min 12 sec of the training time.
 [Full metrics and timings](full-forward-results.json) ·
 [Original baseline](full-original-baseline.json) ·
 [Full forward evaluations](https://modal.com/apps/ansh251/main/ap-3ualLuvyV96t8vYvORzLrk)
+
+![Full Qwen training curves including the parallel reverse-KL comparison](training-loss.png)
+
+The first two panels correspond to this report. The third starts from
+the same off-policy weights as the second. Each panel has a separate
+loss scale. [How to read these curves](FullSeries.md)
 
 ## Explanation
 

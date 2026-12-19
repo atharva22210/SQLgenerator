@@ -38,8 +38,8 @@ Score the original 50M SFT checkpoint and the trained checkpoint with the
 same ordinary prompts and MySQL judge. Use the original 3,061-query
 evaluation and report the separate paired 576 zero-budget prompts. No
 updates or new generations from the student enter the frozen dataset
-during training. A same-data cross-entropy run would distinguish any
-benefit of KL from the benefit of the accepted data itself.
+during training. The matched cross-entropy run below used exactly the
+same verified answers and a different target at each answer position.
 
 ## Status
 
@@ -58,8 +58,8 @@ with the reference improves execution on held-out prompts. [Modal run](https://m
 
 ## Matched cross-entropy comparison
 
-The user approved a second full run with cross-entropy. Reuse the verified
-pass@3 dataset and the original 50M SFT checkpoint. Use the same
+The second run used cross-entropy. It reused the verified
+pass@3 dataset and the original 50M SFT checkpoint. Both runs used the same
 example order, context eligibility filter, optimizer, learning-rate
 schedule, batch size, and 2M student input-token budget as forward KL.
 The saved assistant tokens and EOS are the targets. The student receives
@@ -67,7 +67,7 @@ the ordinary prompt with no hint or reference SQL. The comparison checks
 that the two runs processed the same number of examples, updates, and
 input tokens, and that the dataset checksum agrees.
 
-Reuse the matched baseline and run only the new checkpoint on the same
+We reused the matched baseline and evaluated the new checkpoint on the same
 3,061 original queries and 576 paired zero-budget prompts. Estimated
 training and evaluation GPU cost before launch was $0.20 to $0.40 at
 [Modal list prices](https://modal.com/pricing), with CPU and memory

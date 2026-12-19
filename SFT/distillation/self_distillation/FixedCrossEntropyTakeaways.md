@@ -50,6 +50,12 @@ CPU scoring, and checkpoint preparation. The end-to-end run took 13 min 01 sec.
 [Full matched results](fixed-cross-entropy-results.json) ·
 [Modal run](https://modal.com/apps/ansh251/main/ap-WqF7VK9HhPAG7nrphPNwzH)
 
+![Training loss on the matched verified answers](training-loss.png)
+
+These are separate training objectives on the same examples. Each panel
+shows 122 updates, with a trailing ten-update mean. Compare downstream
+[execution accuracy](execution.png) to decide which target helped.
+
 ## Explanation
 
 Cross-entropy added 71 correct main-panel queries over the original SFT
@@ -68,8 +74,9 @@ in general. The scores cover one seed and one evaluation fixture per
 question. The verifier supports the SQL result on that fixture without
 certifying the explanation or query equivalence on every possible database.
 
-## Next experiment
+## Follow-up and open question
 
-A repeat seed would check how stable the cross-entropy gain is. Any later
-STaR-style or refreshed-data comparison should keep this fixed-data run
-as its baseline and report the added generation cost.
+The [second round](RoundTwoTakeaways.md) used this checkpoint to collect
+fresh verified responses. Collection stopped before training. A repeat
+seed of the original run would address a different question, namely how
+stable the first gain is.

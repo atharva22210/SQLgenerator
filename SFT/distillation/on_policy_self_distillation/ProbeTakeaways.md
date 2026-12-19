@@ -1,4 +1,4 @@
-# B · Does the student match the teacher on unseen prompts?
+# Does the student match the teacher on unseen prompts?
 
 ## Question and prediction
 
@@ -16,11 +16,11 @@ Training uses archived first attempts and validation uses greedy outputs.
 
 ## Measured results
 
-| Student | Training KL | Held-out KL | Main accuracy |
+| Student | Original training panel KL | Held-out KL | Main accuracy |
 |---|---:|---:|---:|
 | Initial SFT | 0.02378 | 0.02995 | 61.06% |
-| 250K | 0.01763 | 0.02488 | 62.20% |
-| 2M | 0.00790 | 0.02066 | 59.92% |
+| 250K screen | 0.01763 | 0.02488 | 62.20% |
+| Capped 2M | 0.00790 | 0.02066 | 59.92% |
 | Wide 2M | 0.01543 | 0.01967 | 60.31% |
 
 The training column always uses the original capped panel. Wide training may never have visited those particular IDs.
@@ -36,7 +36,7 @@ learned some teacher behavior beyond seen prompts. Better imitation still
 coincided with fewer correct queries. The teacher can favor a wrong answer,
 and small probability changes can change the entire greedy continuation.
 These measurements cannot distinguish those explanations. The decoding
-difference confounds the absolute train–validation gap. The two schedules
+difference confounds the absolute train–validation gap. The 250K and 2M schedules
 were separate runs, so these endpoints cannot locate when accuracy peaked.
 
 ## Next experiment

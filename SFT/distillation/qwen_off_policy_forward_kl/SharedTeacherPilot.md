@@ -127,12 +127,10 @@ mixture, so the original 2M comparison cannot isolate the effect of the
 teacher prompt. The 128 evaluation prompts measure transfer to held-out
 SQL questions only. There is no abstention assessment in this pilot.
 
-## Next experiment
+## Follow-up and open question
 
-Use the same ordinary student prompt and shared worked-example teacher
-prompt in the [on-policy forward and reverse KL plan](../README.md#on-policy-forward-and-reverse-kl).
-On-policy training replaces saved answer prefixes with fresh prefixes from
-the current student. The successful 250K checkpoint already follows the
-format on this pilot panel and is the proposed starting point for both
-on-policy runs. A same-start fixed-answer continuation can isolate the effect
-of changing prefix source.
+The [forward](../qwen_on_policy/ForwardPilot.md) and
+[reverse](../qwen_on_policy/ReversePilot.md) pilots both continued from
+this 250K checkpoint. The [full series](FullSeries.md) trained a new 2M
+starting checkpoint. A second fixed-answer stage would help separate the
+effect of fresh prefixes from additional training.

@@ -18,6 +18,23 @@ because the saved answers stay fixed while the student changes. The
 [on-policy experiment](../on_policy_self_distillation/README.md) instead
 samples answers as training proceeds.
 
+![Greedy execution accuracy for the 50M model on fixed answers](execution.png)
+
+The main gain came from all three reasoning budgets. Relative to SFT,
+cross-entropy added 14 low, 27 medium and 30 high matches. Zero gained 27
+on its own panel. These are net changes, so they can hide both gains and losses.
+
+## What changed during training?
+
+![Per-update training loss for fixed forward KL and verified CE](training-loss.png)
+
+The first and last ten updates averaged 0.0526 and 0.0216 nats per answer
+token for KL. For CE they averaged 0.1161 and 0.1072. The units are the
+same, but the questions differ. KL measures disagreement with the teacher
+over the vocabulary. CE measures how surprising the saved answer token is.
+A larger drop in one objective does not predict a larger SQL gain. Each
+curve uses its own scale. [Sources and plotting method](../Figures.md)
+
 ## Why three ordinary attempts?
 
 On 96 training prompts, 34 passed immediately. Among the 62 failures,
@@ -38,21 +55,20 @@ reasoning step or rule out coincidental matches on empty results.
 
 ## Starting point and training source
 
-Start from `qwen-filtered-high-token-share-8m-20261215-v1`, our existing
-50M SFT checkpoint that already knows the tags. Use existing SQL **training**
-questions, schemas, populated MySQL fixtures, and the original reference
-SQL joined by source ID. The SQL reference for scoring comes from the
-benchmark fixture, even when a Qwen answer was used as an SFT target. Reuse the
-[read-only MySQL result judge](../../../pretraining_experiments/mysql_sft_pilot/judge.py#L30).
-Check that each reference runs before using its fixture. Record fixture and
-reference failures separately.
+The generator was `qwen-filtered-high-token-share-8m-20261215-v1`,
+our 50M model after supervised fine-tuning. The name refers to its
+training data. The checkpoint itself uses our custom architecture.
 
-Keep the ordinary student input: thinking budget, schema, and question.
-Use all four budgets. At zero require a budget marker and a SQL block.
-At low, medium, and high require the budget marker, a nonempty thinking
-block, and a SQL block. Apply the existing maximum thinking lengths of
-55, 79, and 512 student tokens. Use the existing evaluation sets as held-out
-data. This SQL dataset does not verify abstentions.
+The [collector](fixed_run.py) joined SQL training questions to populated
+MySQL databases and reference queries by source ID. The [verifier](pilot.py)
+used the benchmark reference even if a Qwen answer had served as the
+supervised target. References stayed out of ordinary prompts. The KL
+teacher alone received the reference during optimization.
+
+For zero, an accepted answer needed a budget marker and SQL block.
+Low, medium and high also required a nonempty thinking block of at most
+55, 79 or 512 tokens respectively. All budgets required a matching query
+result. Abstention behavior was outside this evaluation.
 
 ## Appendix · historical hint pilot only
 

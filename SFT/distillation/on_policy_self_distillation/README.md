@@ -117,20 +117,14 @@ bottleneck. The verified-token gain shows the student can learn more with
 different supervision. One seed and three hint designs cannot establish a
 capacity ceiling. We also lack a full-panel teacher comparison.
 
-**Proposed next test, unrun.** First group the execution errors by MySQL
-message. Then take a fixed training sample and generate three independent
-answers per ordinary prompt. Measure first-try success, success within
-three tries and the fraction with both a passing and failing answer.
-Check empty-result matches separately. Use this as a low-cost screen
-before another training run.
+Two questions remain open. Which database errors caused the net loss,
+and how often does the teacher solve a question the student misses on
+a representative held-out panel? The 128-prompt training pilot cannot
+provide that estimate.
 
-If retries often succeed, test **iterative verified self-training**.
-Refresh the passing answers from the current student between short rounds.
-Keep the original fixed verified cross-entropy run as the baseline, match
-the 2M input budget and record the additional generation cost. Compare
-held-out execution by budget and monitor execution failures. If retries
-rarely rescue failures, inspect the missing SQL skills before spending
-more on repeated sampling. No extra teacher API is needed.
+A separate [verified self-training follow-up](../self_distillation/RoundTwoTakeaways.md)
+used the 63.38% CE checkpoint to generate fresh answers. That study paused
+during collection. There is no second-round accuracy result.
 
 ## Rebuild the plots offline
 
@@ -207,7 +201,7 @@ teacher variants.
 ## Coverage and diagnostics
 
 - [Dataset coverage by run](CoverageTakeaways.md)
-- [A · Paired SQL regressions](RegressionTakeaways.md)
-- [B · Fixed-prefix training and validation KL](ProbeTakeaways.md)
-- [C · Wider training pool](WideTakeaways.md)
+- [Paired SQL regressions](RegressionTakeaways.md)
+- [Fixed-prefix training and validation KL](ProbeTakeaways.md)
+- [Wider training pool](WideTakeaways.md)
 - [A10 and H100 throughput and cost](BenchmarkTakeaways.md)

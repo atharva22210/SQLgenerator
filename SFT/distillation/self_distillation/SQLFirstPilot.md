@@ -55,7 +55,12 @@ and applying the verifier is also a useful control.
 [SQL-PaLM](https://arxiv.org/abs/2306.00739) uses execution feedback
 as a selection idea for text-to-SQL, with its own evaluation setup.
 
-## Decision for the next check
+## Decision and follow-up
+
+The [ordinary retry pilot](PlainPass3Pilot.md) followed the decision
+below. The full dataset used ordinary draws, with no repair text.
+
+### Original decision
 
 Use an ordinary second draw as the default retry in the next dataset
 check. Keep SQL-first as a candidate fallback for the budgets where it

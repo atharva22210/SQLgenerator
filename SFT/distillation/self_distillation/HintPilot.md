@@ -1,4 +1,8 @@
-# Fixed-dataset hint pilot record
+# Could feedback repair a failed SQL answer?
+
+This collection pilot tested whether a hint could rescue first-attempt
+failures. The subsequent [matched retry comparison](SQLFirstPilot.md)
+reused the same failures to measure how much a second draw alone helped.
 
 The frozen 50M SFT checkpoint sampled one answer each for 96 SQL training
 prompts. There were 24 prompts in each budget and 96 distinct source

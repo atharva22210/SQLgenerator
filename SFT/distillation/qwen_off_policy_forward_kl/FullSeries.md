@@ -1,8 +1,22 @@
 # Full Qwen distillation comparison
 
-Complete 2M additional student input tokens per stage and evaluate all
-checkpoints on the original SFT panel before starting the 50M self-distillation
-pilot.
+The 0.5B Qwen student learned from a frozen 7B Qwen teacher. Both use
+the same token IDs, so their next-token probabilities can be compared
+directly. First we trained the student on saved answers. We then copied
+that checkpoint into two independent runs to test the direction of KL.
+
+**What changed?** The original model solved 2,111 of 3,061 questions.
+The first stage raised that to 2,563. Both continuations reached 2,673.
+The tie hides different results by reasoning budget.
+
+![Greedy SQL accuracy by Qwen checkpoint and budget](execution.png)
+
+The main bar combines low, medium and high according to their question
+counts. Zero uses a separate panel. SQL can be extracted from an answer
+that lacks the requested tags, so a model can execute correct SQL while
+failing the format check.
+
+## Checkpoint lineage
 
 | Stage | Starting student | Answer prefixes | Loss |
 |---|---|---|---|
@@ -10,7 +24,7 @@ pilot.
 | On-policy forward KL | Completed 2M off-policy checkpoint | Fresh answers from the current student | Forward KL |
 | On-policy reverse KL | Same completed 2M off-policy checkpoint | Fresh answers from the current student | Reverse KL |
 
-Use all four SQL budgets in a round-robin example sampler. The 7B teacher is
+The sampler cycled through all four SQL budgets. The 7B teacher is
 frozen and gets the [same shared format prompt](teacher_prompt.py) as the
 pilots. The student gets the ordinary user prompt throughout. The two
 on-policy runs are independent and use the same sampling settings. Comparing
@@ -18,16 +32,35 @@ either on-policy result with the original baseline shows the combined two
 training stages. An equal-budget off-policy continuation from the same
 initializer would isolate the effect of changing the source of prefixes.
 
+## What the optimizer saw
+
+![Training KL for the three full stages](training-loss.png)
+
+Each panel starts its token counter at zero. Each thin line shows 242
+updates. The darker line averages the latest ten. Read each vertical scale
+separately. Fixed prefixes come from saved answers. Fresh prefixes include
+the student’s own errors and change as training proceeds.
+
+- On fixed answers, forward KL fell from 0.4280 to 0.0798 nats per answer
+  token, comparing the first and last ten updates.
+- With fresh answers, forward KL went from 0.2547 to 0.1334. The teacher
+  weights the possible next tokens in this loss.
+- Reverse KL went from 0.1922 to 0.1187. Here the student weights those
+  possibilities. Its smaller final value cannot establish superior accuracy.
+
+Both directions use the same already-written student tokens. Choosing
+who generates the prefix and choosing the KL direction are separate decisions.
+The two fresh-answer runs used about 72 and 59 minutes respectively just
+for generation. [History sources](../Figures.md) · [Timing comparison](../qwen_on_policy/FullReverseTakeaways.md)
+
 ## Full evaluation
 
-Use the archived SFT prompt and fixture files in
+We used the archived SFT prompt and fixture files in
 `/vol/sft/evaluations/qwen-c200-zero-8m-val-576-v2`. The main SQL set comprises
 1,343 low, 973 medium, and 745 high prompts, for 3,061 total. The 576 paired
-zero-budget prompts are reported separately. Preserve each archived prompt,
-reference SQL, fixture, and reasoning cap. Score the original Qwen 0.5B
-Instruct baseline and all three trained checkpoints with the same ordinary
-prompt, greedy settings, and MySQL judge. Report SQL accuracy, format
-adherence, and reasoning-length adherence by budget.
+zero-budget prompts are reported separately. We kept each archived
+prompt, reference SQL, fixture and reasoning cap fixed across checkpoints.
+The same greedy decoder settings and MySQL judge produced the results below.
 
 ## Status
 

@@ -30,5 +30,5 @@ tokens/s including training overhead, illustrating the sampling variability.
 
 ## Next experiment
 
-Keep A10 for the ongoing comparison. Before paying for a larger GPU,
+The [wider run](WideTakeaways.md) used the A10. Before paying for a larger GPU,
 benchmark length-bucketed decoding on the same prompts and fixed lengths.

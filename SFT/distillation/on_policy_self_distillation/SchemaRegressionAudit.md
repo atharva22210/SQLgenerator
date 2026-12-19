@@ -79,7 +79,14 @@ scores of observed IDs only. It cannot reveal how probability was
 redistributed across alternatives or verify whether a valid continuation is
 still likely after a mistake.
 
-## Next experiment
+## What the follow-up verified
+
+The [fixture audit](ContinuationTakeaways.md) reran the reference query
+on each of the 80 changed schemas. All results matched, including the
+five edited regressions. That rules out a changed reference result on
+those fixtures. Pruning can still remove context the model finds useful.
+
+## Open experiments
 
 Compare full schema, table-only pruning, and column pruning on fresh paired
 samples. Table-only pruning would leave the schema intact for all five

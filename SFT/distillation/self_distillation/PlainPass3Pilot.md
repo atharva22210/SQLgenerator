@@ -19,5 +19,9 @@ coverage by 5.2 percentage points. Its gains came mostly from high in this
 sample. Medium had no extra successes in 14 retries. These are pilot counts
 and do not establish the rates for the larger corpus.
 
+The [full collection](FixedForwardTakeaways.md) kept this rule.
+Here pass@3 means the cumulative number with at least one accepted answer
+in at most three attempts. Only first-time successes count as additions.
+
 [Machine-readable counts](plain-pass3-summary.json) ·
 [Modal run](https://modal.com/apps/ansh251/main/ap-YrdLGQKWsm80NDAcphQhgu)

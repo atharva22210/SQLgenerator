@@ -65,10 +65,10 @@ from the training pool and measures privileged inference on those examples.
 A match on one fixture is weaker than semantic equivalence, especially for
 empty or all-NULL results.
 
-## Next experiment
+## Follow-up and open question
 
-Carry schema pruning forward to a paired continuation check on ordinary
-student prefixes where pruning changes the schema. Also test a second
-training-only panel or more decoding seeds to see whether its small execution
-gain repeats. The [shared-prefix results](PrefixTakeaways.md) explain why
-schema pruning is the candidate worth checking first.
+The [shared-prefix check](PrefixTakeaways.md) measured how often
+the teacher favored the student's actual tokens. The [continuation test](ContinuationTakeaways.md)
+then let it write a different ending. Neither established a reliable
+recovery advantage. More seeds could test whether the small fresh-answer
+gain repeats.

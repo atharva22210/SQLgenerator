@@ -1,4 +1,4 @@
-# A · Which answers changed?
+# Which answers changed after training on 1,024 prompts?
 
 ## Question and prediction
 
@@ -40,9 +40,10 @@ Structural changes overlap and can include aliases. Parsing failed for
 give little reason to target that component alone. A changed expression
 does not identify the first mistaken token.
 
-## Next experiment
+## Follow-up and open question
 
-Use low-budget execution failures and runnable wrong results as separate
-checks for the wider run. If failures persist, inspect database errors for
-invalid names before changing schema hints. If runnable errors dominate,
-compare verified-answer training against pure KL on matched questions.
+In the [wider run](WideTakeaways.md), the low-budget deficit shrank
+from 33 to five matches. High moved from six above SFT to sixteen below.
+Across the main panel, newly failing executions outweighed repaired
+execution failures by 39. Grouping MySQL error messages would help
+distinguish invalid identifiers from syntax problems.

@@ -1,4 +1,7 @@
-# Off-policy forward KL with Qwen Coder
+# Early Qwen forward KL experiment on three budget groups
+
+This historical screen used 1,728 SQL prompts across zero, low and high.
+For the four-budget study, start with the [full comparison](FullSeries.md).
 
 ## Question
 
@@ -131,9 +134,10 @@ gain.
 
 ## Next experiment
 
-The next planned distillation run changes only the response prefix source to
-current-student rollouts while keeping forward KL. A separate controlled
-supervised run can test whether hard targets teach the required formatting.
+This early run improved SQL execution but never learned the required tags.
+The teacher checks below led to a [shared instruction pilot](SharedTeacherPilot.md).
+The later [full series](FullSeries.md) also changed the sampler and evaluation
+panel. Its percentages cannot be compared directly with this earlier screen.
 
 ## Follow-up teacher prompt check
 

@@ -107,9 +107,9 @@ leaves open whether pruning contributed more than another form of
 continued training. This experiment tests one pruning rule and one loss
 direction. Fixture agreement is weaker than equivalence on all data.
 
-## Next experiment
+## Follow-up and open question
 
-Repeat the screen across seeds before enlarging the token budget. For
-the pruning comparison, match the initialization, prompt pool, rollout
-settings, and token budget against a table-only teacher. This would test
-whether removing columns contributes to the observed improvement.
+The [2M comparison](FullForwardKLTakeaways.md) restarted from SFT
+and kept the 1,024-question pool. The [wider run](WideTakeaways.md)
+removed that cap. Neither repeated the short run’s gain. A repeat of the
+250K schedule across seeds would test its stability.

@@ -1,4 +1,9 @@
-# Off-policy GOLD with the custom 50M student
+# Historical diagnosis of cross-tokenizer GOLD with the 50M student
+
+This experiment tested a way to align models that split text into different
+tokens. A formatting failure prevented all queries from running correctly.
+Its evaluation used 576 questions per budget for zero, low and high. Keep
+these measurements separate from the later [3,061-question comparison](../README.md).
 
 ## Question
 
@@ -99,6 +104,6 @@ representative cases and mapped 24,996 shared entries including EOS.
 
 ## Next experiment
 
-Use the [shared-tokenizer Qwen pair and 50M verified-rollout plan](../README.md).
+Use the [shared-tokenizer Qwen and 50M experiment guide](../README.md).
 The Qwen pair lets us change prefix source and KL direction independently.
 The 50M experiments compare predictions within our existing tokenizer.

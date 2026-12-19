@@ -55,6 +55,12 @@ GPU memory.
 [Full data, training, and evaluation metrics](fixed-forward-full-comparison.json) ·
 [Modal run](https://modal.com/apps/ansh251/main/ap-ogzcnXYVyqgC3dTbAbZKSU)
 
+![Training loss on the matched verified answers](training-loss.png)
+
+These are separate training objectives on the same examples. Each panel
+shows 122 updates, with a trailing ten-update mean. Compare downstream
+[execution accuracy](execution.png) to decide which target helped.
+
 ## Explanation
 
 Main-panel SQL accuracy fell from 61.06% to 57.46%. The model lost 344

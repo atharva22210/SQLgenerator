@@ -89,8 +89,10 @@ the existing 3,061-query SFT evaluation for the three checkpoints once all
 are ready. The pilot is an early check, and the original evaluation is
 required for the full comparison.
 
-## Next experiment
+## Follow-up and open question
 
-Compare with on-policy reverse KL from the same starting checkpoint and
-rollout settings. Then evaluate all three checkpoints on the original
-3,061-query SFT panel once the user requests the full comparison.
+The [full comparison](FullReverseTakeaways.md) used a fresh 2M
+off-policy initializer for both directions. It evaluated 3,061 main
+questions and 576 separate zero-budget prompts. The 128 prompts here
+were a development check. Repeating the full comparison across seeds
+would test whether the observed budget differences persist.

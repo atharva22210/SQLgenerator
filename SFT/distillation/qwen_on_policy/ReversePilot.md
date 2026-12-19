@@ -83,8 +83,10 @@ stages. The forward and reverse checkpoints can be compared directly here
 because they start from the same off-policy checkpoint and use the same
 rollout settings.
 
-## Next experiment
+## Follow-up and open question
 
-Once the user requests the full comparison, score the off-policy, on-policy
-forward KL, and on-policy reverse KL checkpoints on the existing
-3,061-query SFT panel. Keep the existing paired zero evaluation separate.
+The [full comparison](FullReverseTakeaways.md) used a fresh 2M
+off-policy initializer for both directions. It evaluated 3,061 main
+questions and 576 separate zero-budget prompts. The 128 prompts here
+were a development check. Repeating the full comparison across seeds
+would test whether the observed budget differences persist.

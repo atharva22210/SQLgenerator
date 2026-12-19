@@ -18,18 +18,11 @@ samplers and checks recorded budget counts where available.
 
 | Training run | Draws including repeats | Distinct SQL questions |
 |---|---:|---:|
-| Original Qwen off-policy 2M | 6,304 including 81 abstentions | 6,093 |
-| GOLD D2 2M | 8,964 including 105 abstentions | 8,612 |
-| Qwen common teacher off-policy 250K | 1,293 | 1,283 |
-| Qwen on-policy forward 250K | 1,480 | 1,465 |
-| Qwen on-policy reverse 250K | 1,615 | 1,599 |
 | Qwen common teacher off-policy 2M | 10,356 | 9,824 |
 | Qwen on-policy forward 2M | 12,304 | 11,548 |
 | Qwen on-policy reverse 2M | 12,848 | 12,029 |
 | Verified cross-entropy 2M | 12,068 | 12,068 |
 | Verified fixed forward KL 2M | 12,068 | 12,068 |
-| Pruned on-policy forward KL 250K | 1,408 | 1,024 |
-| Pruned on-policy forward KL 2M | 11,008 | 1,024 |
 | Wider pruned on-policy forward KL 2M | 10,944 | 10,944 |
 
 The [pass@3 collector](../self_distillation/FixedForwardTakeaways.md)
@@ -48,6 +41,22 @@ The Qwen four-budget sampler could draw from the full pool. Its token limit
 still restricted coverage. Counts are per stage, so adding rows would
 double-count questions shared across stages. Smoke tests and hint evaluations
 are separate from training runs.
+
+## Historical checks and restricted pools
+
+The early Qwen run and GOLD used different data mixtures. The 250K
+screens used smaller token budgets. The first 2M pruned run retained
+the pilot cap. These counts explain coverage only.
+
+| Historical run | Draws including repeats | Distinct SQL questions |
+|---|---:|---:|
+| Original Qwen off-policy 2M | 6,304 including 81 abstentions | 6,093 |
+| GOLD D2 2M | 8,964 including 105 abstentions | 8,612 |
+| Qwen common teacher off-policy 250K | 1,293 | 1,283 |
+| Qwen on-policy forward 250K | 1,480 | 1,465 |
+| Qwen on-policy reverse 250K | 1,615 | 1,599 |
+| Pruned on-policy forward KL 250K | 1,408 | 1,024 |
+| Pruned on-policy forward KL 2M | 11,008 | 1,024 |
 
 The [original Qwen replay](https://modal.com/apps/ansh251/main/ap-LFJM9T0ybiJZEcXYFu4mqo) reproduced the logged 2,000,016 tokens. The tokenizer emitted a regex warning. The count is reconstructed from sampler order, without an example-level training log.
 

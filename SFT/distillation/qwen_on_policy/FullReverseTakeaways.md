@@ -47,6 +47,11 @@ on the L4 took 2 min 57 sec. Forward KL took 1 hr 41 min 35 sec to train,
 including 1 hr 12 min 12 sec of rollout generation.
 [Full metrics and timings](../qwen_off_policy_forward_kl/full-series-results.json)
 
+![Qwen execution accuracy across the full series](../qwen_off_policy_forward_kl/execution.png)
+
+Read the green and orange bars as a matched comparison. The blue bar
+is their shared starting point. [Training histories](../qwen_off_policy_forward_kl/FullSeries.md)
+
 ## Explanation
 
 On the main panel the two on-policy checkpoints tied at 87.32% SQL execution.
@@ -63,8 +68,9 @@ main panel. This is a one-seed comparison on the established fixture set.
 A same-start fixed-prefix continuation would be needed to isolate the
 effect of adding on-policy training versus adding more training.
 
-## Next experiment
+## Follow-up and open question
 
-The three full Qwen evaluations are complete. The separate 50M
-[self-distillation dataset pilot](../self_distillation/README.md) can
-follow. It does not form part of the three Qwen results above.
+The tie leaves open whether either direction has a stable advantage by
+budget. A matched repeat across seeds would test that. The subsequent
+[50M self-training study](../self_distillation/README.md) starts from
+a different student and answers a separate question.

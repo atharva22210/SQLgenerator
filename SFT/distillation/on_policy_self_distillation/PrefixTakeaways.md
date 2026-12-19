@@ -74,11 +74,10 @@ the decision that caused a failed query or establish the quality of a
 different continuation. A matching query can have valid alternatives.
 Longer rollouts contribute more tokens to the aggregate.
 
-## Next experiment
+## Follow-up and open question
 
-Compare schema pruning and the ordinary context on continuations from the
-same student prefixes. An initial comparison can branch at the SQL opening
-tag and, separately, after a short SQL prefix. Verify the completed queries
-and track empty or all-NULL matches separately. This tests whether the
-hint's disagreement translates into more successful continuations before
-training with its distributions.
+The [continuation test](ContinuationTakeaways.md) kept the first 25%,
+50% or 75% of the student’s SQL. At the earliest cut the full schema
+solved three of twelve prefixes at least once, compared with one for
+pruning. The cuts do not identify the first incorrect token. An earlier
+cut at the opening SQL tag remains untested.

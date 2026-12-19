@@ -1,4 +1,8 @@
-# Two-million-token on-policy forward KL
+# Historical 2M forward KL run with a restricted training pool
+
+The pilot cap of 256 questions per budget carried into this run. Use the
+[wider run](WideTakeaways.md) for the full-pool sampling comparison.
+This record explains why we investigated repeated prompts.
 
 ## Question
 
@@ -114,21 +118,13 @@ The comparison with the original checkpoint measures the effect of the
 training recipe as a whole. Fixture agreement measures behavior on the
 held-out data.
 
-## Next experiment
+## Follow-up and open question
 
-First compare the saved low-budget outputs across the three checkpoints.
-Count losses by SQL execution error, wrong result and invalid format.
-Inspect which filters, joins or aggregations changed in the lost queries.
-This requires no additional training.
+The [paired audit](RegressionTakeaways.md) attributed 33 of 35 net
+losses to low-budget prompts. The [coverage audit](CoverageTakeaways.md)
+found 11,008 draws from just 1,024 questions. The [wider run](WideTakeaways.md)
+regained 12 matches, leaving it 23 below SFT. The [fixed-prefix probe](ProbeTakeaways.md)
+found lower held-out KL in both 2M runs.
 
-Then test the prompt cap alone. Repeat the 2M schedule with a larger
-pool of changed-schema training questions, holding budget mix, batch size,
-teacher, sampling and optimizer fixed. Evaluate both pool sizes at matched
-token counts along the same schedule, including 250K, 500K, 1M and 2M.
-Track greedy SQL accuracy and KL on fixed unseen prefixes alongside
-training KL. A growing train-to-unseen KL gap that shrinks with the larger
-pool would support the repetition hypothesis. If unseen KL also falls
-while SQL worsens, inspect the teacher's probabilities on verified SQL
-before investing in further imitation.
-
-See the [coverage audit](CoverageTakeaways.md), [paired SQL changes](RegressionTakeaways.md), [held-out KL](ProbeTakeaways.md) and [wider run](WideTakeaways.md).
+Only endpoints were available. Matched evaluations at intermediate
+checkpoints would be needed to tell when accuracy changed.

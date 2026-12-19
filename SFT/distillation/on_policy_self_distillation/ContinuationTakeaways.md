@@ -88,7 +88,11 @@ a prefix share the same underlying task, so they are not independent
 questions. Fixture equality is a weaker standard than equivalence across
 different datasets.
 
-## Next experiment
+## Follow-up and open question
+
+The [250K training screen](ForwardKLTakeaways.md) tested whether the
+pruned teacher could improve a student despite the limited recovery seen
+here. That training experiment did not identify the first wrong token.
 
 If the next question is whether a teacher hint helps before the student
 commits to a SQL structure, compare full schema, table-only pruning, and
