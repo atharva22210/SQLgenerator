@@ -34,8 +34,8 @@ answers came from a separate SQL-only generation pass and were saved with
 At evaluation, the nonzero budgets have a **maximum** of 55, 79, or 512
 tokens, respectively. For example, medium can pass with fewer than 56
 reasoning tokens if the thinking block is nonempty.
-[Original generation prompt](../../../pretraining_experiments/qwen_sql_teacher/core.py:81) ·
-[Export verification](../../../pretraining_experiments/qwen_sql_teacher/export.py:85)
+[Original generation prompt](../../../pretraining_experiments/qwen_sql_teacher/core.py#L81) ·
+[Export verification](../../../pretraining_experiments/qwen_sql_teacher/export.py#L85)
 
 ### What we tried before the shared prompt
 

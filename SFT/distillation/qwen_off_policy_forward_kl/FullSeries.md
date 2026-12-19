@@ -39,7 +39,7 @@ student baseline also completed on the same prompts and fixtures.
 - [Full results, checkpoint paths, and timings](full-series-results.json)
 - [Modal run](https://modal.com/apps/ansh251/main/ap-ODzO5616CSyV1jCz9aemIf)
 
-The 50M self-distillation pilot has not started.
+The subsequent [50M experiments](../self_distillation/README.md) used a separate model and training recipe.
 
 ## Pilot records
 
@@ -47,5 +47,4 @@ The 50M self-distillation pilot has not started.
 - [On-policy forward KL](../qwen_on_policy/ForwardPilot.md)
 - [On-policy reverse KL](../qwen_on_policy/ReversePilot.md)
 
-These are small checks of the training and evaluation path. The full results
-will get separate takeaways once the 2M runs and evaluations finish.
+These are small checks of the training and evaluation path. The completed full runs are linked above.

@@ -226,4 +226,4 @@ mass and do not establish whole-dataset alignment coverage.
 Approximate
 cross-tokenizer matching and inherited teacher errors remain limitations; old
 replay now relies on teacher probabilities rather than gold-label CE.
-The next step is the paired 2M quality comparison before any training extension.
+The [completed evaluation](Takeaways.md) found a failure at the budget tag. We stopped this approach.

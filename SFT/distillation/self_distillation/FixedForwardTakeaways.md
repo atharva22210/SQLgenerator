@@ -114,6 +114,4 @@ each reasoning statement. Results cover one seed.
 
 ## Next experiment
 
-A matched cross-entropy continuation from the same checkpoint on the
-same accepted answers would separate the dataset effect from the
-reference-conditioned forward-KL objective.
+The [matched cross-entropy run](FixedCrossEntropyTakeaways.md) started from the same SFT weights and solved 181 more questions than this KL run. Both runs used the same verified answers.

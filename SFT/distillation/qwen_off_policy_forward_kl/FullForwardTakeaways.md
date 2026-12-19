@@ -74,5 +74,4 @@ training seed and one fixture set limit generalization claims.
 
 ## Next experiment
 
-Finish full evaluation of reverse KL from the same off-policy initializer
-and compare it directly with on-policy forward KL.
+The [reverse KL comparison](../qwen_on_policy/FullReverseTakeaways.md) tied forward KL at 2,673 matches. A second fixed-answer stage would help isolate the effect of fresh prefixes.
