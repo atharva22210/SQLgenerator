@@ -1,0 +1,33 @@
+{
+  "label": "text-reverse-c-20261219-v1-smoke",
+  "modal_url": "https://modal.com/apps/ansh251/main/ap-exUhPzGLV3ABGNnkru5N1c",
+  "direction": "reverse",
+  "mode": "C",
+  "gpu": "L40S",
+  "updates_requested": 2,
+  "num_paths": 3,
+  "beam_width": 16,
+  "optimizer": "AdamW",
+  "peak_learning_rate": 2e-05,
+  "billing_access": "CPU preparation and GPU teacher load succeeded",
+  "initial_free_generation_probes": {
+    "n": 4,
+    "completed": 4,
+    "format_adherent": 4,
+    "length_adherent": 4,
+    "budgets": [
+      "zero",
+      "medium",
+      "low",
+      "medium"
+    ]
+  },
+  "status": "completed: 2 updates, 1682 source input tokens, all 8 sampled responses scorable",
+  "main_100_update_run_started": true,
+  "final_free_generation_probes": {
+    "n": 4,
+    "completed": 4,
+    "format_adherent": 4,
+    "length_adherent": 4
+  }
+}

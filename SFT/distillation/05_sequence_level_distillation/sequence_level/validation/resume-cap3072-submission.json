@@ -1,0 +1,12 @@
+{
+  "label": "text-reverse-single-high35-2m-cap3072-20261220-v1",
+  "modal_url": "https://modal.com/apps/ansh251/main/ap-qZjsiDg8vtKHArMJUhC2v8",
+  "resume_from": "text-reverse-single-high35-2m-cap1536-20261220-v1",
+  "resume_from_update": 202,
+  "resume_from_tokens": 226204,
+  "max_new_tokens": 3072,
+  "review_stop_tokens": 250000,
+  "total_schedule_tokens": 2000000,
+  "status": "submitted; output-cap-only checkpoint continuation",
+  "context_limit": 4096
+}

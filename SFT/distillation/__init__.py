@@ -9,5 +9,6 @@ for _chapter in (
     "02_qwen_distillation",
     "03_off_policy_self_distillation",
     "04_on_policy_self_distillation",
+    "05_sequence_level_distillation",
 ):
     __path__.append(str(Path(__file__).parent / _chapter))

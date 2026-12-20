@@ -1,0 +1,15 @@
+{
+  "label": "text-reverse-c-20261219-v1",
+  "direction": "reverse",
+  "mode": "C",
+  "updates_requested": 100,
+  "learning_rate": 2e-05,
+  "num_paths": 3,
+  "beam_width": 16,
+  "gpu": "L40S",
+  "modal_url": "https://modal.com/apps/ansh251/main/ap-U703J9EZldVvygJz2xoh5U",
+  "status": "stopped by user request: remove tokenization beams",
+  "smoke_evidence": "reverse-smoke-results.json",
+  "initializer": "original mixed-budget SFT; independent of smoke weights",
+  "estimated_training_hours_from_two_smoke_updates": 6.25
+}

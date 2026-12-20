@@ -1,0 +1,200 @@
+{
+  "first_update_eos_terms": [
+    {
+      "closing_think": [
+        {
+          "p_end_think": 0.5298081636428833,
+          "d_loss_d_end_think_logit": 5.945059866202769
+        }
+      ],
+      "id": "qwen:train:high:20556",
+      "kind": "sql",
+      "budget": "high",
+      "reward": -50.57561111450195,
+      "sample_tokens": 189,
+      "p_eos": 0.9999960660934448,
+      "d_loss_d_eos_logit": 4.973993202384008e-05
+    },
+    {
+      "closing_think": [
+        {
+          "p_end_think": 0.9985114932060242,
+          "d_loss_d_end_think_logit": 0.16660938498472433
+        }
+      ],
+      "id": "abstention:train:medium:48921",
+      "kind": "abstention",
+      "budget": "medium",
+      "reward": -447.7222023010254,
+      "sample_tokens": 172,
+      "p_eos": 0.999824583530426,
+      "d_loss_d_eos_logit": 0.01963446201938268
+    },
+    {
+      "closing_think": [
+        {
+          "p_end_think": 0.9996989965438843,
+          "d_loss_d_end_think_logit": 0.0009009566207751618
+        }
+      ],
+      "id": "qwen:train:low:73949",
+      "kind": "sql",
+      "budget": "low",
+      "reward": -11.972707986831665,
+      "sample_tokens": 65,
+      "p_eos": 0.9999958276748657,
+      "d_loss_d_eos_logit": 1.2488507614705213e-05
+    },
+    {
+      "closing_think": [
+        {
+          "p_end_think": 0.9998340606689453,
+          "d_loss_d_end_think_logit": 0.0026773986237458303
+        }
+      ],
+      "id": "qwen:train:medium:12969",
+      "kind": "sql",
+      "budget": "medium",
+      "reward": -64.53921699523926,
+      "sample_tokens": 124,
+      "p_eos": 0.9999963045120239,
+      "d_loss_d_eos_logit": 5.962597509778789e-05
+    }
+  ],
+  "initial": [
+    {
+      "id": "qwen:train:high:20556",
+      "kind": "sql",
+      "budget": "high",
+      "reference_nll_per_token": 0.3060370087623596,
+      "marker_probabilities": {
+        "end_think": [
+          0.8243424296379089
+        ],
+        "end_sql": [
+          0.9999979734420776
+        ],
+        "EOS": [
+          0.9999966621398926
+        ]
+      }
+    },
+    {
+      "id": "abstention:train:medium:48921",
+      "kind": "abstention",
+      "budget": "medium",
+      "reference_nll_per_token": 0.12171975523233414,
+      "marker_probabilities": {
+        "end_think": [
+          0.9985130429267883
+        ],
+        "end_sql": [],
+        "EOS": [
+          0.9996600151062012
+        ]
+      }
+    },
+    {
+      "id": "qwen:train:low:73949",
+      "kind": "sql",
+      "budget": "low",
+      "reference_nll_per_token": 0.28414279222488403,
+      "marker_probabilities": {
+        "end_think": [
+          0.9996389150619507
+        ],
+        "end_sql": [
+          0.9999997615814209
+        ],
+        "EOS": [
+          0.9999958276748657
+        ]
+      }
+    },
+    {
+      "id": "qwen:train:medium:12969",
+      "kind": "sql",
+      "budget": "medium",
+      "reference_nll_per_token": 0.05892447009682655,
+      "marker_probabilities": {
+        "end_think": [
+          0.9825294017791748
+        ],
+        "end_sql": [
+          0.9999628067016602
+        ],
+        "EOS": [
+          0.9999939203262329
+        ]
+      }
+    }
+  ],
+  "trained": [
+    {
+      "id": "qwen:train:high:20556",
+      "kind": "sql",
+      "budget": "high",
+      "reference_nll_per_token": 0.547290563583374,
+      "marker_probabilities": {
+        "end_think": [
+          0.005614896770566702
+        ],
+        "end_sql": [
+          0.999970555305481
+        ],
+        "EOS": [
+          0.9999803304672241
+        ]
+      }
+    },
+    {
+      "id": "abstention:train:medium:48921",
+      "kind": "abstention",
+      "budget": "medium",
+      "reference_nll_per_token": 0.2845078110694885,
+      "marker_probabilities": {
+        "end_think": [
+          0.9861682057380676
+        ],
+        "end_sql": [],
+        "EOS": [
+          0.9991577863693237
+        ]
+      }
+    },
+    {
+      "id": "qwen:train:low:73949",
+      "kind": "sql",
+      "budget": "low",
+      "reference_nll_per_token": 0.42955482006073,
+      "marker_probabilities": {
+        "end_think": [
+          0.9854928851127625
+        ],
+        "end_sql": [
+          0.9999954700469971
+        ],
+        "EOS": [
+          0.9999871253967285
+        ]
+      }
+    },
+    {
+      "id": "qwen:train:medium:12969",
+      "kind": "sql",
+      "budget": "medium",
+      "reference_nll_per_token": 0.2900018095970154,
+      "marker_probabilities": {
+        "end_think": [
+          0.037067778408527374
+        ],
+        "end_sql": [
+          0.9989138841629028
+        ],
+        "EOS": [
+          0.9999834299087524
+        ]
+      }
+    }
+  ]
+}

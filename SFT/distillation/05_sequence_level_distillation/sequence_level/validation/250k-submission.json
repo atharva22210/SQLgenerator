@@ -1,0 +1,32 @@
+{
+  "label": "text-reverse-single-high35-2m-20261219-v1",
+  "modal_url": "https://modal.com/apps/ansh251/main/ap-FPr0ZII493zOf3rQO840Ml",
+  "gpu": "L40S",
+  "direction": "reverse",
+  "mode": "A",
+  "beam_search": false,
+  "peak_lr": 2e-05,
+  "full_schedule_tokens": 2000000,
+  "warmup_tokens": 60000,
+  "review_stop_tokens": 250000,
+  "sql_prompt_shares": {
+    "zero": 0.15,
+    "low": 0.25,
+    "medium": 0.25,
+    "high": 0.35
+  },
+  "abstention_prompt_share": 0.05,
+  "automatic_evaluation": true,
+  "pass_at_4": true,
+  "status": "running; first 4 optimizer updates verified",
+  "validation": {
+    "repository_tests_run": 364,
+    "skipped": 1
+  },
+  "verified_progress": {
+    "updates": 4,
+    "student_input_tokens": 3212,
+    "learning_rate": 1.0706666666666668e-06,
+    "warmup_schedule_verified": true
+  }
+}

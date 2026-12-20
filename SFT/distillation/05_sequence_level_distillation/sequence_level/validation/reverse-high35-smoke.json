@@ -1,0 +1,176 @@
+{
+  "generation-initial.json": [
+    {
+      "id": "qwen:train:high:20556",
+      "kind": "sql",
+      "budget": "high",
+      "format_adherent": true,
+      "length_adherent": true,
+      "truncated": false
+    },
+    {
+      "id": "abstention:train:medium:48921",
+      "kind": "abstention",
+      "budget": "medium",
+      "format_adherent": true,
+      "length_adherent": true,
+      "truncated": false
+    },
+    {
+      "id": "qwen:train:low:73949",
+      "kind": "sql",
+      "budget": "low",
+      "format_adherent": true,
+      "length_adherent": true,
+      "truncated": false
+    },
+    {
+      "id": "qwen:train:medium:12969",
+      "kind": "sql",
+      "budget": "medium",
+      "format_adherent": true,
+      "length_adherent": true,
+      "truncated": false
+    }
+  ],
+  "generation-final.json": [
+    {
+      "id": "qwen:train:high:20556",
+      "kind": "sql",
+      "budget": "high",
+      "format_adherent": true,
+      "length_adherent": true,
+      "truncated": false
+    },
+    {
+      "id": "abstention:train:medium:48921",
+      "kind": "abstention",
+      "budget": "medium",
+      "format_adherent": true,
+      "length_adherent": true,
+      "truncated": false
+    },
+    {
+      "id": "qwen:train:low:73949",
+      "kind": "sql",
+      "budget": "low",
+      "format_adherent": true,
+      "length_adherent": true,
+      "truncated": false
+    },
+    {
+      "id": "qwen:train:medium:12969",
+      "kind": "sql",
+      "budget": "medium",
+      "format_adherent": true,
+      "length_adherent": true,
+      "truncated": false
+    }
+  ],
+  "history.jsonl": [
+    {
+      "updated": true,
+      "attempts": 4,
+      "accepted": 4,
+      "truncated": 0,
+      "invalid": {},
+      "source_input_tokens": 873,
+      "generated_tokens": 550,
+      "prompt_counts": {
+        "sql/high": 1,
+        "abstention/medium": 1,
+        "sql/low": 1,
+        "sql/medium": 1
+      },
+      "surrogate_loss": -5279.985106945038,
+      "reward_mean": -143.7024383544922,
+      "reward_std": 176.57870483398438,
+      "gradient_norm": 75803.390625,
+      "rollout_seconds": 5.5835006840000005,
+      "differentiable_student_seconds": 0.22271629700000517,
+      "optimizer_seconds": 0.01669298999999569,
+      "step_seconds": 6.322168991999998,
+      "mean": {
+        "reward": -143.70243459939957,
+        "approximate_log_ratio": 143.70243459939957,
+        "approximate_sequence_kl": 143.70243459939957,
+        "source_response_tokens": 137.5,
+        "teacher_canonical_log_prob": -170.58994221687317,
+        "teacher_log_mass": -170.58994221687317,
+        "student_canonical_log_prob": -26.887507617473602,
+        "student_log_mass": -26.887507617473602,
+        "student_sample_log_prob": -26.887507617473602,
+        "teacher_marginal_gain": 0.0,
+        "student_marginal_gain": 0.0,
+        "teacher_paths": 1.0,
+        "student_paths": 1.0,
+        "teacher_discovered_paths": 1.0,
+        "student_discovered_paths": 1.0,
+        "noncanonical_student_sample": 0.0,
+        "reward_sign_changed": 0.0,
+        "student_response_tokens": 137.5,
+        "teacher_response_tokens": 123.5,
+        "response_bytes": 513.0,
+        "student_scoring_seconds": 0.01983418749999899,
+        "teacher_scoring_seconds": 0.08901532750000207,
+        "terminated": 1.0
+      },
+      "peak_allocated_bytes": 16079149056,
+      "update": 1,
+      "source_input_tokens_seen": 873,
+      "lr": 2e-05
+    },
+    {
+      "updated": true,
+      "attempts": 4,
+      "accepted": 4,
+      "truncated": 0,
+      "invalid": {},
+      "source_input_tokens": 852,
+      "generated_tokens": 505,
+      "prompt_counts": {
+        "sql/zero": 1,
+        "sql/high": 1,
+        "sql/low": 1,
+        "sql/medium": 1
+      },
+      "surrogate_loss": -14456.694296836853,
+      "reward_mean": -100.257080078125,
+      "reward_std": 81.77615356445312,
+      "gradient_norm": 56689.28515625,
+      "rollout_seconds": 5.551796455000002,
+      "differentiable_student_seconds": 0.1478114969999922,
+      "optimizer_seconds": 0.0008217769999987468,
+      "step_seconds": 5.981296121999996,
+      "mean": {
+        "reward": -100.25707960128784,
+        "approximate_log_ratio": 100.25707960128784,
+        "approximate_sequence_kl": 100.25707960128784,
+        "source_response_tokens": 126.25,
+        "teacher_canonical_log_prob": -180.36126804351807,
+        "teacher_log_mass": -180.36126804351807,
+        "student_canonical_log_prob": -80.6007170677185,
+        "student_log_mass": -80.10418844223022,
+        "student_sample_log_prob": -80.10418844223022,
+        "teacher_marginal_gain": 0.0,
+        "student_marginal_gain": 0.49652862548828125,
+        "teacher_paths": 1.0,
+        "student_paths": 1.0,
+        "teacher_discovered_paths": 1.0,
+        "student_discovered_paths": 1.25,
+        "noncanonical_student_sample": 0.25,
+        "reward_sign_changed": 0.0,
+        "student_response_tokens": 126.0,
+        "teacher_response_tokens": 119.0,
+        "response_bytes": 476.0,
+        "student_scoring_seconds": 0.013111986499998451,
+        "teacher_scoring_seconds": 0.053504298000000006,
+        "terminated": 1.0
+      },
+      "peak_allocated_bytes": 16451165696,
+      "update": 2,
+      "source_input_tokens_seen": 1725,
+      "lr": 2.0000000000000003e-06
+    }
+  ]
+}

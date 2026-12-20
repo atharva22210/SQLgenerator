@@ -1,0 +1,17 @@
+{
+  "label": "text-reverse-single-high35-2m-cap1536-20261220-v1",
+  "modal_url": "https://modal.com/apps/ansh251/main/ap-Zv5mgPEvdMtPxPv9FRbKJE",
+  "resume_from_update": 195,
+  "resume_from_tokens": 191493,
+  "max_new_tokens": 1536,
+  "review_stop_tokens": 250000,
+  "total_schedule_tokens": 2000000,
+  "verified_first_resumed_update": 196,
+  "verified_tokens": 196835,
+  "verified_learning_rate": 1.977994793984833e-05,
+  "first_resumed_batch": {
+    "accepted": 1,
+    "truncated": 3
+  },
+  "status": "running; cap-only continuation verified"
+}

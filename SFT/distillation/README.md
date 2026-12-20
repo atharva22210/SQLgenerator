@@ -14,14 +14,15 @@ The two families have different sizes, initial training and tokenizers.
 Compare each student with its own starting point.
 
 
-## Read the four experiment reports
+## Experiment reports
 
 1. [Cross-tokenizer distillation](01_cross_tokenizer_distillation/Takeaways.md) — Why did the first teacher break the student’s output format?
 2. [Qwen distillation](02_qwen_distillation/Takeaways.md) — What changes when both models share a tokenizer?
 3. [Off-policy self-distillation](03_off_policy_self_distillation/Takeaways.md) — Can the 50M student learn from its own verified SQL?
 4. [On-policy self-distillation](04_on_policy_self_distillation/Takeaways.md) — Does a teacher with a simpler schema improve fresh student answers?
+5. [Sequence-level distillation](05_sequence_level_distillation/Takeaways.md) — Can grouped rollouts and a frozen SFT reference preserve reasoning termination?
 
-Each report includes the figures and conclusions first. Expand its supporting
+Each of the first four reports includes the figures and conclusions first. Expand its supporting
 records for pilot settings, diagnostics, archived runs and limitations.
 
 ## Which checkpoint did each run start from?

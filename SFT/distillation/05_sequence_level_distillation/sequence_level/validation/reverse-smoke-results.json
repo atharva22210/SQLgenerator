@@ -1,0 +1,234 @@
+{
+  "history.jsonl": [
+    {
+      "updated": true,
+      "attempts": 4,
+      "accepted": 4,
+      "truncated": 0,
+      "invalid": {},
+      "source_input_tokens": 737,
+      "generated_tokens": 429,
+      "surrogate_loss": -5163.987322330475,
+      "reward_mean": -138.63816833496094,
+      "reward_std": 194.29837036132812,
+      "gradient_norm": 60568.078125,
+      "rollout_seconds": 4.315907892999995,
+      "differentiable_student_seconds": 0.19079850299999634,
+      "optimizer_seconds": 0.021100112999988596,
+      "step_seconds": 182.038344657,
+      "mean": {
+        "reward": -138.6381734121149,
+        "approximate_log_ratio": 138.6381734121149,
+        "approximate_sequence_kl": 138.6381734121149,
+        "source_response_tokens": 107.25,
+        "teacher_canonical_log_prob": -159.57670591301172,
+        "teacher_log_mass": -159.5749168833817,
+        "student_canonical_log_prob": -21.07130794008598,
+        "student_log_mass": -20.936743471266798,
+        "student_sample_log_prob": -21.336113214492798,
+        "teacher_marginal_gain": 0.001789029630051342,
+        "student_marginal_gain": 0.1345644688191805,
+        "teacher_paths": 3.0,
+        "student_paths": 3.0,
+        "teacher_discovered_paths": 23.0,
+        "student_discovered_paths": 35.5,
+        "noncanonical_student_sample": 0.25,
+        "reward_sign_changed": 0.0,
+        "student_response_tokens": 107.0,
+        "teacher_response_tokens": 100.5,
+        "response_bytes": 415.75,
+        "student_scoring_seconds": 2.1249979749999994,
+        "teacher_scoring_seconds": 42.23334949950001,
+        "terminated": 1.0
+      },
+      "peak_allocated_bytes": 16381804032,
+      "update": 1,
+      "source_input_tokens_seen": 737,
+      "lr": 2e-05
+    },
+    {
+      "updated": true,
+      "attempts": 4,
+      "accepted": 4,
+      "truncated": 0,
+      "invalid": {},
+      "source_input_tokens": 945,
+      "generated_tokens": 628,
+      "surrogate_loss": -6387.2979682683945,
+      "reward_mean": -61.96378707885742,
+      "reward_std": 52.023075103759766,
+      "gradient_norm": 32173.80859375,
+      "rollout_seconds": 6.192954410999988,
+      "differentiable_student_seconds": 0.14946767799995087,
+      "optimizer_seconds": 0.0007993219999775647,
+      "step_seconds": 267.932463126,
+      "mean": {
+        "reward": -61.96378626054236,
+        "approximate_log_ratio": 61.96378626054236,
+        "approximate_sequence_kl": 61.96378626054236,
+        "source_response_tokens": 157.0,
+        "teacher_canonical_log_prob": -118.51388697506124,
+        "teacher_log_mass": -118.51305839041748,
+        "student_canonical_log_prob": -56.55549282013835,
+        "student_log_mass": -56.54927212987512,
+        "student_sample_log_prob": -56.57794809341431,
+        "teacher_marginal_gain": 0.0008285846437643407,
+        "student_marginal_gain": 0.006220690263228579,
+        "teacher_paths": 3.0,
+        "student_paths": 3.0,
+        "teacher_discovered_paths": 17.5,
+        "student_discovered_paths": 33.0,
+        "noncanonical_student_sample": 0.0,
+        "reward_sign_changed": 0.0,
+        "student_response_tokens": 157.0,
+        "teacher_response_tokens": 153.5,
+        "response_bytes": 555.75,
+        "student_scoring_seconds": 2.9858436639999937,
+        "teacher_scoring_seconds": 62.39483253225001,
+        "terminated": 1.0
+      },
+      "peak_allocated_bytes": 17318713344,
+      "update": 2,
+      "source_input_tokens_seen": 1682,
+      "lr": 2.0000000000000003e-06
+    }
+  ],
+  "generation-initial.json": [
+    {
+      "id": "qwen:train:zero:20948",
+      "budget": "zero",
+      "kind": "sql",
+      "truncated": false,
+      "format_adherent": true,
+      "length_adherent": true
+    },
+    {
+      "id": "abstention:train:medium:48921",
+      "budget": "medium",
+      "kind": "abstention",
+      "truncated": false,
+      "format_adherent": true,
+      "length_adherent": true
+    },
+    {
+      "id": "qwen:train:low:73949",
+      "budget": "low",
+      "kind": "sql",
+      "truncated": false,
+      "format_adherent": true,
+      "length_adherent": true
+    },
+    {
+      "id": "qwen:train:medium:12969",
+      "budget": "medium",
+      "kind": "sql",
+      "truncated": false,
+      "format_adherent": true,
+      "length_adherent": true
+    }
+  ],
+  "generation-final.json": [
+    {
+      "id": "qwen:train:zero:20948",
+      "budget": "zero",
+      "kind": "sql",
+      "truncated": false,
+      "format_adherent": true,
+      "length_adherent": true
+    },
+    {
+      "id": "abstention:train:medium:48921",
+      "budget": "medium",
+      "kind": "abstention",
+      "truncated": false,
+      "format_adherent": true,
+      "length_adherent": true
+    },
+    {
+      "id": "qwen:train:low:73949",
+      "budget": "low",
+      "kind": "sql",
+      "truncated": false,
+      "format_adherent": true,
+      "length_adherent": true
+    },
+    {
+      "id": "qwen:train:medium:12969",
+      "budget": "medium",
+      "kind": "sql",
+      "truncated": false,
+      "format_adherent": true,
+      "length_adherent": true
+    }
+  ],
+  "per_rollout_likelihoods": {
+    "rollouts-000001.json": [
+      {
+        "budget": "zero",
+        "kind": "sql",
+        "reward": -21.893345880654298,
+        "student_marginal_gain": 0.5081304133380904,
+        "teacher_marginal_gain": 9.89304899476906e-05,
+        "response_bytes": 159
+      },
+      {
+        "budget": "medium",
+        "kind": "abstention",
+        "reward": -474.38574176126144,
+        "student_marginal_gain": 0.029292005712584057,
+        "teacher_marginal_gain": 0.0,
+        "response_bytes": 752
+      },
+      {
+        "budget": "low",
+        "kind": "sql",
+        "reward": -10.826278075729476,
+        "student_marginal_gain": 0.0001142061385674964,
+        "teacher_marginal_gain": 0.0005822441228513497,
+        "response_bytes": 274
+      },
+      {
+        "budget": "medium",
+        "kind": "sql",
+        "reward": -47.44732793081433,
+        "student_marginal_gain": 0.0007212500874800298,
+        "teacher_marginal_gain": 0.0064749439074063275,
+        "response_bytes": 478
+      }
+    ],
+    "rollouts-000002.json": [
+      {
+        "budget": "high",
+        "kind": "sql",
+        "reward": -127.84766958082122,
+        "student_marginal_gain": 0.011175004721934556,
+        "teacher_marginal_gain": 0.0010804963886528185,
+        "response_bytes": 1134
+      },
+      {
+        "budget": "zero",
+        "kind": "sql",
+        "reward": -10.963523651008906,
+        "student_marginal_gain": 5.422101270191604e-07,
+        "teacher_marginal_gain": 0.00019457014018442464,
+        "response_bytes": 123
+      },
+      {
+        "budget": "low",
+        "kind": "sql",
+        "reward": -11.087386912344927,
+        "student_marginal_gain": 0.00027005149489056635,
+        "teacher_marginal_gain": 0.0008674504060071087,
+        "response_bytes": 327
+      },
+      {
+        "budget": "medium",
+        "kind": "sql",
+        "reward": -97.95656489799441,
+        "student_marginal_gain": 0.013437162625962173,
+        "teacher_marginal_gain": 0.001171821640213011,
+        "response_bytes": 639
+      }
+    ]
+  }
+}

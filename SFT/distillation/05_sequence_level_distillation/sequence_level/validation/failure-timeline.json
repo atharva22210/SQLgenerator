@@ -1,0 +1,114 @@
+[
+  {
+    "updates": [
+      1,
+      25
+    ],
+    "input_tokens_end": 19940,
+    "lr_end": 6.646666666666667e-06,
+    "truncated": 0,
+    "attempts": 100,
+    "accepted": 100,
+    "reward_mean": -80.7003971862793,
+    "reward_std_mean": 59.90927108764649,
+    "median_grad_norm": 27680.3125,
+    "clipped_updates": 25,
+    "noncanonical_fraction_mean": 0.1
+  },
+  {
+    "updates": [
+      26,
+      75
+    ],
+    "input_tokens_end": 59642,
+    "lr_end": 1.9880666666666668e-05,
+    "truncated": 1,
+    "attempts": 200,
+    "accepted": 198,
+    "reward_mean": -72.4389765548706,
+    "reward_std_mean": 47.44222204208374,
+    "median_grad_norm": 22337.984375,
+    "clipped_updates": 50,
+    "noncanonical_fraction_mean": 0.08166666666666667
+  },
+  {
+    "updates": [
+      76,
+      125
+    ],
+    "input_tokens_end": 107903,
+    "lr_end": 1.9972934476584825e-05,
+    "truncated": 3,
+    "attempts": 200,
+    "accepted": 196,
+    "reward_mean": -115.28525314331054,
+    "reward_std_mean": 77.63847206115723,
+    "median_grad_norm": 53047.3984375,
+    "clipped_updates": 50,
+    "noncanonical_fraction_mean": 0.17333333333333334
+  },
+  {
+    "updates": [
+      126,
+      175
+    ],
+    "input_tokens_end": 162139,
+    "lr_end": 1.987717078717191e-05,
+    "truncated": 12,
+    "attempts": 200,
+    "accepted": 188,
+    "reward_mean": -145.94374526977538,
+    "reward_std_mean": 89.58776977539063,
+    "median_grad_norm": 78208.27734375,
+    "clipped_updates": 50,
+    "noncanonical_fraction_mean": 0.19666666666666666
+  },
+  {
+    "updates": [
+      176,
+      195
+    ],
+    "input_tokens_end": 191493,
+    "lr_end": 1.979673038643774e-05,
+    "truncated": 26,
+    "attempts": 80,
+    "accepted": 54,
+    "reward_mean": -151.68687477111817,
+    "reward_std_mean": 67.40815930366516,
+    "median_grad_norm": 95024.80078125,
+    "clipped_updates": 20,
+    "noncanonical_fraction_mean": 0.20416666666666666
+  },
+  {
+    "updates": [
+      196,
+      202
+    ],
+    "input_tokens_end": 226204,
+    "lr_end": 1.967598250332064e-05,
+    "truncated": 19,
+    "attempts": 28,
+    "accepted": 9,
+    "reward_mean": -317.6628679547991,
+    "reward_std_mean": 69.61170741489956,
+    "median_grad_norm": 169357.375,
+    "clipped_updates": 7,
+    "noncanonical_fraction_mean": 0.5714285714285714
+  },
+  {
+    "updates": [
+      203,
+      206
+    ],
+    "input_tokens_end": 257797,
+    "lr_end": 1.9542246259107155e-05,
+    "truncated": 8,
+    "attempts": 16,
+    "accepted": 7,
+    "reward_mean": -416.2519156932831,
+    "reward_std_mean": 67.24561977386475,
+    "median_grad_norm": 353638.37890625,
+    "clipped_updates": 4,
+    "noncanonical_fraction_mean": 0.625
+  }
+]
