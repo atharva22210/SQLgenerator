@@ -57,8 +57,8 @@ def kl_worker(label, identity, phase):
     from model.transformer_35m import Transformer, TransformerConfig
     from SFT.distillation.sequence_level.models import CausalScorer
     from .trainer import train_loop
-    if phase not in ('smoke', 'pilot'):
-        raise ValueError('Only smoke and pilot are authorized')
+    if phase not in ('smoke', 'pilot', 'screen250k'):
+        raise ValueError('Unknown KL training phase')
     shared.volume.reload()
     if base.read(ROOT / label / 'manifest.json') != identity:
         raise ValueError('Prepared identity mismatch')
@@ -75,6 +75,13 @@ def kl_worker(label, identity, phase):
         raise ValueError('Frozen calibration changed')
     phase_identity = dict(identity, phase=phase)
     directory = Path('/vol/sft/runs') / f'grouped-{label}-{phase}'
+    if phase == 'screen250k':
+        from . import screen
+        pilot = directory.with_name(f'grouped-{label}-pilot')
+        continuation = dict(pilot=dict(identity, phase='pilot'), budget=250_000,
+                            screen_sha256=hashlib.sha256(inspect.getsource(screen).encode()).hexdigest())
+        return screen.continue_pilot(pilot, directory, continuation, cfg, frozen['statistics'],
+                                     student, teacher, reference, sindex, tindex, sampler, shared.volume.commit)
     return train_loop(directory, phase_identity, cfg, frozen['statistics'], student,
                       teacher, reference, sindex, tindex, sampler,
                       2 if phase == 'smoke' else 25, shared.volume.commit)
@@ -161,3 +168,25 @@ def kl_pipeline(label):
 def run(label: str = DEFAULT_LABEL):
     validate_label(label)
     print(json.dumps(kl_pipeline.remote(label), indent=2))
+
+
+@app.local_entrypoint()
+def submit_screen():
+    """Validate the frozen manifest before dispatching only the KL continuation."""
+    identity = prepare_kl.remote(DEFAULT_LABEL)
+    call = kl_worker.spawn(DEFAULT_LABEL, identity, 'screen250k')
+    print(f'KL 250K training call {call.object_id}', flush=True)
+
+
+@app.function(image=image, cpu=.125, timeout=43200)
+def score_screen():
+    """Evaluate the immutable 250K milestone. Its last full group ended at 250,978."""
+    attempt = f'grouped-{DEFAULT_LABEL}-screen250k'
+    checkpoint = f'/vol/sft/runs/{attempt}/tokens-250000.pt'
+    return evaluate(attempt, dict(source_input_tokens=250_978, checkpoint=checkpoint))
+
+
+@app.local_entrypoint()
+def evaluate_screen():
+    """Run only the final checkpoint through the existing frozen MySQL panel."""
+    print(score_screen.remote())

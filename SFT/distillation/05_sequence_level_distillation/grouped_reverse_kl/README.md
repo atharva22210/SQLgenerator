@@ -89,8 +89,10 @@ modal run --detach --profile ansh251 --env main \
 The durable coordinator resumes the paused no-KL control to 25 total updates,
 then runs a two-update KL smoke and an independent original-SFT 25-update KL
 pilot if checks pass. It evaluates both using the same frozen panel, then stops.
-The original requirement to report/review the pilot before the 250K screen
-remains in force; there is no automatic screen/full run in this entrypoint.
+The pilot entrypoint stops there. The paired pilot evaluation was interrupted.
+After review, only the KL checkpoint continued via `run::submit_screen`.
+The separate `run::evaluate_screen` entrypoint scores the frozen panel.
+See [Type D results](Takeaways.md) for the main benchmark and diagnostics.
 
 New artifacts are isolated under:
 

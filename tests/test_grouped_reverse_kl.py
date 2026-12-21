@@ -91,5 +91,20 @@ class ReferenceKLTests(unittest.TestCase):
             Config(reference_kl_coefficient=.1)
 
 
+class ScreenTests(unittest.TestCase):
+    def test_whole_update_crossing_and_resume(self):
+        from SFT.distillation.grouped_reverse_kl.screen import crossed
+        self.assertEqual(crossed(59_999, 60_000), [60_000])
+        self.assertEqual(crossed(60_000, 61_500), [])
+        self.assertEqual(crossed(249_900, 251_200), [250_000])
+
+    def test_collapse_requires_three_consecutive_failed_updates(self):
+        from SFT.distillation.grouped_reverse_kl.screen import collapsed
+        failed = {'truncated': 8}
+        self.assertFalse(collapsed([failed, failed]))
+        self.assertFalse(collapsed([failed, {'truncated': 7}, failed]))
+        self.assertTrue(collapsed([failed] * 3))
+
+
 if __name__ == '__main__':
     unittest.main()
