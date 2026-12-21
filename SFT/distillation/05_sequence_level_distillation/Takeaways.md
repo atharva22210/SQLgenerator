@@ -20,16 +20,24 @@ Each experiment folder contains its implementation, README and detailed takeaway
 
 ## Measured results
 
-The grouped control completed 25 updates and 40,008 rollout-associated tokens. All 200 sampled training responses finished within the cap. At this snapshot the KL pilot and paired SQL evaluation had no published results.
+The grouped control stopped at 40,008 tokens. The [Type D grouped KL run](grouped_reverse_kl/Takeaways.md)
+reached 250,978. On the original 3,061 SQL questions, accuracy fell from
+1,869 correct (61.06%) to 1,729 (56.48%). On the separate 1,728-case panel,
+SQL truncations fell from 16 to 2.
 
 ## Explanation
 
-The earlier [termination diagnostics](sequence_level/validation/termination-diagnostic.json) showed a decline in the probability of closing the reasoning block. The grouped pilot checks whether responses still reach EOS under the revised objective.
+Questions with grouped reference queries accounted for 101 of 140 net losses.
+Supplying the original reasoning restored 34 of 38 selected thinking failures
+with the trained SQL generator fixed. The [reward audit](grouped_reverse_kl/TraceRewardTakeaways.md)
+found no consistent preference for missing operations across checkpoints.
 
 ## Limitations
 
-The control remained within the 60K-token warmup. These early completions cannot establish durable recovery or improved SQL accuracy.
+Only one variant reached 250K. The effect of the reference penalty alone remains unknown.
 
 ## Next experiment
 
-Compare both pilots on the same held-out MySQL panel and review before scaling to 250K tokens.
+Test withholding positive policy weights from SQL that fails execution verification.
+The [evaluation and proposed comparison](grouped_reverse_kl/Takeaways.md#next-experiment)
+specify the controls and the limitations of that rule.

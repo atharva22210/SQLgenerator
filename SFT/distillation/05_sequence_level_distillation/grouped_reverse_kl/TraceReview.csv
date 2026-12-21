@@ -1,0 +1,35 @@
+source_id,primary_change,observation,caveat
+36467,wrong operation,Minimum visits becomes descending order with top one.,
+58742,grouping lost,The city request remains but grouping by location disappears from the steps.,
+79149,grouping lost,Region appears in the question recap but the plan goes from filtering directly to averaging.,
+51895,grouping lost,Counting per distinct program becomes counting table rows.,
+99950,filter lost,The completion year threshold disappears while California remains.,
+5671,grouping lost,Department survives in the recap but disappears from the filter and average plan.,
+36919,grouping lost,The plan no longer sums separately for each program before ranking.,
+12175,wrong operation,A male-only filter replaces counting both genders.,
+8421,wrong operation,An invented participant-name test replaces the country grouping step.,
+58182,schema mapping lost,The mapping from continent to Region disappears even though grouping remains.,
+90874,wrong operation,A row count replaces reading the existing num_sites field.,
+17133,grouping lost,The recap says per country but the plan only sums the donation column.,Same verdict but replay SQL differed.
+38548,filter lost,The plan selects two columns without specifying the region filter.,
+24715,wrong column,A nonexistent year column replaces filtering by the year of drilling.,Original plan did not explicitly name drill_date.
+72712,wrong column,An invented YEAR_Date replaces extracting the year from HireDate.,
+10545,filter lost,The European location filter disappears from the plan.,The archived reference combines Europe and Scotland inconsistently.
+44751,filter lost,The plan specifies public safety but drops the last-week window.,
+54345,output lost,The plan still sorts by visitor count but no longer returns that field.,The requested output is somewhat ambiguous.
+3463,grouping lost,The plan drops both regional grouping and aggregation.,Original trace and SQL use SUM while the reference uses AVG.
+619,ambiguous,The new plan associates DonorID with the quarter.,No residence field for California and the reference adds an unexplained day restriction.
+37038,filter lost,The recap mentions 2019 but only Russia becomes a filter.,
+36455,output lost,Job title disappears from the chosen columns and only department remains.,Original plan also underspecifies the second grouping key.
+53404,wrong column,The plan invents Yield for the well identifier and loses the year condition.,Original SQL also omits the well identifier.
+79666,filter lost,The year drops out of the explicit filter step.,The new trace still specifies a join that the SQL omits.
+56781,wrong column,An unrelated temperature field replaces a construction-date constraint.,Original plan also misses some filters.
+44036,wrong operation,A range spanning 2018 through 2020 becomes a single year.,The original plan omits other requested constraints.
+2525,output lost,The final sum over Count is missing and the grouping step names only category.,Final SQL groups both keys but counts rows instead of summing Count.
+31097,filter lost,The year remains in the recap but not in the city filter step.,Both traces misname the table.
+3174,ambiguous,The new plan refers to minimum_cost and the emitted WHERE is malformed.,The original trace also invents a station-type filter.
+13327,filter lost,The region is now explicit but the last-year filter disappears.,Original plan omits region.
+33583,filter lost,City disappears from the conditions while year remains.,Neither plan covers both services.
+18716,filter lost,The department remains but the three-month window disappears.,
+79312,filter lost,The date range appears in the recap but only Seattle becomes a filter.,
+67876,wrong operation,Counting qualifying sites becomes summing visitors without the threshold.,
