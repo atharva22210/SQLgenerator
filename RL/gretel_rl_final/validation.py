@@ -191,7 +191,9 @@ def _judge(row, root, deadline_epoch, cache_roots):
     return value
 
 
-def validate_records(root, records, deadline_epoch, commit=None, phase='pilot', shard=None):
+def validate_records(root, records, deadline_epoch, commit=None, phase='pilot', shard=None,
+                     *, judge_input=None, reference_check=None, persist_fixture_inserts=True,
+                     extra_judge_cache_roots=(), mutations_for=None, fixture_root=None):
     """Validate existing records and return ``{'accepted': [...], 'report': ...}``.
 
     ``root`` owns the immutable fixtures and durable output caches. ``records``
@@ -200,6 +202,11 @@ def validate_records(root, records, deadline_epoch, commit=None, phase='pilot', 
     commit publishes completed per-record files to the mounted Modal volume.
     Phase/shard select disjoint reports, while SQL/JEV caches remain reusable.
     Accepted rows preserve prompt_ids/operation flags and gain validation facts.
+    judge_input can replace large inserts with a bounded data excerpt.
+    reference_check(row, typed_result) checks upstream answer parity before
+    running the same fixture-strength tests. Set persist_fixture_inserts to
+    false when a separate immutable fixture store owns the insert bytes.
+    fixture_root limits the trusted CSV fixture registry to one experiment directory.
     """
     from RL.verifier.service import Verifier, Limits
     from RL.verifier.policy import guard, equal
@@ -219,9 +226,12 @@ def validate_records(root, records, deadline_epoch, commit=None, phase='pilot', 
     # source rows or accept completion counts as typed result-cache evidence.
     cache_roots = sorted(set(root.parent.glob('*/audit/jev*/cases')))
     cache_roots += sorted(set(root.parent.glob('*/gretel_final_validation/jev/cases')))
+    cache_roots += list(extra_judge_cache_roots)
+    mutations_for = mutations_for or (lambda row: targeted_mutations(row['reference_sql']))
     started = time.time()
     judge_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix='gretel-jev')
-    judges = {r['example_id']: judge_pool.submit(_judge, r, root, deadline_epoch - 5, cache_roots)
+    judge_input = judge_input or (lambda row: row)
+    judges = {r['example_id']: judge_pool.submit(_judge, judge_input(r), root, deadline_epoch - 5, cache_roots)
               for r in records if time.time() < deadline_epoch - 10}
     verifier = None
     completed = []
@@ -239,6 +249,8 @@ def validate_records(root, records, deadline_epoch, commit=None, phase='pilot', 
     def bounded_fixture_evidence(row, memo):
         if time.time() >= deadline_epoch - 5:
             raise ValueError('deadline_before_fixture')
+        if fixture_root is not None:
+            return fixture_evidence(row, memo, approved_root=fixture_root)
         return fixture_evidence(row, memo)
 
     try:
@@ -255,17 +267,22 @@ def validate_records(root, records, deadline_epoch, commit=None, phase='pilot', 
             if key not in verifier.references:
                 return dict(evidence, reason=verifier.unavailable.get(key, 'native_unavailable'))
             reference = verifier.references[key]
+            if reference_check is not None and not reference_check(row, reference['result']):
+                return dict(evidence, native_available=False, reason='upstream_reference_mismatch')
             identity = dict(policy=POLICY_VERSION, split=key[0], example_id=key[1],
                             fixture=verifier.records[key]['_fixture_version'],
                             sql=row['reference_sql'], mysql_version=verifier.mysql_version,
                             limits=vars(verifier.limits), reference=digest(reference['result']))
+            mutants = mutations_for(row)
+            if mutants != targeted_mutations(row['reference_sql']):
+                identity['mutations'] = digest(mutants)
             path = root / 'gretel_final_validation/strength' / (digest(identity) + '.json')
             if path.exists():
                 cached = json.loads(path.read_text())
                 if cached.get('identity') == identity and not cached.get('pending'):
                     return dict(evidence, strength=cached, reused=True)
             outcomes = []
-            for mutant in targeted_mutations(row['reference_sql']):
+            for mutant in mutants:
                 if time.time() >= deadline_epoch - 5:
                     outcomes.append(dict(mutant, status='pending'))
                     continue
@@ -307,7 +324,8 @@ def validate_records(root, records, deadline_epoch, commit=None, phase='pilot', 
                 write_json(out / 'records' / (digest([row['verifier_split'], row['example_id']]) + '.json'), value)
                 completed.append(value)
                 if ok:
-                    accepted.append(dict({k:v for k,v in row.items() if not k.startswith('_')},
+                    accepted.append(dict({k:v for k,v in row.items() if not k.startswith('_')
+                                          and (persist_fixture_inserts or k != 'fixture_inserts')},
                                          final_validation=dict(policy=POLICY_VERSION,
                                              jev_request_sha256=semantic['request_sha256'],
                                              strength=evidence['strength'])))

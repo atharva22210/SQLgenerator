@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from pathlib import Path
 import csv
+import json
 import os
 import pwd
 import secrets
@@ -74,11 +75,18 @@ def load_database(admin,row,database,user):
             cursor.execute(rewrite_database(text,database))
         if row.get('fixture_directory'):
             for path in sorted(Path(row['fixture_directory']).glob('*.csv')):
+                if row.get('fixture_csv_encoding') and path.name.startswith('.'):
+                    continue
                 with path.open(newline='',encoding='utf-8-sig') as stream:
                     reader=csv.reader(stream);columns=next(reader)
                     query=csv_insert_template(path.stem,columns);batch=[]
                     for values in reader:
-                        batch.append(tuple(None if v in ('','NULL','\\N') else v for v in values))
+                        if row.get('fixture_csv_encoding') == 'json_cells_v1':
+                            # The escaping layer distinguishes SQL NULL from a
+                            # literal empty string or the text "NULL".
+                            batch.append(tuple(json.loads(value) for value in values))
+                        else:
+                            batch.append(tuple(None if v in ('','NULL','\\N') else v for v in values))
                         if len(batch)==250:cursor.executemany(query,batch);batch=[]
                     if batch:cursor.executemany(query,batch)
         cursor.execute('SET FOREIGN_KEY_CHECKS=1')

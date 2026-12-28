@@ -79,7 +79,10 @@ class Verifier:
                         self.fixtures[fixture]=credentials
                     row['_credentials']=self.fixtures[fixture]
                 except (ValueError,pymysql.Error,SqlglotError) as exc:
-                    self.unavailable[key]='fixture_initialization_'+type(exc).__name__
+                    reason='fixture_initialization_'+type(exc).__name__
+                    if row.get('fixture_csv_encoding') and isinstance(exc,pymysql.Error):
+                        reason+='_'+str(exc.args[0])
+                    self.unavailable[key]=reason
                     self.stats['fixture_failures']+=1
             with self.admin.cursor() as c:
                 c.execute('SET GLOBAL super_read_only=ON')

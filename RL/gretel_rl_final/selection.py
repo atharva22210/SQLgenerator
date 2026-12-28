@@ -64,18 +64,29 @@ class CandidateOverlap:
                            ('literal_template',self.templates.get(literal_template(question),()))):
             for source_id in ids:
                 self.hits.setdefault(source_id,dict(reason=reason,path=str(path),question=question[:500]))
-        parts=shingles(question)
-        if len(parts)<4:return
-        possible=Counter()
-        for part in parts:
-            for source_id in self.index.get(part,()):
-                if source_id not in self.hits:possible[source_id]+=1
-        for source_id,intersection in possible.items():
-            if intersection>=4:
-                score=intersection/(len(parts)+len(self.parts[source_id])-intersection)
-                if score>=.80:
-                    self.hits[source_id]=dict(reason='word_trigram_jaccard',similarity=score,
-                                             path=str(path),question=question[:500])
+        words = key.split()
+        parts = frozenset(' '.join(words[i:i+3]) for i in range(max(1,len(words)-2)))
+        size = len(parts)
+        if size < 4:
+            return
+        # Jaccard >= 4/5 needs at least ceil(4*size/5) shared historical
+        # trigrams. It therefore shares at least one member of any prefix of
+        # size-ceil(4*size/5)+1 trigrams. Try the rarest trigrams first to avoid
+        # walking large postings for generic phrases such as "what is the".
+        minimum = max(4,(4*size+4)//5)
+        rare = sorted(parts,key=lambda part:len(self.index.get(part,())))
+        candidates = set()
+        for part in rare[:size-minimum+1]:
+            candidates.update(self.index.get(part,()))
+        for source_id in candidates-self.hits.keys():
+            other = self.parts[source_id]
+            if 5*len(other)<4*size or 5*size<4*len(other):
+                continue
+            shared = len(parts&other)
+            union = size+len(other)-shared
+            if shared>=4 and 5*shared>=4*union:
+                self.hits[source_id]=dict(reason='word_trigram_jaccard',similarity=shared/union,
+                                         path=str(path),question=question[:500])
 
 
 def historical_values(value):

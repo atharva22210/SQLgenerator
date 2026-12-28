@@ -15,7 +15,7 @@ image = mysql_image.add_local_python_source('RL')
 ROOT = Path('/vol/rl_data/rl-mysql-20261226-v1')
 
 
-def fixture_evidence(row, memo):
+def fixture_evidence(row, memo, *, approved_root=None):
     """Return row counts and content identity for supplied referenced tables.
 
     A successful cached query already proves that these unchanged source bytes
@@ -27,19 +27,33 @@ def fixture_evidence(row, memo):
     import hashlib
     import sqlglot
     from sqlglot import exp
+    approved_root = ROOT if approved_root is None else approved_root
     key=(row['mysql_schema'],tuple(row.get('fixture_inserts',[])),row.get('fixture_directory',''))
+    encoding = row.get('fixture_csv_encoding')
+    if encoding is not None:
+        if encoding != 'json_cells_v1':
+            raise ValueError('Unknown fixture CSV encoding')
+        key = (*key, encoding)
     if key not in memo:
-        count={}; h=hashlib.sha256(json.dumps(key).encode())
+        # FINCH CSV encoding identifies fixture bytes independently of their
+        # mounting path, so a verified reference stays valid after freezing.
+        identity = (key[0], key[1], '', encoding) if encoding else key
+        count={}; h=hashlib.sha256(json.dumps(identity).encode())
         for text in row.get('fixture_inserts',[]):
             node=sqlglot.parse_one(text,read='mysql');table=node.find(exp.Table)
             if table is not None and isinstance(node.expression,exp.Values):
                 name=table.name.casefold();count[name]=count.get(name,0)+len(node.expression.expressions)
         if row.get('fixture_directory'):
             folder=Path(row['fixture_directory']).resolve()
-            if not folder.is_relative_to(ROOT.resolve()):
+            if not folder.is_relative_to(approved_root.resolve()):
                 raise ValueError('Fixture outside approved bundle')
             for path in sorted(folder.glob('*.csv')):
-                data=path.read_bytes();h.update(path.name.encode());h.update(data)
+                if encoding and path.name.startswith('.'):
+                    continue
+                h.update(path.name.encode())
+                with path.open('rb') as raw:
+                    for chunk in iter(lambda: raw.read(1024 * 1024), b''):
+                        h.update(chunk)
                 with path.open(newline='',encoding='utf-8-sig') as f:
                     reader=csv.reader(f);next(reader,None)
                     count[path.stem.casefold()]=sum(1 for _ in reader)
