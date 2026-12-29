@@ -9,6 +9,7 @@ We’ll start with our original SFT-1 model. We’ll review each experiment toge
 - We have [1,481 training questions and 250 separate validation questions](external_source_profile/business_pool/takeaways.md). We’ll give every training question equal weight.
 - For each question, we ask the model to write eight answers. We call this **K=8**. All eight attempts get the same thinking budget.
 - We run the SQL. A correct answer earns 1 and a wrong answer earns 0. If the database fails, we retry or leave the result unscored.
+- In every RL training experiment, monitor the trainer/sampler importance ratio on each fresh batch before updating the weights. Compare it with [Experiment 0](vllm_rollout_correctness/Takeaways.md).
 - After 64 questions, we use the 512 answers to update the model once. Then the updated model writes fresh answers.
 
 One **pass** means visiting every training question once. One **cycle** takes four passes. Each question gets every thinking budget exactly once — zero, low, medium and high.
@@ -18,7 +19,8 @@ At K=8, one cycle is 47,392 answers. We expect roughly 5 million generated token
 ## Before training
 
 - [ ] **[Local dashboards](local_training_dashboards/README.md).** Check that both laptops show the same training charts and that restarting a run doesn’t lose or duplicate results.
-- [ ] **Experiment 0.** Check that PyTorch sees the exact answers vLLM generated and gives each token about the same probability. Test the SQL checker with known right and wrong answers.
+- [x] **[Experiment 0](vllm_rollout_correctness/Takeaways.md).** Conversion and alignment passed. Continue with BF16 and defer the FP32 comparison.
+- [ ] Review [SQL verifier evidence](verifier/Takeaways.md) separately.
 - [ ] Record how well SFT-1 answers SQL questions, follows each thinking budget and asks for clarification when information is missing. We’ll compare every trained model with these starting scores.
 
 ## Experiment 1 — Which setup should we use?
