@@ -13,3 +13,11 @@ Keep the original A10 baseline for RL profiling. Use eager BF16, 64 concurrent s
 The [matched comparison](part_a_inference/1b_vllm_tuning/9_matched_baseline.md) measured 24.40 seconds per warm batch of 512 answers and 2,144 generated tokens/s overall. [L40S](part_a_inference/1c_gpu_comparison/Takeaways.md) was faster but cost more per answer, including at [128 sequences](part_a_inference/1c_gpu_comparison/128_sequences.md). L4 stayed queued and was dropped. These are inference measurements only.
 
 The [1B](part_a_inference/1b_vllm_tuning/README.md) and [1C](part_a_inference/1c_gpu_comparison/README.md) instructions rebuild reports from local traces. Generated JSON and HTML under `artifacts/` are ignored by Git. The traces preserve response lengths and fingerprints, so reward replay requires a separate source of generated SQL.
+
+## Part B decision
+
+[Read the profiling experiments in order](part_b_rl_profiling/README.md) or [go directly to the completed 1F run](part_b_rl_profiling/exp_1f_colocated_rl/Takeaways.md#completed-rerun-on-30-december-2026).
+
+Retain one A10 as the measured baseline. Generate eight answers for each of 64 questions, verify in chunks of 32 on CPU and train on length-sorted microbatches of 16. After the first step, ten-step profiling measured 28.79 seconds of generation per update and 34.65 seconds overall including logging and periodic checkpoint work. The model and optimizer passed the step 5 recovery check.
+
+The 59-minute estimate for four passes is a projection. The observed run covered only 640 training questions. GPU layout comparisons and learning-rate and KL searches remain open. A fixed validation set is needed to compare learning quality.

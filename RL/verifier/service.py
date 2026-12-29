@@ -138,6 +138,7 @@ class Verifier:
         No SSCursor context manager is used: on overflow, draining an enormous
         remaining result would defeat the bound. Kill/close the connection instead.
         """
+        executing_sql = False
         connection=None;cursor=None;timer=None;fired=threading.Event();kill_result=[]
         def expire():
             fired.set()
@@ -151,7 +152,9 @@ class Verifier:
             cursor.execute('START TRANSACTION READ ONLY')
             timer=threading.Timer(self.limits.query_ms/1000+.1,expire);timer.daemon=True;timer.start()
             execution_started=time.monotonic()
-            cursor.execute(rewrite_database(sql,row['_credentials']['database']))
+            statement = rewrite_database(sql,row['_credentials']['database'])
+            executing_sql = True
+            cursor.execute(statement)
             columns=len(cursor.description) if cursor.description else 0
             names=[d[0] for d in cursor.description] if cursor.description else []
             if not columns:raise QueryFailure('query_did_not_return_columns')
@@ -169,11 +172,17 @@ class Verifier:
             return dict(columns=columns,column_names=names,rows=output,bytes=size)
         except pymysql.Error as exc:
             code=exc.args[0]
+            # A session/connection failure says nothing about the answer, even
+            # when the same error number would reject a user statement.
+            if not executing_sql:
+                raise InfrastructureError('mysql_setup_'+str(code)) from None
             if code in (3024,1317) or (fired.is_set() and kill_result and kill_result[0]):
                 raise ResourceLimit('query_timeout') from None
             if fired.is_set() and kill_result and not kill_result[0]:
                 raise InfrastructureError('query_termination_unconfirmed') from None
-            if code in ROW_ERRORS or code in (1044,1142,1143,1227):
+            # 1327 undeclared variable, 1525 invalid literal, 3029 aggregate
+            # ORDER BY on a non-aggregate query. All reject the SQL itself.
+            if code in ROW_ERRORS or code in (1044,1142,1143,1227,1327,1525,3029):
                 raise QueryFailure('mysql_error_'+str(code)) from None
             raise InfrastructureError('mysql_unavailable_'+str(code)) from None
         except (ValueError,TypeError) as exc:
@@ -190,11 +199,14 @@ class Verifier:
                 if cursor is not None:cursor.connection=None
                 connection.close()
 
-    def _retry_execute(self,row,sql):
+    def _retry_execute(self,row,sql,trace=None):
         for attempt in range(2):
             try:return self._execute(row,sql)
-            except InfrastructureError:
+            except InfrastructureError as error:
                 if attempt:raise
+                # This dictionary belongs to one rollout, even under concurrent scoring.
+                if trace is not None:
+                    trace['retry_reason'] = str(error)
                 time.sleep(.05)
 
     def _prepare_reference(self,key):
@@ -241,7 +253,7 @@ class Verifier:
                 return result
             sql,compliant=extract_sql(item.get('response'));result.update(extracted_sql=sql,format_compliant=compliant)
             row=self.records[key];guard(sql,str(row.get('database_id') or ''))
-            candidate=self._retry_execute(row,sql);reference=self.references[key]
+            candidate=self._retry_execute(row,sql,result);reference=self.references[key]
             correct=equal(reference['result'],candidate,reference['ordered'],reference.get('order_indices'))
             result.update(reward=int(correct),execution_status='matched' if correct else 'mismatched',
                           failure_reason=None if correct else 'execution_result_mismatch')

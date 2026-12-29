@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>1E.2 · First GRPO update</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#152f39;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:36px 24px}header,nav,.line,.legend,.tracklabels{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:#116d65}
+h1{font-size:clamp(28px,4vw,39px);line-height:1.2;letter-spacing:-1.3px;margin:16px 0 6px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0 0 4px}p{margin:4px 0 16px;color:#49616b}
+.grid,.stats{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;margin:16px 0}
+.stats{grid-template-columns:repeat(4,1fr)}article,details{background:white;border:1px solid #dbe2df;border-radius:14px;padding:22px;min-width:0}
+.stats article{padding:16px 20px}.stats strong{display:block;font-size:29px;letter-spacing:-1px}.stats span,small,.legend,.tracklabels{font-size:13px;color:#50656d}
+nav{justify-content:flex-start;margin:22px 0 12px;gap:6px}button{background:transparent;border:1px solid #c9d6d3;border-radius:20px;padding:7px 15px;color:#29464e;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#143c45;color:white}button:hover{border-color:#108477}
+.legend{justify-content:flex-start;gap:16px}.legend b:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px}
+svg{display:block;width:100%;overflow:visible}text{font:13px system-ui;fill:#425965}.count{font-weight:bold;fill:#153844}
+.track{height:12px;background:#edf1f0;border-radius:4px;overflow:hidden;display:flex;margin:5px 0 14px}.track i{display:block;background:#117e71}
+.line{font-size:14px}.line strong{color:#123840}#groups{display:flex;height:32px;overflow:hidden;border-radius:6px;margin:18px 0 9px}
+#groups i{display:block}.note{background:#edf6f3;padding:12px 14px;border-radius:9px;font-size:14px;color:#23554f;margin-top:14px}
+summary{font-weight:650;cursor:pointer}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e4eaea;padding:7px}td:last-child{text-align:right}
+.axis{position:relative;height:18px;margin:34px 0 6px;background:#f9e8d6;border-radius:4px}.axis i{position:absolute;height:100%;background:#a2d9ce}
+.axis b{position:absolute;width:2px;top:-5px;bottom:-5px;background:#164c51}.axis em{position:absolute;top:-25px;transform:translateX(-50%);font-size:12px;font-style:normal}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats article,article{padding:14px}main{padding:18px 12px}.stats strong{font-size:23px}}
+</style>
+<main>
+<header><span>SQLGEN &nbsp; / &nbsp; 1E.2 &nbsp; / &nbsp; GRPO</span><span>A10 · Update 1 of 1</span></header>
+<h1>What happened in the first update?</h1>
+<p>SFT-1 generated these answers before training. We measured how the policy changed on those same tokens.</p>
+<div class="stats" id="stats"></div>
+<div class="grid">
+<article><h2>Which questions gave a learning signal?</h2><p>Only a mix of correct and incorrect answers produces a nonzero group advantage.</p>
+<div id="groups"></div><div class="legend" id="legend"></div>
+<div id="hist"></div></article>
+<article><h2>Correct answers by thinking budget</h2>
+<p>Each budget has 16 different questions, with eight answers per question.</p>
+<div id="budgets"></div><div class="tracklabels"><span>0% correct</span><span>50%</span><span>100%</span></div>
+<div class="note">Different questions were assigned to each budget. These rates describe this batch only.</div></article>
+</div>
+<article><h2>How long were the generated answers?</h2>
+<nav id="filters" aria-label="Filter answer lengths by thinking budget"></nav>
+<div id="lengthSummary"></div><div id="lengths"></div></article>
+<div class="grid">
+<article><h2>Did the trainer agree with vLLM?</h2>
+<p>A ratio of 1 means both assigned the sampled token the same probability before the update.</p>
+<div id="ratio"></div>
+<div class="tracklabels"><span>0.8 · clip limit</span><span>1.0</span><span>1.2 · clip limit</span></div>
+<div id="clipNote" class="note"></div></article>
+<article><h2>How much did the policy move?</h2>
+<p>We scored the same generated tokens before and after one optimizer step.</p><div id="movement"></div>
+<div class="note">The reference starts identical to the policy. A positive update KL shows movement. A new evaluation is needed to measure improvement.</div></article>
+</div>
+<details><summary id="all"></summary><table id="metrics"></table></details>
+</main>
+<script>
+const {metrics:m,questions:q}=/*DATA*/;
+const el=id=>document.getElementById(id), pct=n=>(100*n).toFixed(1)+'%', fmt=n=>n.toLocaleString('en-US');
+const colors=['#a65d32','#117e71','#445bb0'], labels=['All wrong','Mixed','All correct'];
+const counts=Array.from({length:9},(_,i)=>q.filter(a=>a.correct===i).length);
+const totals=[counts[0],q.length-counts[0]-counts[8],counts[8]];
+el('stats').innerHTML=[
+ ['Correct answers',pct(m.mean_reward),Math.round(m.mean_reward*m.responses)+' of '+m.responses+' answers'],
+ ['Mixed groups',totals[1]+' / '+q.length,pct(m.mixed_fraction)+' of questions'],
+ ['Trainer time',m.update_seconds.toFixed(2)+' s','Includes scoring after update'],
+ ['Peak memory',m.peak_gib.toFixed(2)+' GiB','PyTorch allocations']
+].map(([k,v,d])=>'<article>'+k+'<strong>'+v+'</strong><span>'+d+'</span></article>').join('');
+el('groups').innerHTML=totals.map((n,i)=>`<i style="width:${n/64*100}%;background:${colors[i]}"></i>`).join('');
+el('legend').innerHTML=totals.map((n,i)=>`<b style="--c:${colors[i]}">${labels[i]} · ${n}</b>`).join('');
+// Both histograms display exact counts. The vertical axis starts at zero.
+function bars(id,values,ticks,yTitle,xTitle,paint,width){
+ const left=62, base=182, step=(width-left-10)/values.length;
+ const unit=Math.max(1,Math.ceil(Math.max(...values)/4));
+ let svg=`<svg viewBox="0 0 ${width} 245" role="img" aria-label="${yTitle} by ${xTitle}">`;
+ for(let j=0;j<=4;j++){
+  let y=base-j*38;
+  svg+=`<path d="M${left} ${y}H${width-6}" stroke="#dfe7e6"/><text x="51" y="${y+4}" text-anchor="end">${j*unit}</text>`;
+ }
+ values.forEach((n,i)=>{
+  let h=n*38/unit, x=left+(i+.5)*step;
+  svg+=`<rect x="${x-.36*step}" y="${base-h}" width="${.72*step}" height="${h}" fill="${paint(i)}" rx="3"><title>${ticks[i]} · ${n} ${yTitle.toLowerCase()}</title></rect><text class="count" x="${x}" y="${base-h-6}" text-anchor="middle">${n}</text><text x="${x}" y="203" text-anchor="middle">${ticks[i]}</text>`;
+ });
+ el(id).innerHTML=svg+`<text transform="translate(16 105) rotate(-90)" text-anchor="middle">${yTitle}</text><text x="${width/2+20}" y="234" text-anchor="middle">${xTitle}</text></svg>`;
+}
+bars('hist',counts,counts.map((_,i)=>i),'Questions','Correct answers per question (out of 8)',i=>colors[i===0?0:i===8?2:1],490);
+const budgets=['Zero','Low','Medium','High'];
+el('budgets').innerHTML=budgets.map(b=>{
+ let r=m['reward_'+b.toLowerCase()];
+ return `<div class="line"><b>${b}</b><strong>${Math.round(r*128)} / 128 &nbsp; · &nbsp; ${pct(r)}</strong></div><div class="track"><i style="width:${100*r}%"></i></div>`;
+}).join('');
+function lengths(b){
+ document.querySelectorAll('nav button').forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===b));
+ const a=q.filter(g=>b==='All'||g.budget===b.toLowerCase()).flatMap(g=>g.lengths).sort((x,y)=>x-y);
+ const size=Math.max(40,Math.ceil(m.length_max/80)*10);
+ const ticks=Array.from({length:8},(_,i)=>(i*size+1)+'–'+((i+1)*size));
+ const bins=ticks.map((_,i)=>a.filter(n=>n>i*size&&n<=(i+1)*size).length);
+ el('lengthSummary').textContent=`${a.length} answers · median ${(a[a.length/2-1]+a[a.length/2])/2} tokens · longest ${a.at(-1)} tokens`;
+ bars('lengths',bins,ticks,'Answers','Generated tokens per answer, including EOS',()=>colors[1],innerWidth<700?650:970);
+}
+['All',...budgets].forEach(b=>{let btn=document.createElement('button');btn.textContent=b;btn.onclick=()=>lengths(b);el('filters').append(btn)});
+lengths('All');
+let x=r=>(r-.8)*250;
+el('ratio').innerHTML=`<div class="axis"><i style="left:${x(m.ratio_p01)}%;width:${x(m.ratio_p99)-x(m.ratio_p01)}%"></i><b style="left:50%"></b><em style="left:${x(m.ratio_p01)}%">${m.ratio_p01.toFixed(3)}</em><em style="left:${x(m.ratio_p99)}%">${m.ratio_p99.toFixed(3)}</em></div>`;
+el('clipNote').textContent=`The green band covers the middle 98% of token ratios. Of ${fmt(m.generated_tokens)} tokens, ${Math.round(m.outside_clip*m.generated_tokens)} fell outside the limits. Clipping changed the loss for ${Math.round(m.clip_fraction*m.generated_tokens)} token because the advantage direction matters.`;
+el('movement').innerHTML=[['KL to frozen SFT-1 before step',m.reference_kl],['Update KL (nats/token)',m.update_kl.toPrecision(4)],['Gradient norm (limit 1)',m.raw_gradient_norm.toFixed(4)],['Learning rate',m.learning_rate.toExponential(1)]].map(([k,v])=>`<div class="line"><span>${k}</span><strong>${v}</strong></div>`).join('');
+el('all').textContent='All '+(Object.keys(m).length-1)+' recorded metrics';
+el('metrics').innerHTML=Object.entries(m).filter(([k])=>k!=='optimizer_update').sort().map(([k,v])=>`<tr><td>${k.replaceAll('_',' ')}</td><td>${Number(v.toPrecision(7))}</td></tr>`).join('');
+</script></html>

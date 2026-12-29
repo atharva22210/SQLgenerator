@@ -69,6 +69,55 @@ class PolicyTests(unittest.TestCase):
         self.assertIsNone(r['reward']);self.assertEqual(r['execution_status'],'unavailable')
         self.assertEqual(r['rollout_id'],7)
 
+    def test_sql_errors_require_a_valid_reference_and_candidate_execution(self):
+        from unittest.mock import Mock
+        import pymysql
+
+        v = object.__new__(Verifier)
+        key = ('train', 'x')
+        v.limits = Limits()
+        v.records = {key: dict(database_id='', _credentials=dict(database='sandbox'))}
+        item = dict(example_id='x', rollout_id=1, response='SELECT 1')
+        for code in (1327, 1525, 3029):
+            with self.subTest(code=code), patch.object(v, '_connect') as connect:
+                v.references = {}
+                v.unavailable = {key: 'mysql_error_'+str(code)}
+                self.assertIsNone(v.verify_one(item, 'train')['reward'])
+                connect.assert_not_called()
+                v.references[key] = dict(result={}, ordered=False)
+                cursor = Mock()
+                connect.return_value.cursor.return_value = cursor
+                error = pymysql.OperationalError(code, 'test')
+                cursor.execute.side_effect = error
+                self.assertIsNone(v.verify_one(item, 'train')['reward'])
+                # Three session statements succeed, then MySQL rejects the SQL.
+                cursor.execute.side_effect = [None, None, None, error]
+                result = v.verify_one(item, 'train')
+                self.assertEqual(result['reward'], 0)
+                self.assertEqual(result['failure_reason'], 'mysql_error_'+str(code))
+
+    def test_broken_date_call_only_penalizes_its_own_rollout(self):
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        v = object.__new__(Verifier)
+        key = ('train', 'x')
+        v.limits = Limits()
+        v.slots = threading.BoundedSemaphore(32)
+        v.records = {key: dict(database_id='')}
+        result = dict(columns=1, rows=[typed_row([1])])
+        v.references = {key: dict(result=result, ordered=False)}
+        queries = ['SELECT 1', "SELECT DATE_SUB(CONCAT('a', 'b'))", 'SELECT DATE_ADD()', 'SELECT 1']
+        items = [dict(example_id='x', rollout_id=i, response=q) for i, q in enumerate(queries)]
+        with ThreadPoolExecutor(2) as v.pool, patch.object(v, '_retry_execute', return_value=result) as execute:
+            scored = v.verify_batch(items)
+            self.assertEqual([r['reward'] for r in scored], [1, 0, 0, 1])
+            self.assertEqual(execute.call_count, 2)
+        guard('SELECT DATE_ADD(d, INTERVAL 1 DAY) FROM t')
+        with patch('RL.verifier.policy.statements', side_effect=AttributeError(
+                "'NoneType' object has no attribute 'error_messages'")):
+            with self.assertRaises(AttributeError):
+                guard("SELECT 'DATE_ADD()'")
+
     def test_invalid_limits(self):
         with self.assertRaises(ValueError):Limits(workers=0)
         with self.assertRaises(ValueError):Limits(max_rows=True)

@@ -62,9 +62,11 @@ def parser_crash(error):
     )
 
 
-def guarded_batch(verifier, items, split):
+def guarded_batch(verifier, items, split, *, trace_retries=False):
     """On the observed parser exception, retry through the same guard serially.
 
+    With trace_retries, mark all answers replayed by the fallback so callers
+    can distinguish one parser crash from the number of repeated verifications.
     Individual persistent parser failures produce unavailable rewards. No
     query skips the original parser, SQL policy, or scoped MySQL privileges.
     """
@@ -83,6 +85,8 @@ def guarded_batch(verifier, items, split):
             results.append(dict(example_id=item['example_id'],rollout_id=item['rollout_id'],
                                 reward=None, execution_status='unavailable',
                                 failure_reason='sql_parser_internal_error'))
+        if trace_retries:
+            results[-1]['parser_replay'] = True
     return results
 
 

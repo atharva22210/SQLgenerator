@@ -23,7 +23,6 @@ import math
 import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
-from torch.nn.attention.varlen import varlen_attn
 from torch.utils.checkpoint import checkpoint
 
 
@@ -204,6 +203,9 @@ class CausalSelfAttention(nn.Module):
         k = apply_rope(k, *rotations)
 
         if layout is not None and q.is_cuda:
+            # Dense GRPO batches also run on the older PyTorch bundled with
+            # vLLM. Only the packed CUDA path needs this newer API.
+            from torch.nn.attention.varlen import varlen_attn
             # PyTorch 2.10's public varlen API calls FA2, including GQA with
             # fewer KV heads. No [batch, time, time] mask enters this kernel.
             def unpad(heads: Tensor) -> Tensor:

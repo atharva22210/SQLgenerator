@@ -73,10 +73,39 @@ def rewrite_database(text,target):
     return text
 
 
+def _missing_date_argument(sql):
+    """Confirm a malformed MySQL date function after a SQLGlot builder crash.
+
+    SQLGlot can return None for DATE_ADD or DATE_SUB with fewer than two
+    arguments. Check tokens so a comma inside CONCAT or a quoted string does
+    not count as the separator between the date and the interval.
+    """
+    tokens = sqlglot.Dialect.get_or_raise("mysql").tokenize(sql)
+    stack = []
+    for i, token in enumerate(tokens):
+        kind = token.token_type.name
+        if kind == "L_PAREN":
+            fn = tokens[i-1] if i else None
+            date_call = (fn is not None and fn.token_type.name == "VAR"
+                         and fn.text.upper() in {"DATE_ADD", "DATE_SUB"}
+                         and (i < 2 or tokens[i-2].token_type.name != "DOT"))
+            stack.append(date_call)
+        elif kind == "COMMA" and stack:
+            stack[-1] = False
+        elif kind == "R_PAREN" and stack and stack.pop():
+            return True
+    return False
+
+
 def guard(sql,allowed_database=''):
     """AST prefilter; scoped server privileges remain the independent boundary."""
     if len(sql)>65536:raise UnsafeSQL('query_too_large')
     try:parts=statements(sql)
+    except AttributeError as error:
+        if (str(error) == "'NoneType' object has no attribute 'error_messages'"
+                and _missing_date_argument(sql)):
+            raise UnsafeSQL('missing_date_interval') from None
+        raise
     except RecursionError:raise UnsafeSQL('sql_parser_recursion_limit') from None
     except SqlglotError:raise
     except ValueError as exc:raise UnsafeSQL(str(exc)) from None
