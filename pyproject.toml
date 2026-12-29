@@ -20,6 +20,10 @@ dependencies = [
 ]
 
 [dependency-groups]
+dashboard = [
+    "plotly>=7.3.0",
+    "tensorboard>=2.22.0",
+]
 model = ["torch==2.10.0"]
 
 [tool.uv]
