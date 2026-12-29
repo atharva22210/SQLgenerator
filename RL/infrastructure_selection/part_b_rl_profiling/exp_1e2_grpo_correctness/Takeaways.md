@@ -1,10 +1,12 @@
-# 1E.2 · Can one real GRPO update be reproduced and inspected?
+# 1E.2 · Can we train on the SQL answers that vLLM generated?
 
-**Question and prediction** — With a fresh SFT-1 policy, expect identical native reference scores, near-unit native/vLLM ratios, a nonzero parameter change, and a reloadable optimizer.
+**Question.** Before timing a full training run, we needed to check the handoff between two programs. vLLM generated the answers and recorded how likely each token was. The PyTorch trainer used those probabilities and the MySQL scores to update the model. Did the two programs agree on the same tokens, and could we save and reload the resulting update?
 
-**Controlled settings** — 29 Dec 2026 · [Protocol](README.md) · [Sampling and verification](https://modal.com/apps/rl-exp/main/ap-DrK9l5MmKl05zkOxzjx8wN) · [A10 trainer](https://modal.com/apps/rl-exp/main/ap-wCLYoVjInlVGUkOQXOSg90) · [Local dashboard](../../../../artifacts/rl/1e2/update-1798557060876817865/dashboard.html). One seed-42 training panel. 64 groups × 8 responses, 64 accumulated microbatches of eight, one AdamW step at 5e-7. No sequence packing or bucketing.
+**Prediction.** The trainer and its frozen reference started from the same supervised checkpoint (SFT-1), so they should give identical scores before training. The trainer and vLLM use different numerical implementations, so we expected their token probabilities to be close. After one step, only the trainable model should change.
 
-**Measured results**
+**Controlled settings.** With seed 42, vLLM generated eight answers for each of 64 training questions. We saved those 512 answers, checked them against MySQL, and loaded them into a separate A10 training job. The trainer processed eight answers at a time, accumulating gradients across 64 microbatches before taking **one AdamW step** at a learning rate of 5e-7. We used neither packing nor length sorting.
+
+**Measured results.** The first row describes the saved answers, all generated before the update. The 7.19 seconds cover training and the extra scoring pass. They exclude generation, verification and checkpoint I/O.
 
 | Check | Result |
 |---|---:|
@@ -21,8 +23,14 @@
 | Update including diagnostic rescore / peak PyTorch allocation | 7.19 s / 2.32 GiB |
 | Padding fraction | 12.11% |
 
-**Explanation** — The [Experiment 0](../../../vllm_rollout_correctness/Takeaways.md) ratio spread was similar. Six tokens crossed the ratio limits, but only one changed the surrogate loss because clipping depends on advantage direction. The near-zero loss is consistent with group centering. The nonzero gradient and parameter change confirm an update. The reference stayed unchanged. Model and AdamW tensors restored exactly. Local replay verified 43 TensorBoard tags and four serialized Plotly points against JSONL.
+**Where the learning signal came from.** GRPO compares each answer with the other seven answers to the same question. For 40 questions, some answers succeeded and others failed. Those groups gave the trainer a reason to favor one answer over another. For the remaining 24 questions, all eight rewards were identical, so their relative advantages were zero.
 
-**Limitations** — One update cannot establish a learning trend. No post-update SQL generation, validation or forgetting evaluation. The timed section excludes collection, verification and checkpoint I/O. Separate sampler and trainer allocations. A failed initial launch imported CPU dependencies in the sampler. The corrected collection completed despite a final log-stream timeout. No billing total verified.
+**Did the update work?** Yes. A trainer-to-sampler probability ratio of 1 means exact agreement on a sampled token. The mean was close to 1, with a spread similar to [Experiment 0](../../../vllm_rollout_correctness/Takeaways.md). Six tokens fell outside the clipping range. Only one changed the loss because clipping also depends on whether the answer did better or worse than its group.
 
-**Next experiment** — After review, reuse the private batch for execution comparisons. Keep the reference, initial weights, sample identities and effective batch fixed.
+The average loss was close to zero because positive and negative advantages can cancel. Their gradients still changed the model weights. The frozen reference stayed unchanged, and the saved model and optimizer tensors matched exactly after reload. We also checked 43 TensorBoard metrics and four plotted points against the saved log.
+
+**Limitations.** We did not generate new answers after training. The 191 correct answers therefore tell us nothing about whether the update improved SQL accuracy. The separate jobs also left open whether both models would fit on one GPU.
+
+**Next experiment.** [1E.3](../exp_1e3_trainer_efficiency/Takeaways.md) reused these exact answers and reset the model before each timing run. That let us compare microbatch sizes and padding without changing the training examples.
+
+**Run record.** 29 Dec 2026 · [Protocol](README.md) · [Sampling and verification](https://modal.com/apps/rl-exp/main/ap-DrK9l5MmKl05zkOxzjx8wN) · [A10 trainer](https://modal.com/apps/rl-exp/main/ap-wCLYoVjInlVGUkOQXOSg90) · [Local dashboard](../../../../artifacts/rl/1e2/update-1798557060876817865/dashboard.html). The first sampler launch failed on a CPU dependency. Collection succeeded on retry despite a final log-stream timeout. We did not verify a billing total.
