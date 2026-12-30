@@ -79,13 +79,14 @@ def _score(model, inputs, chunk, mark=None):
     return torch.cat(selected), sum(entropy)
 
 
-def update(model, reference, optimizer, groups, config, step, mark=None, *, monitor=True, excluded_groups=0):
+def update(model, reference, optimizer, groups, config, step, mark=None, *, monitor=True, excluded_groups=0, expected_groups=None):
     """Consume one fresh list of K-answer groups and return JSON-safe diagnostics.
 
     Set monitor=False to skip the diagnostic rescore and omit its two metrics.
     excluded_groups counts whole K-answer groups withheld by verification.
     Their tokens never enter either loss term. The last microbatch may be
     smaller, so normalize by the number of remaining answers as usual.
+    expected_groups explicitly allows a short final batch before exclusions.
     Optional mark records the end of each timed stage on the CUDA stream.
     Each group has prompt ids and answers with ids, old sampled logprobs and
     binary reward. Step is one-based. Reference stays at SFT-1 across updates.
@@ -97,7 +98,9 @@ def update(model, reference, optimizer, groups, config, step, mark=None, *, moni
         raise ValueError('Incomplete group')
     rows = [(g['ids'], a) for g in groups for a in g['answers']]
     size = config.micro_batch_size
-    if not rows or excluded_groups < 0 or len(rows)+excluded_groups*config.group_size != size*config.grad_accum_steps:
+    capacity = size * config.grad_accum_steps
+    planned = capacity if expected_groups is None else expected_groups * config.group_size
+    if not rows or excluded_groups < 0 or planned > capacity or len(rows)+excluded_groups*config.group_size != planned:
         raise ValueError('Unexpected accumulation boundary')
     if any(a['reward'] not in (0, 1) or len(a['old']) != len(a['ids']) for _, a in rows):
         raise ValueError('Unavailable reward or misaligned sampler scores')
@@ -134,7 +137,7 @@ def update(model, reference, optimizer, groups, config, step, mark=None, *, moni
             mark("Policy forward")
         terms, ratio, clipped, kl = objective(current, old, ref,
             adv[i:i+size].repeat_interleave(counts), config)
-        # Average each answer first. Dividing by all 512 answers here prevents
+        # Average each answer first. Dividing by all eligible answers prevents
         # either long answers or microbatch boundaries from changing weighting.
         loss = (terms / counts.repeat_interleave(counts)).sum() / len(rows)
         if mark:
