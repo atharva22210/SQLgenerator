@@ -1,6 +1,8 @@
 """Pure verifier boundary tests; native integration is run in the MySQL image."""
 import unittest
 from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from sqlglot.errors import SqlglotError
 from RL.verifier.policy import guard,extract_sql,typed_row,equal,UnsafeSQL,UnsupportedReference,rewrite_database
@@ -60,6 +62,46 @@ class PolicyTests(unittest.TestCase):
         tied=result([(1,'a'),(1,'b'),(2,'c')]);alternate=result([(1,'b'),(1,'a'),(2,'c')])
         self.assertTrue(equal(tied,alternate,True,[0]))
         self.assertFalse(equal(tied,result([(2,'c'),(1,'a'),(1,'b')]),True,[0]))
+
+    def test_reference_sort_only_counts_when_question_or_row_selection_requires_it(self):
+        key = ('train', 'city_counts')
+        grouped = 'SELECT city, COUNT(*) FROM customers GROUP BY city'
+        sorted_rows = dict(columns=2, column_names=['city', 'COUNT(*)'], rows=[
+            typed_row(('Austin', 2)), typed_row(('Denver', 3)), typed_row(('Denver', 3)),
+        ])
+        reversed_rows = dict(sorted_rows, rows=list(reversed(sorted_rows['rows'])))
+        top = 'SELECT city FROM customers ORDER BY city LIMIT 1'
+        cases = [
+            ('How many customers signed up in each city last month?', grouped + ' ORDER BY city',
+             grouped, sorted_rows, reversed_rows, 1),
+            ('List customer counts by city, sorted by city.', grouped + ' ORDER BY city',
+             grouped, sorted_rows, reversed_rows, 0),
+            (None, grouped + ' ORDER BY city', grouped, sorted_rows, reversed_rows, 0),
+            ('Show one city.', top, 'SELECT city FROM customers ORDER BY city DESC LIMIT 1',
+             dict(columns=1, rows=[typed_row(('Austin',))]),
+             dict(columns=1, rows=[typed_row(('Denver',))]), 0),
+            ('Which cities have customers?', 'SELECT city FROM customers ORDER BY signup_date',
+             'SELECT city FROM customers', dict(columns=1, rows=[typed_row(('Austin',)), typed_row(('Denver',))]),
+             dict(columns=1, rows=[typed_row(('Denver',)), typed_row(('Austin',))]), 1),
+        ]
+        with TemporaryDirectory() as tmp:
+            v = object.__new__(Verifier)
+            v.cache_directory = Path(tmp)
+            v.limits = Limits()
+            v.mysql_version = 'test'
+            v.stats = dict(cache_reused=0, cache_created=0)
+            for question, reference, candidate, expected, actual, reward in cases:
+                with self.subTest(question=question, reference=reference):
+                    v.records = {key: dict(question=question, reference_sql=reference, _fixture_version='fixture')}
+                    v.references, v.unavailable = {}, {}
+                    with patch.object(v, '_retry_execute', return_value=expected):
+                        v._prepare_reference(key)
+                    with patch.object(v, '_retry_execute', return_value=actual):
+                        result = v.verify_one(dict(example_id=key[1], response=candidate), key[0])
+                    self.assertEqual(result['reward'], reward)
+            # The first three cases use the same cache while deriving a fresh
+            # comparison mode from each question.
+            self.assertEqual(v.stats['cache_reused'], 2)
 
     def test_infrastructure_never_becomes_zero_reward(self):
         v=object.__new__(Verifier);key=('train','x');v.records={key:dict(database_id='')}

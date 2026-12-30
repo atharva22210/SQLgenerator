@@ -13,7 +13,7 @@ from data.ingest_mysql_benchmarks import ROW_ERRORS
 from pretraining_experiments.qwen_sql_teacher.execution import MYSQL_MODE
 from RL.data_preparation.final_execution_launch import fixture_evidence
 from .server import mysql_server,load_database
-from .policy import guard,extract_sql,rewrite_database,typed_row,equal,ordered,order_indices,UnsafeSQL,UnsupportedReference
+from .policy import guard,extract_sql,rewrite_database,typed_row,equal,requires_result_order,order_indices,UnsafeSQL,UnsupportedReference
 
 
 @dataclass(frozen=True)
@@ -236,8 +236,11 @@ class Verifier:
                 value=dict(identity=identity,result=result,result_sha256=sha(json.dumps(result,sort_keys=True)))
                 temporary=path.with_suffix('.tmp');temporary.write_text(json.dumps(value));temporary.replace(path)
                 self.stats['cache_created']+=1
-            positions=order_indices(tree,result)
-            self.references[key]=dict(result=result,ordered=ordered(tree),order_indices=positions)
+            # The cache stores raw rows. Derive the ordering policy from the
+            # current question even when reusing an older reference cache.
+            require_order=requires_result_order(tree,row.get('question'))
+            positions=order_indices(tree,result) if require_order else None
+            self.references[key]=dict(result=result,ordered=require_order,order_indices=positions)
         except (UnsafeSQL,UnsupportedReference,ValueError,SqlglotError,QueryFailure) as exc:
             self.unavailable[key]=str(exc)
         except InfrastructureError as exc:self.unavailable[key]='infrastructure_'+str(exc)

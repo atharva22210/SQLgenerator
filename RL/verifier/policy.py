@@ -130,9 +130,32 @@ def guard(sql,allowed_database=''):
     return node
 
 
-def ordered(node):
+_ORDER_REQUEST = re.compile(
+    r'\b(?:order(?:ed|ing)?\s+(?:by|from)|order\s+(?:the\s+)?(?:rows|results|output|list)|'
+    r'order\s+of|sort(?:ed|ing)?\s+(?:by|the|results|rows|output)|rank(?:ed|ing|s)?|'
+    r'asc(?:ending)?|desc(?:ending)?|alphabetical(?:ly)?|(?:increasing|decreasing)\s+order|'
+    r'chronological(?:ly)?|top|bottom|highest|lowest|largest|smallest|'
+    r'earliest|latest|most\s+recent|(?:first|last)\s+(?:rows?|results?|entries|records?))\b',
+    re.IGNORECASE,
+)
+
+
+def requires_result_order(node, question):
+    """Use the question's requested order and preserve ordered row selection.
+
+    A reference may add ORDER BY city to display an otherwise unordered count
+    by city. Compare that answer as a multiset. A sorted list or a query using
+    LIMIT/OFFSET keeps the reference's ordering rules. Legacy records without
+    question text keep their SQL-based behavior.
+    """
     while isinstance(node,exp.Subquery):node=node.this
-    return bool(node.args.get('order'))
+    if not node.args.get('order'):
+        return False
+    if node.args.get('limit') or node.args.get('offset'):
+        return True
+    if not isinstance(question,str) or not question.strip():
+        return True
+    return bool(_ORDER_REQUEST.search(question))
 
 
 def typed_row(row):

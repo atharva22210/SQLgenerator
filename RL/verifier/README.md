@@ -85,14 +85,19 @@ typed reference caches. Cold-start latency is separate from warm batch latency.
 
 ## Ordering and unavailable references
 
-Unordered results compare duplicate-aware multisets; ordered results preserve
-outer ORDER BY, allowing permutations only within equal returned ordering keys.
+Compare unordered results as multisets, including duplicate rows. A reference
+may use an outer `ORDER BY` for presentation even when the question only asks
+for counts by city. In that case, the same counts in a different row order
+receive credit. Recognizable sorting or ranking requests and ordered queries
+with `LIMIT` or `OFFSET` retain the reference order. Permutations within
+equal returned ordering keys remain valid. Records without question text use
+the reference's outer `ORDER BY` to determine order sensitivity.
 NULL, column positions, binary/text distinctions, dates and exact numeric values
 are retained. Integer1/Decimal1.00/float1.0 agree; arbitrary numeric tolerances
 are not applied. Aliases are ignored; empty result sets retain column count.
 
-References with hidden outer ordering keys are explicitly unsupported by this
-implementation: returned values alone cannot identify tie groups. LIMIT with
+Order-sensitive references with hidden outer ordering keys are unavailable
+because returned values alone cannot identify tie groups. LIMIT with
 unproven ordering uniqueness, unordered LIMIT, volatile expressions and
 unordered GROUP_CONCAT also fail closed. These records are **not declared bad
 dataset labels**; they receive unavailable status rather than a false zero
