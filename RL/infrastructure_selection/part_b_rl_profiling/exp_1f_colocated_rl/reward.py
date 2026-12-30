@@ -67,7 +67,10 @@ def judge_records(engine, tokenizer, records, split):
         b = score_completion(text, budget, 'sql', 'eos' if ids[-1]==0 else 'limit',
                              tokenizer, budget_caps=dict(zero=0, low=55, medium=79, high=512))
         items.append(dict(example_id=eid, rollout_id=key, response=text))
-        behavior.append(dict(truncated=ids[-1]!=0, adherent=b['length_adherent'], formatted=b['format_adherent']))
+        sql = b['generated_sql']
+        behavior.append(dict(truncated=ids[-1]!=0, adherent=b['length_adherent'],
+            formatted=b['format_adherent'], reasoning_tokens=b['thinking_tokens'],
+            sql_tokens=len(tokenizer.encode(sql, add_special_tokens=False)) if sql else 0))
     results = guarded_batch(engine, items, split, trace_retries=True)
     for item, r, b in zip(items, results, behavior, strict=True):
         if any(item[k] != r[k] for k in ('rollout_id','example_id')):

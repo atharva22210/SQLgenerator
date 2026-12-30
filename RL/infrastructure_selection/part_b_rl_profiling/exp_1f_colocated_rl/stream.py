@@ -3,20 +3,24 @@ from concurrent.futures import ThreadPoolExecutor
 import time
 
 
-def generate(llm, groups, version, score, limit=1536):
-    """Fill each prompt's eight answer slots, keeping identity across out-of-order finishes.
+def generate(llm, groups, version, score, limit=1536, *, samples=8, wave=0, split='train'):
+    """Fill each prompt's answer slots, keeping identity across out-of-order finishes.
 
     Version labels the policy used for every completion. A missing scorer is
-    allowed only for the short interface probe. Timers use the GPU host clock.
+    allowed only for the short interface probe. A top-up uses a separate wave
+    key under the same policy version. Timers use the GPU host clock.
     """
     from vllm import SamplingParams
     from vllm.sampling_params import RequestOutputKind
     engine = llm.llm_engine
     start = time.monotonic()
     answers, queue, futures = {}, [], []
+    def judge(batch):
+        return score.remote(batch) if split == 'train' else score.remote(batch, split)
+
     for i, g in enumerate(groups):
-        g['answers'] = [dict(ids=[], old=[]) for _ in range(8)]
-        options = SamplingParams(n=8, seed=g['seed'], temperature=1., top_p=1., top_k=-1,
+        g['answers'] = [dict(ids=[], old=[]) for _ in range(samples)]
+        options = SamplingParams(n=samples, seed=g['seed'], temperature=1., top_p=1., top_k=-1,
             max_tokens=min(limit[g['budget']] if isinstance(limit, dict) else limit,
                            4096-len(g['ids'])), stop_token_ids=[0], logprobs=5,
             detokenize=False, output_kind=RequestOutputKind.DELTA)
@@ -35,7 +39,7 @@ def generate(llm, groups, version, score, limit=1536):
                                          zip(part.token_ids, part.logprobs, strict=True))
                     if part.finish_reason is None:
                         continue
-                    key = f"{version}/{i}/{part.index}"
+                    key = f"{version}/{wave}/{i}/{part.index}" if wave else f"{version}/{i}/{part.index}"
                     answers[key] = answer
                     answer['finish'] = part.finish_reason
                     queue.append((key, g['example'], g['budget'], answer['ids']))
@@ -43,15 +47,15 @@ def generate(llm, groups, version, score, limit=1536):
                         print('Rollout', version, 'completed', len(answers), 'seconds',
                               round(time.monotonic()-start, 2), flush=True)
                     if score is not None and len(queue)==32:
-                        futures.append(client.submit(score.remote, queue))
+                        futures.append(client.submit(judge, queue))
                         queue = []
         generated = time.monotonic()
-        if len(answers) != 8*len(groups):
+        if len(answers) != samples*len(groups):
             raise ValueError('Missing completion')
         if score is None:
             return len(answers), sum(len(a['ids']) for a in answers.values())
         if queue:
-            futures.append(client.submit(score.remote, queue))
+            futures.append(client.submit(judge, queue))
         seconds = 0.
         for future in futures:
             judged, duration = future.result()

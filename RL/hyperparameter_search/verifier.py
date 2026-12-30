@@ -1,5 +1,6 @@
 """One warm MySQL registry for train and held-out scoring, isolated by split."""
 import json
+import shutil
 import time
 import modal
 from RL.baseline_goldilocks.common import TOKENIZER, volume
@@ -28,11 +29,19 @@ class Judge:
         keys = {(r['verifier_split'],r['example_id']) for r in train+valid}
         self.tokenizer = PreTrainedTokenizerFast.from_pretrained(TOKENIZER, local_files_only=True)
         self.cache = TemporaryDirectory()
+        # Verifier accepts a result only when the fixture, SQL, server version,
+        # and query limits match its cache key. Copy to scratch so a missing
+        # compatible entry can be rebuilt without altering the frozen release.
+        published_cache = POOL.parent/'reference-cache'
+        if published_cache.is_dir():
+            shutil.copytree(published_cache,self.cache.name,dirs_exist_ok=True)
         rows = list(frozen_rows({eid for _,eid in keys}))
         print('Loaded fixture inputs',len(rows),flush=True)
         self.engine = Verifier(rows,self.cache.name,Limits(workers=4,max_rows=20000))
+        coverage = self.engine.coverage()
         if set(self.engine.references)!=keys:
-            raise ValueError(f'Incomplete reference coverage: {self.engine.coverage()["unavailable_reasons"]}')
+            raise ValueError(f'Incomplete reference coverage: {coverage["unavailable_reasons"]}')
+        print('Typed reference cache',coverage['cache'],flush=True)
         self.seconds = time.monotonic()-t
 
     @modal.method()

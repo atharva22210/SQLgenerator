@@ -14,7 +14,7 @@ from .plan import CAPS, manifests
 app = modal.App('sqlgen-search-gpu')
 
 
-def evaluate(llm, held, score):
+def evaluate(llm, held, score, *, detailed=False):
     """Score one greedy output per ordered question-budget pair without training on it."""
     from vllm import SamplingParams
     options = [SamplingParams(temperature=0., max_tokens=CAPS[g['budget']],
@@ -29,9 +29,13 @@ def evaluate(llm, held, score):
             i = len(results)
             if a['key'] != str(i):
                 raise ValueError('Validation order changed')
-            results.append(dict(source=held[i]['source'],budget=held[i]['budget'],
-                                correct=a['reward'],adherent=a['adherent'],formatted=a['formatted'],
-                                retry=bool(a['retry']), truncated=outputs[i].outputs[0].finish_reason=='length'))
+            row = dict(source=held[i]['source'],budget=held[i]['budget'],
+                       correct=a['reward'],adherent=a['adherent'],formatted=a['formatted'],
+                       retry=bool(a['retry']), truncated=outputs[i].outputs[0].finish_reason=='length')
+            if detailed:
+                row.update(example=held[i]['example'], reasoning_tokens=a['reasoning_tokens'],
+                           sql_tokens=a['sql_tokens'], parseable=a['parseable'], reason=a['reason'])
+            results.append(row)
     if len(results)!=1000 or llm.llm_engine.reset_prefix_cache() is False:
         raise ValueError('Incomplete validation or stale cache')
     return results

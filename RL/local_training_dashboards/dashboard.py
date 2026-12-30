@@ -55,11 +55,12 @@ def validation_scores(report):
     }
 
 
-def build(history, output, profile=None):
+def build(history, output, profile=None, *, preferred=None):
     """Render a JSONL training history and optional SFT-1 profile into output.
 
     Use a separate directory per run. Rebuilding replaces the derived files
     only after both finish, so an incomplete download leaves the old view intact.
+    Preferred names select up to four complete columns for the HTML view.
     """
     import plotly.graph_objects as go
     from plotly.subplots import make_subplots
@@ -83,8 +84,9 @@ def build(history, output, profile=None):
         panels.append(bars)
 
     # Keep the first view small. TensorBoard receives all complete scalar columns.
-    preferred = ("loss", "learning_rate", "raw_gradient_norm", "input_tokens_per_second")
-    names = [n for n in preferred if n in curves] or list(curves)[:4]
+    if preferred is None:
+        preferred = ("loss", "learning_rate", "raw_gradient_norm", "input_tokens_per_second")
+    names = [n for n in preferred if n in curves][:4] or list(curves)[:4]
     lines = make_subplots(rows=2, cols=2, subplot_titles=[n.replace("_", " ").title() for n in names])
     for i, name in enumerate(names):
         lines.add_scatter(x=steps, y=curves[name], name=name, mode="lines+markers",

@@ -79,13 +79,32 @@ def _score(model, inputs, chunk, mark=None):
     return torch.cat(selected), sum(entropy)
 
 
-def update(model, reference, optimizer, groups, config, step, mark=None, *, monitor=True, excluded_groups=0, expected_groups=None):
+def _group_credit(rewards, sizes, fixed_size):
+    """Return flat advantages, per-answer weights, and group reward fractions.
+
+    A variable group of 16 answers has the same total loss weight as a group
+    of eight. The fixed-group path retains its original answer-mean reduction.
+    """
+    if fixed_size is not None:
+        uniform = rewards.view(-1, fixed_size)
+        return advantages(uniform).flatten(), None, uniform.mean(1)
+    groups = [part.unsqueeze(0) for part in rewards.split(sizes)]
+    credit = torch.cat([advantages(group).flatten() for group in groups])
+    counts = torch.tensor(sizes, device=rewards.device)
+    weights = (1. / (len(groups) * counts)).repeat_interleave(counts)
+    group_rewards = torch.cat([group.mean(1) for group in groups])
+    return credit, weights, group_rewards
+
+
+def update(model, reference, optimizer, groups, config, step, mark=None, *, monitor=True, excluded_groups=0,
+           expected_groups=None, max_group_size=None, check_sampler=False):
     """Consume one fresh list of K-answer groups and return JSON-safe diagnostics.
 
     Set monitor=False to skip the diagnostic rescore and omit its two metrics.
     excluded_groups counts whole K-answer groups withheld by verification.
-    Their tokens never enter either loss term. The last microbatch may be
-    smaller, so normalize by the number of remaining answers as usual.
+    Their tokens never enter either loss term. Variable groups use a prompt
+    mean so top-ups do not increase a question's weight in the step.
+    check_sampler applies the agreement gate before AdamW can change weights.
     expected_groups explicitly allows a short final batch before exclusions.
     Optional mark records the end of each timed stage on the CUDA stream.
     Each group has prompt ids and answers with ids, old sampled logprobs and
@@ -94,24 +113,40 @@ def update(model, reference, optimizer, groups, config, step, mark=None, *, moni
     device = next(model.parameters()).device
     if model is reference or any(p.requires_grad for p in reference.parameters()):
         raise ValueError('Expected a separate frozen reference')
-    if any(len(g['answers']) != config.group_size for g in groups):
-        raise ValueError('Incomplete group')
-    rows = [(g['ids'], a) for g in groups for a in g['answers']]
+    sizes = [len(g['answers']) for g in groups]
+    fixed_size = config.group_size if max_group_size is None else None
+    rows = [(g['ids'], answer) for g in groups for answer in g['answers']]
     size = config.micro_batch_size
     capacity = size * config.grad_accum_steps
-    planned = capacity if expected_groups is None else expected_groups * config.group_size
-    if not rows or excluded_groups < 0 or planned > capacity or len(rows)+excluded_groups*config.group_size != planned:
+    if fixed_size is not None:
+        if any(count != fixed_size for count in sizes):
+            raise ValueError('Incomplete group')
+        planned = capacity if expected_groups is None else expected_groups * fixed_size
+        accounted = len(rows) + excluded_groups * fixed_size == planned
+    else:
+        if any(not config.group_size <= count <= max_group_size for count in sizes):
+            raise ValueError('Group size outside adaptive bounds')
+        if expected_groups is None:
+            raise ValueError('Adaptive updates require the expected prompt count')
+        planned = expected_groups * max_group_size
+        accounted = len(groups) + excluded_groups == expected_groups
+    if not rows or excluded_groups < 0 or planned > capacity or not accounted:
         raise ValueError('Unexpected accumulation boundary')
     if any(a['reward'] not in (0, 1) or len(a['old']) != len(a['ids']) for _, a in rows):
         raise ValueError('Unavailable reward or misaligned sampler scores')
-    rewards = torch.tensor([a['reward'] for _, a in rows], dtype=torch.float32).view(-1, config.group_size)
-    adv = advantages(rewards).flatten().to(device)
+    rewards = torch.tensor([a['reward'] for _, a in rows], dtype=torch.float32)
+    adv, weights, group_rewards = _group_credit(rewards, sizes, fixed_size)
+    adv = adv.to(device)
+    if weights is not None:
+        weights = weights.to(device)
     if config.bucket:
         # Sort only after assigning credit. A microbatch can cross question
         # boundaries, so each answer must carry its original advantage.
         order = sorted(range(len(rows)), key=lambda j: len(rows[j][0])+len(rows[j][1]['ids']))
         rows = [rows[j] for j in order]
         adv = adv[order]
+        if weights is not None:
+            weights = weights[order]
     lr = learning_rate(step, config)
     for group in optimizer.param_groups:
         group['lr'] = lr
@@ -137,16 +172,23 @@ def update(model, reference, optimizer, groups, config, step, mark=None, *, moni
             mark("Policy forward")
         terms, ratio, clipped, kl = objective(current, old, ref,
             adv[i:i+size].repeat_interleave(counts), config)
-        # Average each answer first. Dividing by all eligible answers prevents
-        # either long answers or microbatch boundaries from changing weighting.
-        loss = (terms / counts.repeat_interleave(counts)).sum() / len(rows)
+        # Average answer tokens before applying the per-answer or per-prompt
+        # weight. The complete update denominator spans all microbatches.
+        token_reciprocal = counts.repeat_interleave(counts)
+        if weights is None:
+            loss = (terms / token_reciprocal).sum() / len(rows)
+            batch_kl = (kl.detach() / token_reciprocal).sum() / len(rows)
+        else:
+            token_weight = weights[i:i+size].repeat_interleave(counts) / token_reciprocal
+            loss = (terms * token_weight).sum()
+            batch_kl = (kl.detach() * token_weight).sum()
         if mark:
             mark("GRPO loss")
         loss.backward()
         if mark:
             mark("Backward")
         total_loss += loss.detach()
-        mean_kl += (kl.detach() / counts.repeat_interleave(counts)).sum() / len(rows)
+        mean_kl += batch_kl
         entropy += ent
         before.append(current.detach())
         ratios.append(ratio.detach())
@@ -160,6 +202,11 @@ def update(model, reference, optimizer, groups, config, step, mark=None, *, moni
     ratio = torch.cat(ratios)
     if not torch.isfinite(ratio).all() or not torch.isfinite(total_loss):
         raise ValueError('Nonfinite objective')
+    ratio_mean = float(ratio.mean())
+    outside_clip = float(((ratio < 1-config.epsilon) | (ratio > 1+config.epsilon)).float().mean())
+    if check_sampler and (abs(ratio_mean-1) > .02 or outside_clip > .05):
+        optimizer.zero_grad(set_to_none=True)
+        raise ValueError(f'Check sampler agreement: ratio_mean={ratio_mean:.6f}, outside_clip={outside_clip:.6f}')
     if mark:
         mark("Clip and check")
     optimizer.step()
@@ -174,18 +221,17 @@ def update(model, reference, optimizer, groups, config, step, mark=None, *, moni
             change = torch.cat(after) - torch.cat(before)
         if mark:
             mark("Post-update score")
-    positive = rewards.sum(1)
     lengths = torch.tensor([len(a['ids']) for _, a in rows], dtype=torch.float32)
     metrics = dict(optimizer_update=step, learning_rate=lr, loss=float(total_loss),
         policy_loss=float(total_loss-config.beta*mean_kl), raw_gradient_norm=float(norm), gradient_clipped=int(norm > config.grad_clip),
-        mean_reward=float(rewards.mean()), mixed_fraction=float(((positive>0)&(positive<config.group_size)).float().mean()),
-        all_correct=float((positive==config.group_size).float().mean()), all_wrong=float((positive==0).float().mean()),
+        mean_reward=float(group_rewards.mean()), mixed_fraction=float(((group_rewards>0)&(group_rewards<1)).float().mean()),
+        all_correct=float((group_rewards==1).float().mean()), all_wrong=float((group_rewards==0).float().mean()),
         generated_tokens=ratio.numel(), input_tokens=used, padding_fraction=1-used/padded,
         entropy_nats=float(entropy/ratio.numel()), reference_kl=float(torch.cat(kls).mean()),
-        ratio_mean=float(ratio.mean()), ratio_sd=float(ratio.std(correction=0)),
+        ratio_mean=ratio_mean, ratio_sd=float(ratio.std(correction=0)),
         ratio_p01=float(ratio.quantile(.01)), ratio_p99=float(ratio.quantile(.99)),
         outside_5pct=float(((ratio-1).abs()>.05).float().mean()),
-        outside_clip=float(((ratio<1-config.epsilon)|(ratio>1+config.epsilon)).float().mean()),
+        outside_clip=outside_clip,
         clip_fraction=float(torch.cat(clips).float().mean()),
         length_mean=float(lengths.mean()), length_p95=float(lengths.quantile(.95)), length_max=int(lengths.max()))
     if monitor:
