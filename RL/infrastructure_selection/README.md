@@ -4,7 +4,7 @@ Optimize cost per complete cycle subject to elapsed time. For Part A target $3, 
 
 1. **Part A · inference** — [1A finite baseline](part_a_inference/1a_baseline/README.md), 1B vLLM tuning, 1C A10/L4/L40S price comparison. Keep continuous batching, prefix caching, K=8 and sampling fixed. Give each comparison its own plots and takeaway.
 2. **Part B · RL profiling** — measure complete updates, replay SQL checks, tune training and validate weight refresh and resume.
-3. **Part B · GPU layouts** — compare colocation, synchronous separation and pipelining before considering stale-policy rollouts.
+3. **[Part B · GPU layouts](part_b_gpu_layouts/README.md)** — compare one A10 with synchronous and asynchronous two-A10 training before selecting the layout for hyperparameter search.
 
 ## Part A decision
 
@@ -20,4 +20,4 @@ The [1B](part_a_inference/1b_vllm_tuning/README.md) and [1C](part_a_inference/1c
 
 Retain one A10 as the measured baseline. Generate eight answers for each of 64 questions, verify in chunks of 32 on CPU and train on length-sorted microbatches of 16. After the first step, ten-step profiling measured 28.79 seconds of generation per update and 34.65 seconds overall including logging and periodic checkpoint work. The model and optimizer passed the step 5 recovery check.
 
-The 59-minute estimate for four passes is a projection. The observed run covered only 640 training questions. GPU layout comparisons and learning-rate and KL searches remain open. A fixed validation set is needed to compare learning quality.
+The 59-minute estimate for four passes is a projection. The observed run covered only 640 training questions. The [two-GPU comparison](part_b_gpu_layouts/Takeaways.md) retained one A10 for the learning-rate and KL search. A fixed validation set is needed to compare learning quality.
