@@ -4,11 +4,34 @@ import torch
 
 from RL.full_cycle.diagnostics import sampled_summary
 from RL.full_cycle.gpu import is_oom
-from RL.full_cycle.plan import collect_adaptive, reward_state
+from RL.full_cycle.plan import BUDGETS, collect_adaptive, cycle_plan, reward_state
 from RL.infrastructure_selection.part_b_rl_profiling.exp_1e2_grpo_correctness.trainer import _group_credit
 
 
 class FullCycleTests(unittest.TestCase):
+    def test_gretel_cycle_preserves_archived_validation_and_visits_each_budget(self):
+        def rows(split, gretel, shop):
+            return [
+                dict(source=source, verifier_split=split, example_id=f'{split}-{source}-{i}',
+                     prompt_variants={budget: dict(prompt_ids=[1]) for budget in BUDGETS})
+                for source,count in (('unused_filtered_gretel',gretel),('shop_sql',shop))
+                for i in range(count)
+            ]
+
+        train = rows('train',1200,281)
+        valid = rows('validation',167,83)
+        mixed = cycle_plan(train,valid)
+        gretel = cycle_plan(train,valid,gretel_only=True)
+        self.assertEqual(gretel['updates_per_pass'],19)
+        self.assertEqual(len(gretel['batches']),76)
+        self.assertEqual([len(batch) for batch in gretel['batches'][:19]], [64]*18+[48])
+        selected = [row for batch in gretel['batches'] for row in batch]
+        self.assertEqual(len(selected),4800)
+        self.assertEqual(len({(row['example'],row['budget']) for row in selected}),4800)
+        self.assertEqual(len({row['seed'] for row in selected}),4800)
+        for key in ('held','probe'):
+            self.assertEqual(gretel[key], [row for row in mixed[key] if row['source']=='unused_filtered_gretel'])
+
     def test_topups_stop_for_mixed_and_unavailable_groups(self):
         batch = [dict(example=key, seed=seed) for seed, key in enumerate(('mixed','rescued','constant','unresolved'))]
         calls = []

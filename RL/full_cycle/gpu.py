@@ -18,6 +18,7 @@ from .plan import CAPS, INITIAL, MAXIMUM, SEED, collect_adaptive, cycle_plan, re
 
 app = modal.App('sqlgen-full-cycle-gpu')
 ROOT = Path('/vol/rl_experiments/grpo-full-cycle')
+GRETEL_ROOT = ROOT.with_name('grpo-gretel-only')
 RATE = 1e-5
 BETA = .01
 MICROBATCH = 16
@@ -61,18 +62,26 @@ def probe(llm, held, score, version, check):
 
 @app.function(image=runtime, gpu='A10', volumes={'/vol':volume}, timeout=7200,
               cpu=(2,4), memory=16384, retries=0, single_use_containers=True, scaledown_window=2)
-def train(score, run_id, verifier_digest, deadline, evaluation_only=False, curriculum=False):
-    """Use fixed groups of eight and pass checkpoints for curriculum runs."""
+def train(score, run_id, verifier_digest, deadline, evaluation_only=False, curriculum=False,
+          gretel_only=False):
+    """Train from SFT-1 using the verified score callback until the cycle or deadline.
+
+    The run ID selects the persistent checkpoint and artifacts. Gretel-only
+    mode uses a dedicated directory and the existing mixed-run baseline.
+    """
     import torch
     from RL.infrastructure_selection.part_b_rl_profiling.exp_1e2_grpo_correctness.trainer import GRPOConfig, update
     from training.checkpointing import restore_checkpoint, save_checkpoint
 
     started = time.time()
+    if gretel_only and curriculum:
+        raise ValueError('The Gretel-only experiment uses shuffled training order')
     root = ROOT.with_name('grpo-curriculum') if curriculum else ROOT
-    dest = root/run_id
+    dest = (GRETEL_ROOT if gretel_only else root)/run_id
     maximum = INITIAL if curriculum else MAXIMUM
+    planned_updates = 76 if gretel_only else 96
     checkpoint = dest/'latest.pt'
-    status = dict(run_id=run_id, phase='loading', completed_updates=0, planned_updates=96)
+    status = dict(run_id=run_id, phase='loading', completed_updates=0, planned_updates=planned_updates)
     history = []
     batch = ()
     waves = ()
@@ -97,25 +106,27 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False, curri
     if evaluation_only:
         prior = json.loads((dest/'status.json').read_text())
         if (prior['state'] not in ('failed','time_limit') or prior['phase'] != 'final_sampled_validation'
-                or prior['completed_updates'] != 96 or not checkpoint.is_file()):
+                or prior['completed_updates'] != planned_updates or not checkpoint.is_file()):
             raise ValueError('Final evaluation recovery requires a saved, non-OOM final checkpoint')
     try:
         receipt('running')
         check()
         train_rows,held_rows = [list(map(json.loads,p.read_text().splitlines()))
                                 for p in (POOL,POOL.with_name('validation.jsonl'))]
-        plan = cycle_plan(train_rows,held_rows)
-        if plan['first_digest'] != verifier_digest or len(plan['batches'])!=96:
+        plan = cycle_plan(train_rows,held_rows,gretel_only=gretel_only)
+        expected_digest = plan['digest'] if gretel_only else plan['first_digest']
+        if expected_digest != verifier_digest or len(plan['batches'])!=planned_updates:
             raise ValueError('Verifier, sampler, or cycle plan disagree')
         identity = dict(digest=plan['digest'], first_pass=plan['first_digest'], lr=RATE, beta=BETA,
                         initial=INITIAL, maximum=maximum, seed=SEED, microbatch=MICROBATCH)
         if curriculum:
             from RL.curriculum_grpo.schedule import COUNTS, batches
             identity.update(curriculum='low-profile-v1', counts=COUNTS)
+        first_pass = plan['batches'][:plan['updates_per_pass']]
         write_json(dest/'manifest.json',dict(**identity,updates=len(plan['batches']),
                    updates_per_pass=plan['updates_per_pass'], answer_caps=CAPS,
                    validation_pairs=len(plan['held']), probe_pairs=len(plan['probe']),
-                   sources=dict(Counter(row['source'] for row in train_rows))))
+                   sources=dict(Counter(row['source'] for batch in first_pass for row in batch))))
         status['phase'] = 'initializing_a10'
         llm, model = initialize()
         ref = copy.deepcopy(model).requires_grad_(False)
@@ -140,7 +151,8 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False, curri
             raise ValueError('Final evaluation recovery may not run any optimizer updates')
         if refresh(llm,model)!=123:
             raise ValueError('Initial sampler tensors differ')
-        for name, panel in (('valid-000.json',plan['held']),('probe-000.json',plan['probe'])):
+        baseline = (('valid-000.json',plan['held']),('probe-000.json',plan['probe']))
+        for name, panel in (() if gretel_only else baseline):
             if (dest/name).is_file():
                 continue
             if history:
@@ -194,7 +206,7 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False, curri
                 raise ValueError('Inspect verifier exclusions')
             status.update(phase='learner', sampled_answers=sum(w['responses'] for w in waves))
             row = update_metrics(evidence,waves)
-            row.update(update(model,ref,opt,keep,cfg,step,monitor=step%5==0 or step==96,
+            row.update(update(model,ref,opt,keep,cfg,step,monitor=step%5==0 or step==planned_updates,
                        excluded_groups=excluded,expected_groups=len(batch),
                        max_group_size=maximum,check_sampler=True))
             status['phase'] = 'weight_refresh'
@@ -207,7 +219,8 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False, curri
             status['completed_updates'] = step
             status['phase'] = 'saving'
             write_json(dest/'rollouts'/f'{step:03}.json',dict(waves=waves,questions=evidence))
-            if step==1 or step%6==0 or step==len(plan['batches']):
+            pass_end = step%plan['updates_per_pass']==0
+            if step==1 or step%6==0 or step==planned_updates or (gretel_only and pass_end):
                 save_checkpoint(checkpoint,model,opt,cfg,step,rng,sum(h['input_tokens'] for h in history),
                                 '',dest,history=history,dataset=identity)
                 if curriculum and step % 24 == 0:
@@ -216,13 +229,13 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False, curri
             save_history()
             volume.commit()
             print('UPDATE',json.dumps(row,allow_nan=False),flush=True)
-            if step%plan['updates_per_pass']==0:
+            if pass_end:
                 validate_step(step)
         status['phase'] = 'final_sampled_validation'
         check()
-        if curriculum:
+        if curriculum or gretel_only:
             from .evaluate_validation import score_panel
-            score_panel(llm, plan, score, dest, check)
+            score_panel(llm, plan, score, dest, check, step=planned_updates)
         elif not (dest/'probe-096.json').is_file():
             write_json(dest/'probe-096.json',probe(llm,plan['probe'],score,96,check))
         status['phase'] = 'complete'

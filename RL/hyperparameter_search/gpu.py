@@ -36,7 +36,7 @@ def evaluate(llm, held, score, *, detailed=False):
                 row.update(example=held[i]['example'], reasoning_tokens=a['reasoning_tokens'],
                            sql_tokens=a['sql_tokens'], parseable=a['parseable'], reason=a['reason'])
             results.append(row)
-    if len(results)!=1000 or llm.llm_engine.reset_prefix_cache() is False:
+    if len(results)!=len(held) or llm.llm_engine.reset_prefix_cache() is False:
         raise ValueError('Incomplete validation or stale cache')
     return results
 

@@ -3,12 +3,16 @@ from concurrent.futures import ThreadPoolExecutor
 import time
 
 
-def generate(llm, groups, version, score, limit=1536, *, samples=8, wave=0, split='train'):
+def generate(llm, groups, version, score, limit=1536, *, samples=8, wave=0,
+             split='train', temperature=1.0):
     """Fill each prompt's answer slots, keeping identity across out-of-order finishes.
 
     Version labels the policy used for every completion. A missing scorer is
     allowed only for the short interface probe. A top-up uses a separate wave
-    key under the same policy version. Timers use the GPU host clock.
+    key under the same policy version. Temperature changes the sampling
+    distribution. Non-default values are for inference-only probes until
+    sampler and learner probabilities have been checked at that temperature.
+    Timers use the GPU host clock.
     """
     from vllm import SamplingParams
     from vllm.sampling_params import RequestOutputKind
@@ -20,7 +24,7 @@ def generate(llm, groups, version, score, limit=1536, *, samples=8, wave=0, spli
 
     for i, g in enumerate(groups):
         g['answers'] = [dict(ids=[], old=[]) for _ in range(samples)]
-        options = SamplingParams(n=samples, seed=g['seed'], temperature=1., top_p=1., top_k=-1,
+        options = SamplingParams(n=samples, seed=g['seed'], temperature=temperature, top_p=1., top_k=-1,
             max_tokens=min(limit[g['budget']] if isinstance(limit, dict) else limit,
                            4096-len(g['ids'])), stop_token_ids=[0], logprobs=5,
             detokenize=False, output_kind=RequestOutputKind.DELTA)

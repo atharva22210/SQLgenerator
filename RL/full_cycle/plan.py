@@ -14,15 +14,22 @@ MAXIMUM = 16
 SEED = 42
 
 
-def cycle_plan(train, validation):
+def cycle_plan(train, validation, *, gretel_only=False):
     """Preserve the sweep's first pass and rotate each example's budget thereafter.
 
-    Every question has one visit per thinking budget. Each pass contains 23
-    full 64-question updates and a nine-question tail. Additional passes
-    use independent rollout seeds.
+    The inputs are the original frozen train and validation rows. Every
+    selected question has one visit per thinking budget, using independent
+    rollout seeds each pass. The Gretel-only mode keeps the historical
+    relative question order, budget assignments and validation seeds.
     """
     first, held, first_digest = manifests(train, validation, seed=SEED)
+    source = 'unused_filtered_gretel'
     lookup = {row['example_id']: row for row in train}
+    if gretel_only:
+        # Refill batches using the remaining order so a 64-question update
+        # still carries the same prompt weight as in the mixed run.
+        selected = [row for batch in first for row in batch if row['source'] == source]
+        first = [selected[start:start+64] for start in range(0, len(selected), 64)]
     batches = []
     pair_counts = Counter()
     for pass_index in range(len(BUDGETS)):
@@ -36,7 +43,8 @@ def cycle_plan(train, validation):
                 pair_counts[row['example'],budget] += 1
                 rotated.append(dict(row, ids=ids, budget=budget, seed=row['seed']+pass_index*len(train)))
             batches.append(rotated)
-    if len(pair_counts)!=len(train)*len(BUDGETS) or set(pair_counts.values())!={1}:
+    selected_count = sum(map(len, first))
+    if len(pair_counts)!=selected_count*len(BUDGETS) or set(pair_counts.values())!={1}:
         raise ValueError('A training prompt was not visited once under each budget')
     # Balanced, fixed validation slice for the before/after sampled diagnostic.
     rng = random.Random(SEED)
@@ -45,6 +53,9 @@ def cycle_plan(train, validation):
         ids = sorted(r['example_id'] for r in validation if r['source']==source)
         probe_ids.update(rng.sample(ids,16))
     probe = [dict(row, seed=row['seed']+25000) for row in held if row['example'] in probe_ids]
+    if gretel_only:
+        held = [row for row in held if row['source'] == source]
+        probe = [row for row in probe if row['source'] == source]
     plan_digest = sha256(json.dumps([batches,held,probe,INITIAL,TOP_UP,MAXIMUM], sort_keys=True).encode()).hexdigest()
     return dict(batches=batches, held=held, probe=probe, digest=plan_digest,
                 first_digest=first_digest, updates_per_pass=len(first))
