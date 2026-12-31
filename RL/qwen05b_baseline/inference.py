@@ -14,20 +14,28 @@ image=base_image.add_local_python_source('RL.qwen05b_baseline','SFT.target_domai
               volumes={'/vol':volume,'/cache':cache})
 def generate():
     """Save sixteen-prompt blocks so interruption does not resample old groups."""
+    return generate_panel(OUT)
+
+
+def generate_panel(folder):
+    """Run the prepared manifest and panel in a dedicated volume folder.
+
+    Each folder owns its batch cache. Never share one across validation sets.
+    """
     import logging
     from vllm import LLM,SamplingParams
     from transformers import AutoTokenizer
     logging.getLogger('vllm.inputs.preprocess').setLevel(logging.ERROR)
     volume.reload();cache.reload();started=time.time()
-    if (OUT/'generation.json').exists():return json.loads((OUT/'generation.json').read_text())
-    manifest=json.loads((OUT/'manifest.json').read_text());panel=json.loads((OUT/'panel.json').read_text())
+    if (folder/'generation.json').exists():return json.loads((folder/'generation.json').read_text())
+    manifest=json.loads((folder/'manifest.json').read_text());panel=json.loads((folder/'panel.json').read_text())
     tokenizer=AutoTokenizer.from_pretrained(manifest['model_path'],local_files_only=True)
     engine=LLM(model=manifest['model_path'],skip_tokenizer_init=True,dtype='bfloat16',max_model_len=4096,
         max_num_seqs=64,block_size=16,num_gpu_blocks_override=4096,max_num_batched_tokens=4096,
         gpu_memory_utilization=.5,enforce_eager=True,enable_prefix_caching=True,enable_chunked_prefill=True,
         seed=42,generation_config='vllm')
     for offset in range(0,len(panel),16):
-        path=OUT/'generation'/f'batch-{offset:04d}.json'
+        path=folder/'generation'/f'batch-{offset:04d}.json'
         if path.exists():continue
         rows=panel[offset:offset+16]
         settings=[SamplingParams(n=r['n'],temperature=r['temperature'],top_p=1.,top_k=-1,seed=r['seed'],
@@ -50,4 +58,4 @@ def generate():
             cached_prompt_tokens=[getattr(r,'num_cached_tokens',None) for r in results]))
         volume.commit();print(f'Qwen0.5B: {min(offset+16,len(panel))}/{len(panel)} groups',flush=True)
     result=dict(gpu='A10',gpu_seconds=time.time()-started,started_at=started,finished_at=time.time(),groups=len(panel))
-    write(OUT/'generation.json',result);volume.commit();return result
+    write(folder/'generation.json',result);volume.commit();return result
