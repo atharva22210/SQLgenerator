@@ -64,13 +64,16 @@ def reward_state(answers):
     raise ValueError('Expected nonempty binary rewards')
 
 
-def collect_adaptive(batch, sample, check_deadline):
+def collect_adaptive(batch, sample, check_deadline, *, maximum=MAXIMUM):
     """Add fresh pairs only to fully scored constant groups.
 
     The sample callable fills the specified wave's answer slots using the
     same model version and returns timings. Once a group is mixed or
     unavailable it takes no more attempts.
     """
+    # A cap of eight keeps the same scoring path with no top-up waves.
+    if maximum not in (INITIAL, MAXIMUM):
+        raise ValueError('Expected fixed-eight or adaptive-sixteen collection')
     groups = [dict(row) for row in batch]
     check_deadline()
     first = sample(groups, INITIAL, 0)
@@ -79,7 +82,7 @@ def collect_adaptive(batch, sample, check_deadline):
             raise ValueError('Incomplete first rollout wave')
         group['initial_state'] = reward_state(group['answers'])
     waves = [dict(first, wave=0, groups=len(groups), responses=INITIAL*len(groups))]
-    for wave in range(1,1+(MAXIMUM-INITIAL)//TOP_UP):
+    for wave in range(1,1+(maximum-INITIAL)//TOP_UP):
         pending = [group for group in groups if reward_state(group['answers']) in ('all_wrong','all_correct')]
         if not pending:
             break
@@ -87,7 +90,7 @@ def collect_adaptive(batch, sample, check_deadline):
         extra = [dict(group, seed=group['seed']+wave*100000) for group in pending]
         stats = sample(extra, TOP_UP, wave)
         for group, generated in zip(pending,extra,strict=True):
-            if len(generated['answers']) != TOP_UP or len(group['answers'])+TOP_UP > MAXIMUM:
+            if len(generated['answers']) != TOP_UP or len(group['answers'])+TOP_UP > maximum:
                 raise ValueError('Invalid top-up count')
             group['answers'].extend(generated['answers'])
         waves.append(dict(stats, wave=wave, groups=len(extra), responses=TOP_UP*len(extra)))

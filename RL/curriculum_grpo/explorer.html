@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL GRPO | Inspect the cycle</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:90px}body{margin:0;background:#f2f5f6;color:#183345;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.wrap,main{width:min(1380px,95%);margin:auto}header{background:#112d40;color:white;padding:30px 0}header small{color:#7cdbca;letter-spacing:.15em;font-weight:700}
+h1,h2,h3,p{margin:0 0 7px}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-1.5px}h2{font-size:25px;margin-top:28px}h3{font-size:16px}p{color:#536b7a}header p{color:#c7d9e3}
+nav{position:sticky;top:0;z-index:20;background:white;box-shadow:0 1px 5px #14304020;padding:12px 0}
+nav .wrap,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}a{color:#006e66;text-decoration:none;font-weight:600;padding-right:12px}
+select,button,input{background:#fff;color:#153446;padding:7px 10px;border:1px solid #bccbd3;border-radius:6px;font:inherit}button{cursor:pointer;color:#00635e;font-weight:650}button:hover,select:hover{background:#edf9f5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:14px;margin:14px 0}
+article,.sheet{background:white;border:1px solid #dae2e6;padding:16px;border-radius:12px;min-width:0;margin-top:10px}
+.chart{height:330px}.sheet{overflow:auto}.scroll{max-height:390px;overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #e1e8eb}th{background:#ecf2f5;font-size:13px;position:sticky;top:0;z-index:1}
+td:first-child,th:first-child{text-align:left}tr:hover{background:#edf9f6}.tag{font-weight:650;color:#007269}footer{padding:26px 0}
+@media(max-width:780px){nav{position:static}.chart{height:360px}}
+</style>
+<script>/*PLOTLY*/</script>
+<header><div class="wrap"><small>SQLGEN &nbsp; / &nbsp; CURRICULUM GRPO &nbsp; / &nbsp; SEED 42</small>
+<h1>Inspect the 96-update cycle</h1><p>Five checkpoints · 250 held-out questions · four thinking budgets · eight samples per pair</p></div></header>
+<nav><div class="wrap"><a href="#val">Validation</a><a href="#original">Baseline</a><a href="#compare">Cases</a><a href="#train">Training</a><a href="#cost">Runtime</a>
+<label>Source <select id="source"><option>All</option><option>Gretel</option><option>Shop SQL</option></select></label>
+<label>Budget <select id="budget"><option>All</option><option>zero</option><option>low</option><option>medium</option><option>high</option></select></label>
+<button id="reset">Reset</button></div></nav>
+<main><h2 id="val">01 &nbsp; Fixed validation panel</h2>
+<p id="coverage"></p>
+<div class="grid"><article><h3>Accuracy across checkpoints</h3><p>Greedy uses one deterministic answer. Pass@1 averages the eight draws.</p><div id="accuracy" class="chart"></div></article>
+<article><h3>How often did sampling succeed?</h3><p>Each bar contains the same question–budget pairs. Hover for counts.</p><div id="states" class="chart"></div></article></div>
+<div class="sheet"><div id="summary"></div><p>Matched columns keep pairs with all eight verdicts at every checkpoint. Available Pass@1 uses all fully scored pairs at that step. Empty verdicts are excluded.</p></div>
+<article id="original"><h3>Original run vs curriculum</h3>
+<div class="actions"><label>Measure <select id="measure"><option>Greedy</option><option>Pass@1</option><option>Pass@8</option></select></label>
+<label id="orderControl"><input type="checkbox" id="sameRules"> Exclude questions affected by the ordering fix</label></div>
+<p id="originalNote"></p><div id="overlay" class="chart"></div>
+<div class="scroll" id="originalTable"></div>
+<p>Original used adaptive sampling with 8–16 draws. Curriculum used eight. Differences are curriculum minus original in percentage points.</p></article>
+<div class="grid"><article><h3>Distribution of correct draws</h3><p>Compare the same eight-draw success counts from SFT-1 to update 96.</p><div id="hist" class="chart"></div></article>
+<article><h3>Initially unsolved cases</h3><p>Among matched SFT-1 zeros, how many reached at least one correct sample?</p><div id="recover" class="chart"></div></article></div>
+<h2 id="compare">02 &nbsp; Compare individual cases</h2>
+<div class="actions"><label>From <select id="from"></select></label><label>To <select id="to"></select></label>
+<label>Show <select id="subset"><option>All</option><option>Greedy losses</option><option>Greedy gains</option><option>Fewer correct draws</option><option>More correct draws</option><option>Lost all successes</option><option>Newly solved</option><option>Unresolved</option></select></label>
+<input id="search" placeholder="Question ID" aria-label="Question ID"><button id="clear">Clear cell</button><button id="export">Export visible cases</button></div>
+<div class="grid"><article><h3>Where did cases move?</h3><p>Click a cell to inspect those cases below. Above the diagonal means more correct draws.</p><div id="heat" class="chart"></div></article>
+<article><h3>Greedy answers on the selected checkpoints</h3><p>Counts include every selected case, even if sampling had a missing verdict.</p><div id="wins" class="chart"></div></article></div>
+<div class="sheet"><p id="n" class="tag"></p><div id="details" class="scroll"></div></div>
+<article><h3>Curriculum vs adaptive sampling at update 96</h3>
+<p>Group by SFT-1 correct draws. Counts only include pairs with complete SFT-1 and both update-96 panels. Both trained policies were scored with the same order rules. The adaptive model was trained under earlier rules.</p>
+<div class="grid"><div id="prior" class="chart"></div><div class="sheet" id="paired"></div></div></article>
+<h2 id="train">03 &nbsp; Changing training batches</h2>
+<p>These are fresh training visits, separate from the fixed panel above. Filter by the initial SFT-1 Low-budget profile to compare similar starting scores.</p>
+<div class="actions"><label>Initial score <select id="difficulty"><option>All</option><option>0/8</option><option>1–2/8</option><option>3–5/8</option><option>6–7/8</option><option>8/8</option><option>Unknown</option></select></label>
+<button id="exportTrain">Export selected visits</button></div>
+<div class="grid"><article><h3>Training outcomes by update</h3><p>Counts by category. The last batch of each pass has only nine visits.</p><div id="groups" class="chart"></div></article>
+<article><h3>Mixed groups and average reward</h3><p>Fractions of scored visits. A mixed group has between one and seven successes.</p><div id="trend" class="chart"></div></article></div>
+<div class="sheet" id="trainTable"></div>
+<h2>04 &nbsp; Whole-run diagnostics</h2><p>These plots ignore filters. Vertical lines mark pass boundaries. The historical run used the earlier verifier and a different training order.</p>
+<article><h3>Mixed-group share across the two runs</h3><p>Within the adaptive run, the gap between the first eight and the final group measures the effect of extra draws on mixing. It cannot isolate their effect on accuracy.</p><div id="baseline" class="chart"></div></article>
+<div class="grid"><article><h3>Policy entropy · nats per token</h3><div id="entropy" class="chart"></div></article>
+<article><h3>Choose a training metric</h3><select id="metric" aria-label="Training metric"></select><div id="trace" class="chart"></div></article></div>
+<div class="actions"><button id="exportSteps">Export all 96 updates</button><button id="exportCases">Export 1,000 validation pairs</button></div>
+<h2 id="cost">05 &nbsp; Original cycle runtime</h2>
+<article><h3>84 minutes 32 seconds on the A10 worker</h3><p>Includes checkpointing and validation. Separate CPU startup and later inference jobs are excluded. Non-training intervals are estimated from file timestamps.</p><div id="runtime" class="chart"></div></article>
+<footer>20261230-215828-curriculum · A dash means a missing judgment. No generated SQL or schema text is embedded.</footer></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),steps=[0,24,48,72,96],xs=data.updates.map(r=>r.optimizer_update);
+const teal='#00786d',blue='#465bb1',red='#c04d24',gold='#aa7918',ink='#183345';
+const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null,pct=v=>v==null?'—':(100*v).toFixed(2)+'%';
+const count=(a,f)=>a.filter(f).length,score=(r,s)=>r['correct_of_8_'+s],g=(r,s)=>r['greedy_'+s];
+const colors=[red,teal,blue,'#a5b4bf'],names=['All wrong','Mixed','All correct','Unresolved'];
+const state=v=>v==null?3:v===0?0:v===8?2:1;
+let view=[],matched=[],visits=[],visible=[],cell=null;
+function tab(id,cols,rows){
+ const t=document.createElement('table');
+ for(const [i,row] of [cols,...rows].entries()){
+  let tr=t.insertRow();for(const value of row){let el=document.createElement(i?'td':'th');el.textContent=value??'—';tr.append(el)}
+ }
+ $(id).replaceChildren(t)
+}
+function download(rows,name){
+ if(!rows.length)return;
+ let keys=Array.from(new Set(rows.flatMap(r=>Object.keys(r))));
+ let csv=[keys,...rows.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function chart(id,traces,options={}){
+ const time=traces[0].x===xs,checkpoint=traces[0].x===steps;
+ const layout={font:{family:'Arial',color:ink},margin:{t:18,r:18,l:58,b:80},hovermode:'x unified',barmode:'stack',
+  legend:{orientation:'h',y:-.25},xaxis:{title:{text:time?'Optimizer update':checkpoint?'Checkpoint update':''},tickvals:time?[1,12,24,36,48,60,72,84,96]:checkpoint?steps:undefined},
+  yaxis:{gridcolor:'#e2eaee',rangemode:'tozero'},shapes:time?[24,48,72].map(v=>({type:'line',xref:'x',yref:'paper',x0:v+.5,x1:v+.5,y0:0,y1:1,line:{dash:'dot',color:'#8096a4',width:1}})):[],...options};
+ Plotly.react(id,traces,layout,{responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']})
+}
+function line(x,y,name,color){return {x,y,name,type:'scatter',mode:x.length<10?'lines+markers':'lines',line:{width:2.6,color},marker:{size:8}}}
+function bar(x,y,name,color){return {x,y,name,type:'bar',marker:{color}}}
+const percent={yaxis:{tickformat:'.0%',rangemode:'tozero',hoverformat:'.2%'}};
+function filtered(r){return ['budget','source'].every(k=>$(k).value==='All'||$(k).value===r[k])}
+function baselineChart(){
+ const mode=$('measure').value,greedy=mode==='Greedy',exclude=$('sameRules').checked;
+ $('orderControl').hidden=!greedy;
+ const rows=greedy?view.filter(r=>!exclude||!r.order_rule_changed):matched.filter(r=>r.adaptive_96!=null);
+ const rate=n=>mode==='Pass@1'?n/8:Number(n>0);
+ const current=steps.map(s=>mean(rows.map(r=>greedy?g(r,s):rate(score(r,s)))));
+ // Full baseline samples exist only at the shared SFT-1 start and update 96.
+ const old=steps.map(s=>greedy?mean(rows.map(r=>r['adaptive_greedy_'+s])):
+   s===0?current[0]:s===96?mean(rows.map(r=>rate(r.adaptive_96))):null);
+ $('originalNote').textContent=rows.length+' fixed question–budget pairs. '+(greedy?
+  (exclude?'Both runs exclude questions whose scoring rule changed.':'Original greedy scores used the earlier verifier. Six questions were affected across the full panel.'):
+  'Shared SFT-1 start. Original sampled scores are unavailable at 24, 48 and 72. Both runs use corrected scoring and complete pairs.');
+ const original=line(steps,old,'Original · adaptive',blue);
+ original.mode=greedy?'lines+markers':'markers';
+ original.line.dash='dash';original.marker={size:12,symbol:'diamond-open',line:{width:2}};
+ chart('overlay',[line(steps,current,'Curriculum',teal),original],{yaxis:{tickformat:'.1%',hoverformat:'.2%'}});
+ tab('originalTable',['Update','Original','Curriculum','Difference (pp)'],steps.map((s,i)=>
+  [s,pct(old[i]),pct(current[i]),old[i]==null?'—':((current[i]-old[i])*100).toFixed(2)]))
+}
+function validation(){
+ view=data.cases.filter(filtered);matched=view.filter(r=>steps.every(s=>score(r,s)!=null));
+ baselineChart();
+ const zero=matched.filter(r=>score(r,0)===0);
+ $('coverage').textContent=view.length+' greedy pairs at every step · '+matched.length+' matched sampled pairs · '+zero.length+' initially unsolved. All sampled curves use the same complete pairs.';
+ let greedy=steps.map(s=>mean(view.map(r=>g(r,s)))),one=steps.map(s=>mean(matched.map(r=>score(r,s)/8))),eight=steps.map(s=>mean(matched.map(r=>+(score(r,s)>0))));
+ chart('accuracy',[line(steps,greedy,'Greedy',ink),line(steps,one,'Pass@1',teal),line(steps,eight,'Pass@8',blue)],{yaxis:{tickformat:'.0%',hoverformat:'.2%'}});
+ const groups=[0,1,2].map(i=>steps.map(s=>count(matched,r=>state(score(r,s))===i)));
+ chart('states',groups.map((y,i)=>bar(steps,y,names[i],colors[i])));
+ tab('summary',['Update','Greedy','Matched Pass@1','Matched Pass@8','All wrong','Mixed','All correct','Available Pass@1','Scored'],steps.map((s,i)=>{
+ let a=view.filter(r=>score(r,s)!=null);return [s,pct(greedy[i]),pct(one[i]),pct(eight[i]),...groups.map(y=>y[i]),pct(mean(a.map(r=>score(r,s)/8))),a.length]}));
+ const bins=[0,1,2,3,4,5,6,7,8];
+ chart('hist',steps.map((s,i)=>bar(bins,bins.map(n=>count(matched,r=>score(r,s)===n)),'U'+s,[ink,gold,blue,teal,red][i])),{barmode:'group',xaxis:{title:{text:'Correct out of eight'},dtick:1}});
+ chart('recover',[bar(steps,steps.map(s=>count(zero,r=>score(r,s)>0)),'Recovered',teal)]);
+ const both=view.filter(r=>[score(r,0),score(r,96),r.adaptive_96].every(x=>x!=null));
+ const bands=[0,1,2].map(i=>both.filter(r=>state(score(r,0))===i));
+ const labels=['0/8','1–7/8','8/8'];
+ const hits=(rows,k)=>rows.reduce((total,r)=>total+r[k],0);
+ chart('prior',[['adaptive_96','Adaptive',blue],['correct_of_8_96','Curriculum',teal]].map(([k,n,c])=>bar(labels,bands.map(a=>mean(a.map(r=>r[k]/8))),n,c)),{...percent,barmode:'group',xaxis:{title:{text:'Initial SFT-1 score'}}});
+ tab('paired',['Initial','Pairs','Adaptive hits','Curriculum hits','Net'],[...bands,both].map((a,i)=>{
+ let x=hits(a,'adaptive_96'),y=hits(a,'correct_of_8_96');return [labels[i]||'Total',a.length,x,y,y-x]}));
+ compare()
+}
+function compare(){
+ let a=$('from').value,b=$('to').value,grid=Array.from({length:9},()=>Array(9).fill(0));
+ for(let r of view)if(score(r,a)!=null&&score(r,b)!=null)grid[score(r,b)][score(r,a)]++;
+ chart('heat',[{type:'heatmap',z:grid,colorscale:[[0,'#edf5f6'],[.12,'#acdcd4'],[1,teal]],texttemplate:'%{z}',showscale:false,
+ hovertemplate:'From %{x}/8 to %{y}/8 · %{z} cases<extra></extra>'}],{hovermode:'closest',xaxis:{dtick:1,title:{text:'Update '+a+' correct draws'}},yaxis:{dtick:1,title:{text:'Update '+b+' correct draws'}}});
+ $('heat').removeAllListeners('plotly_click');$('heat').on('plotly_click',e=>{cell=e.points[0];$('subset').value='All';details()});
+ const labels=['Gained','Lost','Stayed right','Stayed wrong'],values=[[0,1],[1,0],[1,1],[0,0]].map(([u,v])=>count(view,r=>g(r,a)===u&&g(r,b)===v));
+ chart('wins',[{...bar(labels,values,'Cases',[teal,red,blue,'#8aa2b2']),text:values,textposition:'auto'}]);
+ details()
+}
+function details(){
+ let a=$('from').value,b=$('to').value;
+ visible=view.filter(r=>{
+ let x=score(r,a),y=score(r,b),ok=x!=null&&y!=null;
+ return (!cell||(cell.x===x&&cell.y===y))&&r.id.toLowerCase().includes($('search').value.toLowerCase())&&
+ [true,g(r,a)>g(r,b),g(r,a)<g(r,b),ok&&x>y,ok&&x<y,ok&&x>0&&y===0,ok&&x===0&&y>0,!ok][$('subset').selectedIndex]});
+ $('n').textContent=visible.length+' cases'+(cell?' · '+cell.x+'/8 → '+cell.y+'/8':'')+' · G = greedy correctness · S = correct samples out of eight';
+ tab('details',['Question ID','Source','Budget',...steps.flatMap(s=>['G'+s,'S'+s]),'Adaptive S96'],visible.map(r=>[r.id,r.source,r.budget,...steps.flatMap(s=>[g(r,s),score(r,s)]),r.adaptive_96]))
+}
+function training(){
+ visits=data.visits.filter(r=>{const v=r.initial_low;return filtered(r)&&[true,v===0,v>=1&&v<=2,v>=3&&v<=5,v>=6&&v<=7,v===8,v==null][$('difficulty').selectedIndex]});
+ let bins=xs.map(()=>[]);visits.forEach(r=>bins[r.update-1].push(r.correct_of_8));
+ chart('groups',names.map((n,i)=>bar(xs,bins.map(a=>count(a,x=>state(x)===i)),n,colors[i])));
+ let valid=bins.map(a=>a.filter(x=>x!=null));
+ chart('trend',[line(xs,valid.map(a=>mean(a.map(x=>+(state(x)===1)))),'Mixed',teal),line(xs,valid.map(a=>mean(a.map(x=>x/8))),'Reward',blue)],percent);
+ tab('trainTable',['Pass','Visits','Unique questions','All wrong','Mixed','All correct','Unresolved','Mean reward'],[1,2,3,4].map(p=>{
+ let a=visits.filter(r=>r.cycle_pass===p);return [p,a.length,new Set(a.map(r=>r.id)).size,...names.map((n,i)=>count(a,r=>state(r.correct_of_8)===i)),pct(mean(a.filter(r=>r.correct_of_8!=null).map(r=>r.correct_of_8/8)))]}))
+}
+function metric(){let k=$('metric').value;chart('trace',[line(xs,data.updates.map(r=>r[k]??null),k,blue)])}
+function refresh(){cell=null;validation();training()}
+for(let id of ['from','to'])for(let s of steps)$(id).add(new Option(s,s));
+for(let k of Array.from(new Set(data.updates.flatMap(r=>Object.keys(r)))))$('metric').add(new Option(k,k));
+$('measure').onchange=$('sameRules').onchange=baselineChart;
+function reset(){$('measure').selectedIndex=0;$('sameRules').checked=false;for(let id of ['source','budget','difficulty','subset'])$(id).selectedIndex=0;
+ $('from').value=72;$('to').value=96;$('metric').value='reference_kl';$('search').value='';refresh();metric()}
+$('source').onchange=$('budget').onchange=refresh;$('difficulty').onchange=training;$('metric').onchange=metric;
+$('from').onchange=$('to').onchange=()=>{cell=null;compare()};$('subset').onchange=$('clear').onclick=()=>{cell=null;details()};
+$('search').oninput=details;$('reset').onclick=reset;
+$('export').onclick=()=>download(visible,'visible-cases');$('exportTrain').onclick=()=>download(visits,'training-visits');
+$('exportSteps').onclick=()=>download(data.updates,'updates');$('exportCases').onclick=()=>download(data.cases,'all-cases');
+reset();
+chart('baseline',[['initial_mixed_fraction','Curriculum',teal],['adaptive_first8','Adaptive · first 8',blue],['adaptive_final','Adaptive · after top-ups',red]].map(([k,n,c])=>line(xs,data.updates.map(r=>r[k]),n,c)),percent);
+chart('entropy',[line(xs,data.updates.map(r=>r.entropy_nats),'Entropy',teal)]);
+chart('runtime',[{type:'bar',orientation:'h',x:Object.values(data.minutes),y:Object.keys(data.minutes),marker:{color:teal},text:Object.values(data.minutes).map(v=>v.toFixed(2)),textposition:'outside'}],{margin:{l:12,r:24,t:8,b:42},xaxis:{range:[0,55],title:{text:'Minutes'}},yaxis:{automargin:true,autorange:'reversed'},hovermode:'closest'});
+</script></html>

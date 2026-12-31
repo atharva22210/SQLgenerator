@@ -38,12 +38,20 @@ def score_validation(score, run_id, verifier_digest, deadline):
     if refresh(llm, model) != 123:
         raise ValueError('Sampler weight refresh was incomplete')
 
+    return score_panel(llm, plan, score, dest, check)
+
+
+def score_panel(llm, plan, score, dest, check, *, step=96):
+    """Score one loaded checkpoint using baseline seeds, isolating shards by update."""
+    prefix = f'probe-{step:03}'
+    shard_dir = 'validation-sample-shards' if step == 96 else f'validation-sample-shards-{step:03}'
+
     def score_part(path, panel):
         """Commit complete shards so a restart preserves finished samples."""
         if path.is_file():
             result = json.loads(path.read_text())
         else:
-            result = probe(llm, panel, score, 96, check)
+            result = probe(llm, panel, score, step, check)
             write_json(path, result)
             volume.commit()
         records = result['records']
@@ -53,17 +61,17 @@ def score_validation(score, run_id, verifier_digest, deadline):
         return records
 
     # Keep the original order, seeds and batch size for the matched SFT-1 slice.
-    matched = score_part(dest / 'probe-096.json', plan['probe'])
+    matched = score_part(dest / f'{prefix}.json', plan['probe'])
     indexed = {pair(row): row for row in matched}
     remaining = [dict(row, seed=row['seed'] + 25000)
                  for row in plan['held'] if pair(row) not in indexed]
     for start in range(0, len(remaining), 64):
         check()
-        path = dest / 'validation-sample-shards' / f'{start:04}.json'
+        path = dest / shard_dir / f'{start:04}.json'
         records = score_part(path, remaining[start:start + 64])
         indexed.update((pair(row), row) for row in records)
     records = [indexed[pair(row)] for row in plan['held']]
     result = dict(summary=sampled_summary(records), records=records)
-    write_json(dest / 'probe-096-full.json', result)
+    write_json(dest / f'{prefix}-full.json', result)
     volume.commit()
     return result['summary']

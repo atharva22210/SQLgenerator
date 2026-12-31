@@ -61,14 +61,16 @@ def probe(llm, held, score, version, check):
 
 @app.function(image=runtime, gpu='A10', volumes={'/vol':volume}, timeout=7200,
               cpu=(2,4), memory=16384, retries=0, single_use_containers=True, scaledown_window=2)
-def train(score, run_id, verifier_digest, deadline, evaluation_only=False):
-    """Train from SFT-1 and stop the job on OOM or the approved time limit."""
+def train(score, run_id, verifier_digest, deadline, evaluation_only=False, curriculum=False):
+    """Use fixed groups of eight and pass checkpoints for curriculum runs."""
     import torch
     from RL.infrastructure_selection.part_b_rl_profiling.exp_1e2_grpo_correctness.trainer import GRPOConfig, update
     from training.checkpointing import restore_checkpoint, save_checkpoint
 
     started = time.time()
-    dest = ROOT/run_id
+    root = ROOT.with_name('grpo-curriculum') if curriculum else ROOT
+    dest = root/run_id
+    maximum = INITIAL if curriculum else MAXIMUM
     checkpoint = dest/'latest.pt'
     status = dict(run_id=run_id, phase='loading', completed_updates=0, planned_updates=96)
     history = []
@@ -78,7 +80,7 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False):
 
     def check():
         if time.time()+30 >= deadline:
-            raise RunLimit('Two-hour experiment limit')
+            raise RunLimit('Experiment time limit')
 
     def receipt(state, **extra):
         payload = dict(status,state=state,elapsed_s=time.time()-started,**extra)
@@ -106,7 +108,10 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False):
         if plan['first_digest'] != verifier_digest or len(plan['batches'])!=96:
             raise ValueError('Verifier, sampler, or cycle plan disagree')
         identity = dict(digest=plan['digest'], first_pass=plan['first_digest'], lr=RATE, beta=BETA,
-                        initial=INITIAL, maximum=MAXIMUM, seed=SEED, microbatch=MICROBATCH)
+                        initial=INITIAL, maximum=maximum, seed=SEED, microbatch=MICROBATCH)
+        if curriculum:
+            from RL.curriculum_grpo.schedule import COUNTS, batches
+            identity.update(curriculum='low-profile-v1', counts=COUNTS)
         write_json(dest/'manifest.json',dict(**identity,updates=len(plan['batches']),
                    updates_per_pass=plan['updates_per_pass'], answer_caps=CAPS,
                    validation_pairs=len(plan['held']), probe_pairs=len(plan['probe']),
@@ -157,8 +162,21 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False):
                 print('EVAL',path.name,flush=True)
 
         if history and len(history)%plan['updates_per_pass']==0:
+            # Recover if the worker stopped between saving latest.pt and its copy.
+            if curriculum and not (dest/'checkpoints'/f'update-{len(history):03}.pt').exists():
+                from RL.curriculum_grpo.profile import preserve
+                preserve(checkpoint, len(history))
+                volume.commit()
             validate_step(len(history))
-        for step, batch in enumerate(plan['batches'][len(history):],len(history)+1):
+        if curriculum:
+            from RL.curriculum_grpo.profile import collect_profile
+            def profile(rows, path):
+                status['phase'] = 'sft1_profile'
+                collect_profile(rows, path, llm, score, check)
+            pending = batches(plan, dest, len(history), profile, write_json)
+        else:
+            pending = plan['batches'][len(history):]
+        for step, batch in enumerate(pending,len(history)+1):
             check()
             status.update(attempted_update=step,phase='sampling',questions=len(batch))
             torch.cuda.reset_peak_memory_stats()
@@ -168,7 +186,7 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False):
                 status.update(phase='sampling',wave=wave,wave_questions=len(rows))
                 return generate(llm,rows,step-1,score,limit=CAPS,samples=n,wave=wave)
 
-            current_groups,waves = collect_adaptive(batch,sample_wave,check)
+            current_groups,waves = collect_adaptive(batch,sample_wave,check,maximum=maximum)
             evidence = rollout_evidence(current_groups,retain_tokens=True)
             keep = verified_groups(current_groups)
             excluded = len(batch)-len(keep)
@@ -178,7 +196,7 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False):
             row = update_metrics(evidence,waves)
             row.update(update(model,ref,opt,keep,cfg,step,monitor=step%5==0 or step==96,
                        excluded_groups=excluded,expected_groups=len(batch),
-                       max_group_size=MAXIMUM,check_sampler=True))
+                       max_group_size=maximum,check_sampler=True))
             status['phase'] = 'weight_refresh'
             if refresh(llm,model)!=123:
                 raise ValueError('Incomplete sampler weight refresh')
@@ -192,6 +210,9 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False):
             if step==1 or step%6==0 or step==len(plan['batches']):
                 save_checkpoint(checkpoint,model,opt,cfg,step,rng,sum(h['input_tokens'] for h in history),
                                 '',dest,history=history,dataset=identity)
+                if curriculum and step % 24 == 0:
+                    from RL.curriculum_grpo.profile import preserve
+                    preserve(checkpoint, step)
             save_history()
             volume.commit()
             print('UPDATE',json.dumps(row,allow_nan=False),flush=True)
@@ -199,7 +220,10 @@ def train(score, run_id, verifier_digest, deadline, evaluation_only=False):
                 validate_step(step)
         status['phase'] = 'final_sampled_validation'
         check()
-        if not (dest/'probe-096.json').is_file():
+        if curriculum:
+            from .evaluate_validation import score_panel
+            score_panel(llm, plan, score, dest, check)
+        elif not (dest/'probe-096.json').is_file():
             write_json(dest/'probe-096.json',probe(llm,plan['probe'],score,96,check))
         status['phase'] = 'complete'
         return receipt('completed',gpu_seconds=time.time()-started)
